@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC CGL COMMAND CENTER — Pre + Mains Complete Mastery Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background-color: #080c14;
+            color: #e2e8f0;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        .glass-card {
+            background: #0f1623;
+            border: 1px solid #1e293b;
+            transition: border-color 0.2s ease;
+        }
+        .glass-card:hover {
+            border-color: #334155;
+        }
+        /* Authentic TCS iON CBT Status Badges */
+        .cbt-not-visited {
+            background: #334155;
+            color: #f8fafc;
+            border-radius: 6px;
+        }
+        .cbt-not-answered {
+            background: #dc2626;
+            color: #ffffff;
+            border-radius: 6px 6px 14px 14px;
+        }
+        .cbt-answered {
+            background: #16a34a;
+            color: #ffffff;
+            border-radius: 14px 14px 6px 6px;
+        }
+        .cbt-marked {
+            background: #7c3aed;
+            color: #ffffff;
+            border-radius: 9999px;
+        }
+        .cbt-answered-marked {
+            background: #7c3aed;
+            color: #ffffff;
+            border-radius: 9999px;
+            position: relative;
+        }
+        .cbt-answered-marked::after {
+            content: "";
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border: 1.5px solid #0f1623;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#080c14] text-slate-200 selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- ===================================================================== -->
+    <!-- TOP GLOBAL COMMAND NAVIGATION BAR                                     -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#080c14]/95 backdrop-blur-md border-b border-slate-800/90">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Mission Target -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 flex items-center justify-center font-mono-code font-extrabold text-slate-950 text-sm shadow-lg shadow-indigo-500/20">
+                    CGL
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                            SSC CGL COMMAND CENTER
+                        </h1>
+                        <span class="hidden sm:inline-block font-mono-code text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
+                            PRE + MAINS PRO SUITE
+                        </span>
+                    </div>
+                    <p id="header-subtitle" class="text-[11px] text-slate-400">
+                        Target: ASO (MEA / CSS) & Income Tax Inspector • Complete Self-Sufficient Roadmap
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Progress + Bilingual Language Switcher (EN / हिंदी) -->
+            <div class="flex items-center gap-3">
+                <!-- Overall Syllabus Readiness Meter -->
+                <div class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                    <div class="text-right">
+                        <div id="global-readiness-label" class="text-[10px] font-mono-code text-slate-400 uppercase">Syllabus Readiness</div>
+                        <div id="global-readiness-pct" class="text-xs font-mono-code font-bold text-emerald-400">0% (0/30 Topics)</div>
+                    </div>
+                    <div class="w-20 h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="global-readiness-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Instant Bilingual Toggle -->
+                <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-700/80 shadow-inner">
+                    <button id="lang-btn-en" onclick="setLanguage('en')"
+                        class="font-mono-code text-xs px-3 py-1.5 rounded-lg font-bold transition">
+                        EN
+                    </button>
+                    <button id="lang-btn-hi" onclick="setLanguage('hi')"
+                        class="text-xs px-3 py-1.5 rounded-lg font-bold transition">
+                        हिंदी
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 Primary Module Navigation Tabs -->
+        <nav class="border-t border-slate-800/70 bg-[#0b101b]">
+            <div class="max-w-[1440px] mx-auto px-3 sm:px-5 flex overflow-x-auto gap-1.5 py-2">
+                <button onclick="switchMainTab('syllabus')" id="nav-tab-syllabus"
+                    class="main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+                    <span>01. Syllabus & Exam Blueprint</span>
+                </button>
+                <button onclick="switchMainTab('study')" id="nav-tab-study"
+                    class="main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+                    <span>02. Topic Study + Video Lectures</span>
+                </button>
+                <button onclick="switchMainTab('cbt')" id="nav-tab-cbt"
+                    class="main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+                    <span>03. Official SSC CBT Simulator</span>
+                </button>
+                <button onclick="switchMainTab('cutoff')" id="nav-tab-cutoff"
+                    class="main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+                    <span>04. Cutoff & Post Predictor</span>
+                </button>
+                <button onclick="switchMainTab('planner')" id="nav-tab-planner"
+                    class="main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+                    <span>05. 90-Day Planner & Vault</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN DYNAMIC VIEWPORT                                                 -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-5">
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: COMPLETE SYLLABUS & TIER-1 + TIER-2 EXAM BLUEPRINT         -->
+        <!-- ================================================================= -->
+        <section id="section-syllabus" class="space-y-6 fade-in">
+            <!-- Exam Pattern Architecture Cards (Tier-1 vs Tier-2) -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+                <!-- Tier-1 Structure -->
+                <div class="xl:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between border-cyan-500/25">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+                            <div>
+                                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
+                                    STAGE 1 • QUALIFYING
+                                </span>
+                                <h2 id="t1-card-title" class="text-lg font-extrabold text-white mt-1">
+                                    Tier-1 Exam Pattern (60 Minutes)
+                                </h2>
+                            </div>
+                            <div class="text-right font-mono-code text-xs">
+                                <div class="text-cyan-400 font-bold">100 Qs / 200 Marks</div>
+                                <div class="text-rose-400">+2.0 | −0.50 Negative</div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400 font-mono-code">
+                                        <th class="py-2">Subject</th>
+                                        <th class="py-2 text-center">Qs</th>
+                                        <th class="py-2 text-center">Marks</th>
+                                        <th class="py-2 text-right">Safe Target</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="t1-pattern-tbody" class="divide-y divide-slate-800/60">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="t1-note" class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        * Tier-1 marks are qualifying in nature, but high UR/OBC cutoffs (~145–155 normalized) require 150+ raw score safety.
+                    </div>
+                </div>
+
+                <!-- Tier-2 Structure (Merit Decider + Computer + DEST) -->
+                <div class="xl:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between border-emerald-500/25">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+                            <div>
+                                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                                    STAGE 2 • FINAL MERIT DECIDER (390 MARKS)
+                                </span>
+                                <h2 id="t2-card-title" class="text-lg font-extrabold text-white mt-1">
+                                    Tier-2 Paper-I Architecture (2 Hrs 30 Mins)
+                                </h2>
+                            </div>
+                            <div class="text-right font-mono-code text-xs">
+                                <div class="text-emerald-400 font-bold">130 Merit Qs / 390 Marks</div>
+                                <div class="text-rose-400">+3.0 | −1.00 Negative</div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400 font-mono-code">
+                                        <th class="py-2">Session & Module</th>
+                                        <th class="py-2 text-center">Qs</th>
+                                        <th class="py-2 text-center">Marks</th>
+                                        <th class="py-2 text-center">Time</th>
+                                        <th class="py-2 text-right">Nature</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="t2-pattern-tbody" class="divide-y divide-slate-800/60">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="t2-note" class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-amber-300/90">
+                        ⚠ Crucial Rule: Failing Sectional Cutoff OR Computer Knowledge (18+ UR) OR DEST Typing (2000 key depressions in 15 mins) disqualifies the candidate even with 350/390 score!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Subject-Wise Syllabus Tracker -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 id="syllabus-tracker-heading" class="text-base sm:text-lg font-extrabold text-white">
+                            Complete Pre + Mains Syllabus Checklist (Click Topic to Study & Track)
+                        </h3>
+                        <p id="syllabus-tracker-sub" class="text-xs text-slate-400">
+                            Check off completed topics to save your readiness automatically. Click "Study + Video" on any topic to open notes & lectures.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="syllabus-subject-pills">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div id="syllabus-topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: TOPIC STUDY HUB + CURATED YOUTUBE MASTERCLASSES            -->
+        <!-- ================================================================= -->
+        <section id="section-study" class="hidden space-y-4 fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Left Subject & Topic Selector Sidebar -->
+                <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-2xl overflow-hidden h-fit lg:sticky lg:top-28">
+                    <div class="p-3 border-b border-slate-800 bg-slate-900/80">
+                        <label id="study-select-subj-label" class="block font-mono-code text-[11px] text-slate-400 uppercase mb-1.5">
+                            Select Subject
+                        </label>
+                        <select id="study-subject-select" onchange="onStudySubjectChange(this.value)"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:outline-none rounded-lg px-3 py-2 text-xs font-bold text-white">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div id="study-topic-list" class="flex lg:flex-col overflow-x-auto lg:overflow-y-auto lg:max-h-[calc(100vh-220px)] p-2 gap-1.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </aside>
+
+                <!-- Right Comprehensive Topic Lesson + Video Lectures -->
+                <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+                    <!-- Lesson Header Card -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="lesson-subj-badge" class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">
+                                        QUANTITATIVE APTITUDE
+                                    </span>
+                                    <span id="lesson-pre-wt" class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                        Pre: 1–2 Qs
+                                    </span>
+                                    <span id="lesson-mains-wt" class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                        Mains: 2–3 Qs
+                                    </span>
+                                </div>
+                                <h2 id="lesson-title" class="text-xl sm:text-2xl font-extrabold text-white">
+                                    Topic Title
+                                </h2>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="lesson-mastery-btn" onclick="toggleCurrentLessonMastery()"
+                                    class="font-mono-code text-xs px-3.5 py-2 rounded-xl border font-bold transition">
+                                    ○ Mark Completed
+                                </button>
+                                <button onclick="jumpToSubjectTest()"
+                                    class="font-mono-code text-xs px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20">
+                                    Practice CBT PYQs →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Concepts & Topper Formulas Grid -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+                        <div class="xl:col-span-7 glass-card rounded-2xl p-5 space-y-3">
+                            <h3 id="lesson-concepts-heading" class="font-mono-code text-xs font-bold text-amber-400 uppercase border-b border-slate-800 pb-2">
+                                📌 High-Yield Concepts & Exam Strategy
+                            </h3>
+                            <ul id="lesson-concepts-list" class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+
+                        <div class="xl:col-span-5 glass-card rounded-2xl p-5 space-y-3 bg-gradient-to-b from-[#0f1623] to-[#0b181b] border-emerald-500/25">
+                            <h3 id="lesson-formulas-heading" class="font-mono-code text-xs font-bold text-emerald-400 uppercase border-b border-slate-800 pb-2">
+                                🚀 Topper Formula / Shortcut Vault
+                            </h3>
+                            <div id="lesson-formulas-box" class="font-mono-code text-xs space-y-2 text-emerald-100 leading-relaxed">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded YouTube Masterclasses Section (Directly Below Topic) -->
+                    <div class="glass-card rounded-2xl p-5 space-y-4 border-red-500/25">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/40 font-mono-code text-xs font-bold">
+                                    ▶ CURATED YOUTUBE MASTERCLASSES
+                                </span>
+                                <h3 id="lesson-yt-heading" class="text-sm sm:text-base font-bold text-white">
+                                    Top Educator Video Lectures for This Topic
+                                </h3>
+                            </div>
+                            <span class="font-mono-code text-[11px] text-slate-400">100% Free Complete Coverage</span>
+                        </div>
+
+                        <!-- Interactive Video Player + Educator Lecture Cards -->
+                        <div id="lesson-yt-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: OFFICIAL SSC TCS-PATTERN CBT EXAM SIMULATOR                -->
+        <!-- ================================================================= -->
+        <section id="section-cbt" class="hidden fade-in">
+            <div id="cbt-root">
+                <!-- Renders: Mode Lobby OR Authentic TCS iON CBT Interface OR Detailed Post-Exam Analytics -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: OFFICIAL CUTOFFS (2023-2025) & DREAM POST PREDICTOR        -->
+        <!-- ================================================================= -->
+        <section id="section-cutoff" class="hidden space-y-6 fade-in">
+            <!-- Category Filter & Dream Post Target Calculator -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+                <!-- Interactive Target Score & Post Predictor -->
+                <div class="xl:col-span-6 glass-card rounded-2xl p-5 space-y-4 border-indigo-500/30">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="font-mono-code text-[11px] text-indigo-400 font-bold uppercase">INTERACTIVE SCORE SIMULATOR</span>
+                            <h2 id="pred-title" class="text-lg font-extrabold text-white">
+                                Tier-2 Post Predictor (Out of 390 Marks)
+                            </h2>
+                        </div>
+                        <select id="cutoff-category-select" onchange="renderCutoffSection()"
+                            class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 font-mono-code text-xs font-bold text-amber-300">
+                            <option value="UR">Category: UR (General)</option>
+                            <option value="OBC">Category: OBC</option>
+                            <option value="EWS">Category: EWS</option>
+                            <option value="SC">Category: SC</option>
+                            <option value="ST">Category: ST</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono-code text-xs">
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                            <label class="text-slate-400 block mb-1">Maths (/90)</label>
+                            <input id="sim-m-score" type="number" min="0" max="90" value="81" oninput="updatePostPredictor()"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-bold">
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                            <label class="text-slate-400 block mb-1">Reasoning (/90)</label>
+                            <input id="sim-r-score" type="number" min="0" max="90" value="84" oninput="updatePostPredictor()"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-bold">
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                            <label class="text-slate-400 block mb-1">English (/135)</label>
+                            <input id="sim-e-score" type="number" min="0" max="135" value="118" oninput="updatePostPredictor()"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-bold">
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                            <label class="text-slate-400 block mb-1">GK/GS (/75)</label>
+                            <input id="sim-g-score" type="number" min="0" max="75" value="47" oninput="updatePostPredictor()"
+                                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-bold">
+                        </div>
+                    </div>
+
+                    <div id="predictor-result-box" class="p-4 rounded-xl bg-slate-950 border border-emerald-500/35 space-y-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Tier-1 Official Cutoff Trends (2023 - 2025) -->
+                <div class="xl:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+                    <div class="border-b border-slate-800 pb-3">
+                        <span class="font-mono-code text-[11px] text-cyan-400 font-bold uppercase">OFFICIAL TIER-1 BENCHMARKS (OUT OF 200)</span>
+                        <h2 id="t1-cutoff-heading" class="text-lg font-extrabold text-white">
+                            SSC CGL Tier-1 Cutoff Trends & 2026 Safe Target
+                        </h2>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono-code">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="py-2">Category</th>
+                                    <th class="py-2 text-center">CGL 2023</th>
+                                    <th class="py-2 text-center">CGL 2024</th>
+                                    <th class="py-2 text-center">CGL 2025</th>
+                                    <th class="py-2 text-right text-emerald-400">2026 Safe Raw</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t1-cutoff-tbody" class="divide-y divide-slate-800/70">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="cutoff-disclaimer" class="text-[11px] text-slate-400 leading-relaxed">
+                        * Note: Tier-1 cutoffs vary slightly based on shift normalization & vacancy count (~17,727 in 2024 vs ~14,582 in 2025). Always target 152+ raw in mocks for stress-free Tier-1 clearance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Post-Wise Tier-2 Final Cutoff Matrix (Out of 390) -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 id="post-cutoff-heading" class="text-base sm:text-lg font-extrabold text-white">
+                            Dream Post-Wise Tier-2 Final Cutoff Matrix (Out of 390 Marks)
+                        </h3>
+                        <p class="text-xs text-slate-400">
+                            Group-B (4600/4200 GP) & Group-C (2800/2400 GP) Safe Scores + Computer Qualification Requirements
+                        </p>
+                    </div>
+                    <span id="active-cat-pill" class="font-mono-code text-xs px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
+                        Showing: UR Category
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400 font-mono-code">
+                                <th class="py-2.5">Post Name & Ministry</th>
+                                <th class="py-2.5 text-center">Pay Level (GP)</th>
+                                <th class="py-2.5 text-center">CPT / DEST</th>
+                                <th class="py-2.5 text-center">2024 Cutoff</th>
+                                <th class="py-2.5 text-right text-emerald-400">2026 Target (/390)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="post-cutoff-tbody" class="divide-y divide-slate-800/70">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 5: 90-DAY TOPPER EXECUTION PLANNER & FORMULA VAULT            -->
+        <!-- ================================================================= -->
+        <section id="section-planner" class="hidden space-y-6 fade-in">
+            <!-- Daily 8-Hour Topper Routine -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <span class="font-mono-code text-[11px] text-emerald-400 font-bold uppercase">ZERO-DISTRACTION EXECUTION SYSTEM</span>
+                        <h2 id="planner-heading" class="text-lg sm:text-xl font-extrabold text-white">
+                            Daily 8-Hour Topper Timetable (Pre + Mains Integrated)
+                        </h2>
+                    </div>
+                    <span class="font-mono-code text-xs px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                        Consistency > Intensity
+                    </span>
+                </div>
+
+                <div id="daily-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- 3-Phase 90-Day Roadmap -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="phases-grid">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Quick-Revision Formula & Rule Vault -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <h3 id="vault-heading" class="text-base sm:text-lg font-extrabold text-white">
+                        ⚡ Last-Minute High-Yield Formula & Rule Cheat Sheets
+                    </h3>
+                    <button onclick="copyVaultToClipboard()" id="btn-copy-vault"
+                        class="font-mono-code text-xs px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 font-semibold transition">
+                        Copy All Notes
+                    </button>
+                </div>
+                <div id="vault-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono-code text-xs">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 1. GLOBAL STATE & BILINGUAL DICTIONARY (EN / HI)
+        // =========================================================================
+        let currentLang = localStorage.getItem("ssc_cgl_lang") || "en";
+        let currentMainTab = "syllabus";
+        let activeSyllabusSubject = "maths";
+        let activeStudySubject = "maths";
+        let activeStudyTopicId = "m1";
+        let completedTopics = new Set(JSON.parse(localStorage.getItem("ssc_cgl_completed_v2") || "[]"));
+
+        const uiText = {
+            en: {
+                subtitle: "Target: ASO (MEA / CSS) & Income Tax Inspector • Complete Self-Sufficient Roadmap",
+                readiness: "Syllabus Readiness",
+                navTabs: [
+                    "01. Syllabus & Exam Blueprint",
+                    "02. Topic Study + Video Lectures",
+                    "03. Official SSC CBT Simulator",
+                    "04. Cutoff & Post Predictor",
+                    "05. 90-Day Planner & Vault"
+                ],
+                t1Title: "Tier-1 Exam Pattern (60 Minutes)",
+                t1Note: "* Tier-1 marks are qualifying in nature, but high UR/OBC cutoffs (~145–155 normalized) require 150+ raw score safety.",
+                t2Title: "Tier-2 Paper-I Architecture (2 Hrs 30 Mins)",
+                t2Note: "⚠ Crucial Rule: Failing Sectional Cutoff OR Computer Knowledge (18+ UR) OR DEST Typing (2000 key depressions in 15 mins) disqualifies the candidate even with 350/390 score!",
+                sylHeading: "Complete Pre + Mains Syllabus Checklist (Click Topic to Study & Track)",
+                sylSub: "Check off completed topics to save your readiness automatically. Click 'Study + Video' to open notes & masterclasses.",
+                studySelectSubj: "Select Subject",
+                conceptsHeading: "📌 High-Yield Concepts & Exam Strategy",
+                formulasHeading: "🚀 Topper Formula / Shortcut Vault",
+                ytHeading: "Top Educator Video Lectures for This Topic",
+                predTitle: "Tier-2 Post Predictor (Out of 390 Marks)",
+                t1CutoffHeading: "SSC CGL Tier-1 Cutoff Trends & 2026 Safe Target",
+                postCutoffHeading: "Dream Post-Wise Tier-2 Final Cutoff Matrix (Out of 390 Marks)",
+                plannerHeading: "Daily 8-Hour Topper Timetable (Pre + Mains Integrated)",
+                vaultHeading: "⚡ Last-Minute High-Yield Formula & Rule Cheat Sheets"
+            },
+            hi: {
+                subtitle: "लक्ष्य: ASO (MEA / CSS) और इनकम टैक्स इंस्पेक्टर • संपूर्ण प्री + मेन्स तैयारी सुइट",
+                readiness: "सिलेबस तैयारी",
+                navTabs: [
+                    "01. सिलेबस और परीक्षा पैटर्न",
+                    "02. टॉपिक नोट्स + YouTube क्लास",
+                    "03. असली SSC CBT मॉक टेस्ट",
+                    "04. कटऑफ और पोस्ट प्रिडिक्टर",
+                    "05. 90-दिन प्लानर और फॉर्मूला वॉल्ट"
+                ],
+                t1Title: "टियर-1 परीक्षा पैटर्न (60 मिनट • क्वालिफाइंग)",
+                t1Note: "* टियर-1 केवल क्वालिफाइंग है, लेकिन UR/OBC की हाई कटऑफ (~145–155) को देखते हुए 150+ रॉ स्कोर सुरक्षित माना जाता है।",
+                t2Title: "टियर-2 पेपर-I पैटर्न (2 घंटे 30 मिनट • फाइनल मेरिट 390 अंक)",
+                t2Note: "⚠ महत्वपूर्ण नियम: यदि आप सेक्शनल कटऑफ, कंप्यूटर ज्ञान (UR 18+ अंक) या DEST टाइपिंग (15 मिनट में 2000 की-डिप्रेशन) में फेल होते हैं, तो 350/390 स्कोर के बाद भी चयन नहीं होगा!",
+                sylHeading: "संपूर्ण प्री + मेन्स सिलेबस चेकलिस्ट (पढ़ने और ट्रैक करने के लिए क्लिक करें)",
+                sylSub: "पूरे हो चुके टॉपिक्स पर टिक लगाएं। नोट्स और YouTube वीडियो लेक्चर देखने के लिए 'पढ़ें + वीडियो' पर क्लिक करें।",
+                studySelectSubj: "विषय चुनें (Select Subject)",
+                conceptsHeading: "📌 महत्वपूर्ण कॉन्सेप्ट्स और परीक्षा रणनीति",
+                formulasHeading: "🚀 टॉपर फॉर्मूला और शॉर्टकट वॉल्ट",
+                ytHeading: "इस टॉपिक के लिए टॉप टीचर्स के YouTube लेक्चर",
+                predTitle: "टियर-2 पोस्ट प्रिडिक्टर (390 अंकों में से)",
+                t1CutoffHeading: "SSC CGL टियर-1 कटऑफ ट्रेंड्स (2023–2025) और 2026 सुरक्षित लक्ष्य",
+                postCutoffHeading: "पोस्ट-वाइज टियर-2 फाइनल कटऑफ मैट्रिक्स (390 अंकों में से)",
+                plannerHeading: "टॉपर का दैनिक 8-घंटे का टाइमटेबल (प्री + मेन्स एक साथ)",
+                vaultHeading: "⚡ अंतिम समय के लिए महत्वपूर्ण फॉर्मूला और नियम चीट शीट"
+            }
+        };
+
+        // =========================================================================
+        // 2. COMPLETE 5-SUBJECT SYLLABUS, BILINGUAL NOTES & YOUTUBE LECTURES
+        // =========================================================================
+        const subjectsData = {
+            maths: {
+                name: { en: "Quantitative Aptitude", hi: "गणित (Quantitative Aptitude)" },
+                badge: "MATHS",
+                topics: [
+                    {
+                        id: "m1",
+                        title: { en: "Percentage & Successive Change", hi: "प्रतिशतता (Percentage) और क्रमिक परिवर्तन" },
+                        preWt: "1–2 Qs", mainsWt: "2–3 Qs", tag: "Foundation",
+                        concepts: {
+                            en: [
+                                "<strong>Fraction-to-Percentage Mastery:</strong> Memorize 1/2 to 1/25 (e.g., 1/6 = 16.66%, 3/8 = 37.5%, 5/12 = 41.66%) to avoid decimal multiplication.",
+                                "<strong>AB Rule (Constant Product):</strong> When Expenditure = Price × Consumption is fixed, a +x/y rise in Price forces a −x/(x+y) drop in Consumption.",
+                                "<strong>High-Frequency TCS Areas:</strong> Election valid/invalid chains, Pass/Fail number line gaps, Fresh vs Dry fruit constant pulp, and Income-Tax inverse ratio."
+                            ],
+                            hi: [
+                                "<strong>भिन्न से प्रतिशत (Fraction Mastery):</strong> 1/2 से 1/25 तक के मान (जैसे 1/6 = 16.66%, 3/8 = 37.5%, 5/12 = 41.66%) कंठस्थ रखें ताकि दशमलव गुणा से बचा जा सके।",
+                                "<strong>AB नियम (स्थिर गुणनफल):</strong> जब खर्च = मूल्य × खपत स्थिर हो, तो मूल्य में +x/y की वृद्धि होने पर खपत में −x/(x+y) की कमी करनी होगी।",
+                                "<strong>TCS के पसंदीदा सवाल:</strong> चुनाव के वैध/अवैध वोट, पास/फेल नंबर लाइन गैप, ताजे बनाम सूखे फल (स्थिर गूदा), और आयकर (Income Tax) अनुपात।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Smart Swap: a% of b = b% of a",
+                                "• Net Successive: (x + y + xy/100)%",
+                                "• Same ±x% Change: Always Loss = (x²/100)%",
+                                "• Pass/Fail Gap: (y − x)% = Fail_Marks + Extra_Marks",
+                                "• Tax Rate: [ΔNet / (ΔTax + ΔNet)] × 100"
+                            ],
+                            hi: [
+                                "• स्मार्ट स्वैप: a% of b = b% of a",
+                                "• क्रमिक परिवर्तन: (x + y + xy/100)%",
+                                "• समान ±x% बदलाव: हमेशा हानि = (x²/100)%",
+                                "• पास/फेल अंतर: (y − x)% = फेल अंक + अतिरिक्त अंक",
+                                "• टैक्स दर: [ΔNet / (ΔTax + ΔNet)] × 100"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aditya Ranjan Sir (Rankers Gurukul)",
+                                title: "Complete Percentage Marathon — Basic to Mains Level (TCS PYQs)",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            },
+                            {
+                                teacher: "Bhutesh Sir (e1 Coaching Center)",
+                                title: "Percentage All Concepts & Best Shortcuts for SSC CGL",
+                                duration: "Concept + PYQ",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "m2",
+                        title: { en: "Profit, Loss, Discount & Dishonest Dealer", hi: "लाभ, हानि, बट्टा (Discount) और बेईमान दुकानदार" },
+                        preWt: "2 Qs", mainsWt: "3 Qs", tag: "High Weightage",
+                        concepts: {
+                            en: [
+                                "<strong>CP : MP Golden Ratio:</strong> CP / MP = (100 − Discount%) / (100 + Profit%). This single formula solves 70% of marked-price PYQs.",
+                                "<strong>Dishonest Shopkeeper:</strong> Use Ratio Method (Money Paid : Money Received) × (Weight Given : Weight Claimed).",
+                                "<strong>Successive Discounts:</strong> Equivalent single discount of x% and y% is (x + y − xy/100)%."
+                            ],
+                            hi: [
+                                "<strong>CP : MP गोल्डन अनुपात:</strong> CP / MP = (100 − Discount%) / (100 + Profit%)। यह एक सूत्र 70% अंकित मूल्य वाले प्रश्नों को सेकंडों में हल करता है।",
+                                "<strong>बेईमान दुकानदार:</strong> अनुपात विधि लगाएं: (दिया गया पैसा : लिया गया पैसा) × (तौला गया वजन : दिखाया गया वजन)।",
+                                "<strong>क्रमिक छूट (Successive Discount):</strong> x% और y% की दो छूटों के बराबर एकल छूट = (x + y − xy/100)%।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• CP : MP = (100 − D%) : (100 + P%)",
+                                "• Profit% = [(SP − CP) / CP] × 100",
+                                "• Free Article Discount% = [Free / (Paid + Free)] × 100",
+                                "• Same SP & Same ±x% P/L: Always Loss = (x²/100)%"
+                            ],
+                            hi: [
+                                "• CP : MP = (100 − D%) : (100 + P%)",
+                                "• लाभ% = [(SP − CP) / CP] × 100",
+                                "• मुफ्त वस्तु छूट% = [मुफ्त / (खरीदी + मुफ्त)] × 100",
+                                "• समान SP और समान ±x% लाभ/हानि: हमेशा हानि = (x²/100)%"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aditya Ranjan Sir (Rankers Gurukul)",
+                                title: "Profit & Loss Complete Class — Dishonest Dealer & CP:MP Tricks",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            },
+                            {
+                                teacher: "Gagan Pratap Maths",
+                                title: "Profit, Loss & Discount TCS 2023-24 Best Questions",
+                                duration: "PYQ Booster",
+                                url: "https://www.youtube.com/watch?v=GPCF32Y8e5c",
+                                embedId: "GPCF32Y8e5c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "m3",
+                        title: { en: "Ratio, Mixture, Partnership & Ages", hi: "अनुपात, मिश्रण (Mixture), साझेदारी और आयु" },
+                        preWt: "2 Qs", mainsWt: "3 Qs", tag: "Scoring",
+                        concepts: {
+                            en: [
+                                "<strong>Cross-Product Method:</strong> Whenever two ratios change by fixed numbers (e.g., Income-Expenditure or Ages), cross-multiply to find 1 unit value immediately.",
+                                "<strong>Mixture Replacement:</strong> Final Pure Quantity = Initial × (1 − Replaced/Total)^n.",
+                                "<strong>Partnership Profit:</strong> Profit Ratio = (Capital₁ × Time₁) : (Capital₂ × Time₂)."
+                            ],
+                            hi: [
+                                "<strong>क्रॉस-प्रोडक्ट विधि:</strong> जब दो अनुपातों में निश्चित संख्या जोड़ी या घटाई जाए (जैसे आय-व्यय या आयु), तो तिरछा गुणा करके तुरंत 1 यूनिट का मान निकालें।",
+                                "<strong>मिश्रण प्रतिस्थापन:</strong> अंतिम शुद्ध मात्रा = प्रारंभिक × (1 − निकाली गई मात्रा/कुल मात्रा)^n।",
+                                "<strong>साझेदारी लाभ:</strong> लाभ का अनुपात = (पूंजी₁ × समय₁) : (पूंजी₂ × समय₂)।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Mean Proportional of a, b = √(ab)",
+                                "• Third Proportional of a, b = b² / a",
+                                "• Fourth Proportional of a, b, c = (b × c) / a",
+                                "• Alligation Ratio = (Cheaper − Mean) : (Mean − Dearer)"
+                            ],
+                            hi: [
+                                "• मध्यानुपाती (Mean Proportional) = √(ab)",
+                                "• तृतीयानुपाती (Third Proportional) = b² / a",
+                                "• चतुर्थानुपाती (Fourth Proportional) = (b × c) / a",
+                                "• एलिगेशन अनुपात = (सस्ता − औसत) : (औसत − महंगा)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aditya Ranjan Sir (Rankers Gurukul)",
+                                title: "Ratio & Proportion + Mixture Alligation Complete Revision",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=GPCF32Y8e5c",
+                                embedId: "GPCF32Y8e5c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "m4",
+                        title: { en: "Simple & Compound Interest (CI Tree & Installments)", hi: "साधारण और चक्रवृद्धि ब्याज (CI ट्री और किस्तें)" },
+                        preWt: "1–2 Qs", mainsWt: "2 Qs", tag: "Must Do",
+                        concepts: {
+                            en: [
+                                "<strong>Effective CI Rate (2 Years):</strong> r + r + r²/100 (e.g., 10% → 21%, 5% → 10.25%, 8% → 16.64%).",
+                                "<strong>CI − SI Difference:</strong> For 2 Years = P(r/100)²; For 3 Years = P(r/100)² × (3 + r/100).",
+                                "<strong>CI Installments:</strong> Use Ratio Power Method (1st yr: a → b, 2nd yr: a² → b²) and equalize installment column b."
+                            ],
+                            hi: [
+                                "<strong>2 वर्ष की प्रभावी CI दर:</strong> r + r + r²/100 (जैसे 10% → 21%, 5% → 10.25%, 8% → 16.64%)।",
+                                "<strong>CI − SI का अंतर:</strong> 2 वर्ष के लिए = P(r/100)²; 3 वर्ष के लिए = P(r/100)² × (3 + r/100)।",
+                                "<strong>CI किस्त (Installment):</strong> अनुपात घात विधि (पहला वर्ष: a → b, दूसरा वर्ष: a² → b²) लगाएं और किस्त b को बराबर करें।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• SI = (P × R × T) / 100",
+                                "• 2-Yr CI − SI = P × (R/100)²",
+                                "• Half-Yearly: Rate = R/2, Time = 2T",
+                                "• 8-Monthly / 5-Monthly: Rate = R × (Months/12)"
+                            ],
+                            hi: [
+                                "• SI = (P × R × T) / 100",
+                                "• 2-वर्ष CI − SI = P × (R/100)²",
+                                "• छमाही (Half-Yearly): दर = R/2, समय = 2T",
+                                "• 8-मासिक / 5-मासिक: दर = R × (महीने/12)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aditya Ranjan Sir (Rankers Gurukul)",
+                                title: "Compound Interest (CI) All Concepts + Installments Shortcut",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            }
+                        ]
+                    },
+                    {
+                        id: "m5",
+                        title: { en: "Time & Work, Pipes & Time-Speed-Distance", hi: "समय और कार्य, पाइप-टंकी और चाल-समय-दूरी" },
+                        preWt: "2–3 Qs", mainsWt: "3–4 Qs", tag: "High Weightage",
+                        concepts: {
+                            en: [
+                                "<strong>LCM Work Method:</strong> Total Work = LCM of days. Efficiency = Total Work / Days. Subtract efficiency if someone leaves before completion.",
+                                "<strong>MDH Masala Formula:</strong> (M₁ × D₁ × H₁ × E₁) / W₁ = (M₂ × D₂ × H₂ × E₂) / W₂.",
+                                "<strong>TSD & Race:</strong> When Distance is constant, Speed ∝ 1/Time. In Circular Track, Meeting at start = LCM(L/S₁, L/S₂)."
+                            ],
+                            hi: [
+                                "<strong>LCM कार्य विधि:</strong> कुल कार्य = दिनों का LCM। क्षमता = कुल कार्य / दिन। यदि कोई काम खत्म होने से पहले छोड़े, तो उसके हिस्से का काम जोड़ दें।",
+                                "<strong>MDH सूत्र:</strong> (M₁ × D₁ × H₁ × E₁) / W₁ = (M₂ × D₂ × H₂ × E₂) / W₂।",
+                                "<strong>चाल-समय-दूरी और रेस:</strong> जब दूरी स्थिर हो, तो चाल ∝ 1/समय। वृत्ताकार ट्रैक पर शुरुआती बिंदु पर मिलने का समय = LCM(L/S₁, L/S₂)।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Average Speed (Equal Dist) = 2xy / (x + y)",
+                                "• Distance = [(S₁ × S₂) / |S₁ − S₂|] × ΔTime",
+                                "• Boat Downstream = B + W | Upstream = B − W",
+                                "• km/h to m/s = × (5/18) | m/s to km/h = × (18/5)"
+                            ],
+                            hi: [
+                                "• औसत चाल (समान दूरी) = 2xy / (x + y)",
+                                "• दूरी = [(S₁ × S₂) / |S₁ − S₂|] × समय अंतर",
+                                "• धारा के साथ = B + W | धारा के विपरीत = B − W",
+                                "• km/h से m/s = × (5/18) | m/s से km/h = × (18/5)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Bhutesh Sir (e1 Coaching Center)",
+                                title: "Time, Speed & Distance + Circular Race Complete Concept",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "m6",
+                        title: { en: "Algebra, Trigonometry & Geometry (Advance Maths)", hi: "बीजगणित, त्रिकोणमिति और ज्यामिति (एडवांस मैथ्स)" },
+                        preWt: "8–10 Qs", mainsWt: "12–14 Qs", tag: "Rank Decider",
+                        concepts: {
+                            en: [
+                                "<strong>Algebra Symmetry & Value Putting:</strong> Master x + 1/x = k chains up to power 7, and a³ + b³ + c³ − 3abc = 0 when a + b + c = 0 or a = b = c.",
+                                "<strong>Trigonometry Identities:</strong> sec²θ − tan²θ = 1 (so secθ + tanθ = 1/(secθ − tanθ)). Use θ = 45° or 0°/90° when options are independent of θ.",
+                                "<strong>Geometry & Mensuration 3D:</strong> Triangle centers (Incenter = 90° + A/2, Circumcenter = 2A), Circle tangents (PA×PB = PT²), and Cone/Cylinder/Sphere volume ratios."
+                            ],
+                            hi: [
+                                "<strong>बीजगणित (Algebra):</strong> x + 1/x = k से घात 7 तक के मान और a³ + b³ + c³ − 3abc के चारों रूप कंठस्थ करें।",
+                                "<strong>त्रिकोणमिति (Trigonometry):</strong> sec²θ − tan²θ = 1 तथा वैल्यू पुटिंग (θ = 45° या 0°/90°) का प्रयोग करें।",
+                                "<strong>ज्यामिति और क्षेत्रमिति 3D:</strong> त्रिभुज के केंद्र (अंतःकेंद्र = 90° + A/2, परिकेंद्र = 2A), वृत्त की स्पर्श रेखा (PA×PB = PT²), और शंकु/बेलन/गोले के आयतन सूत्र।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• If x + 1/x = k → x² + 1/x² = k² − 2; x³ + 1/x³ = k³ − 3k",
+                                "• a³+b³+c³−3abc = ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²]",
+                                "• Circle Intersecting Chords: PA × PB = PC × PD",
+                                "• Frustum Vol = (1/3)πh(R² + r² + Rr)"
+                            ],
+                            hi: [
+                                "• यदि x + 1/x = k → x² + 1/x² = k² − 2; x³ + 1/x³ = k³ − 3k",
+                                "• a³+b³+c³−3abc = ½(a+b+c)[(a−b)²+(b−c)²+(c−a)²]",
+                                "• जीवा प्रतिच्छेदन: PA × PB = PC × PD",
+                                "• छिन्नक (Frustum) आयतन = (1/3)πh(R² + r² + Rr)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aditya Ranjan Sir (Rankers Gurukul)",
+                                title: "Complete Advance Maths Marathon (Algebra + Trig + Geometry)",
+                                duration: "Full Marathon",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            }
+                        ]
+                    }
+                ]
+            },
+            reasoning: {
+                name: { en: "General Intelligence & Reasoning", hi: "तर्कशक्ति (Reasoning)" },
+                badge: "REASONING",
+                topics: [
+                    {
+                        id: "r1",
+                        title: { en: "Coding-Decoding, Number Series & Set Analogy", hi: "कोडिंग-डिकोडिंग, नंबर सीरीज और सेट एनालॉजी" },
+                        preWt: "8–10 Qs", mainsWt: "10–12 Qs", tag: "Highest Yield",
+                        concepts: {
+                            en: [
+                                "<strong>Place Value & Opposite Pairs:</strong> Memorize EJOTY (5,10,15,20,25) and opposite pairs (Sum = 27: AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN).",
+                                "<strong>Number Series Step-Form:</strong> Always take 1st difference and 2nd difference (Double Difference). Watch for n³ ± n and prime gaps.",
+                                "<strong>Set Analogy (a, b, c):</strong> Combine the two smaller numbers (a, c) using addition/multiplication/squares to generate the largest number (b)."
+                            ],
+                            hi: [
+                                "<strong>स्थानीय मान और विपरीत जोड़े:</strong> EJOTY (5,10,15,20,25) और विपरीत अक्षर (योग = 27: AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN) याद रखें।",
+                                "<strong>नंबर सीरीज स्टेप-फॉर्म:</strong> हमेशा पहला अंतर और दूसरा अंतर (Double Difference) निकालें। n³ ± n पर विशेष ध्यान दें।",
+                                "<strong>सेट एनालॉजी (a, b, c):</strong> दो छोटी संख्याओं को जोड़कर या गुणा करके सबसे बड़ी संख्या बनाने का प्रयास करें।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Opposite Letter = 27 − Forward_Rank",
+                                "• Cube Series: 0, 6, 24, 60, 120, 210 (n³ − n)",
+                                "• Prime Series: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+                            ],
+                            hi: [
+                                "• विपरीत अक्षर = 27 − सीधा क्रम",
+                                "• घन सीरीज: 0, 6, 24, 60, 120, 210 (n³ − n)",
+                                "• अभाज्य सीरीज: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Vikramjeet Sir (Rankers Gurukul)",
+                                title: "Coding-Decoding & Number Series Complete TCS PYQ Class",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            }
+                        ]
+                    },
+                    {
+                        id: "r2",
+                        title: { en: "Syllogism (100-50 Method) & Statement-Conclusion", hi: "न्याय निगमन (Syllogism 100-50) और कथन-निष्कर्ष" },
+                        preWt: "2–3 Qs", mainsWt: "4–5 Qs", tag: "Mains Critical",
+                        concepts: {
+                            en: [
+                                "<strong>100-50 Income-Expense Rule:</strong> All = (100, 50), No = (100, 100), Some = (50, 50), Some Not = (50, 100). Income (Statement) must always be ≥ Expense (Conclusion).",
+                                "<strong>Connection Rule:</strong> Two statements connect only if the common word has value 100 in at least one statement.",
+                                "<strong>Mains Critical Reasoning:</strong> In Statement-Assumption / Cause-Effect, never go outside the scope of the given statement."
+                            ],
+                            hi: [
+                                "<strong>100-50 आय-व्यय नियम:</strong> सभी = (100, 50), कोई नहीं = (100, 100), कुछ = (50, 50), कुछ नहीं = (50, 100)। कथन (आय) हमेशा निष्कर्ष (व्यय) से बड़ा या बराबर होना चाहिए।",
+                                "<strong>जोड़ने का नियम:</strong> दो कथन तभी जुड़ेंगे जब दोनों में उभयनिष्ठ (Common) शब्द का मान कम से कम एक जगह 100 हो।",
+                                "<strong>मेन्स क्रिटिकल रीजनिंग:</strong> कथन-पूर्वधारणा में दिए गए कथन के दायरे से बाहर न सोचें।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• (+) + (+) = (+) Conclusion",
+                                "• (+) + (−) = (−) Conclusion",
+                                "• (−) + (−) = No Definite Conclusion",
+                                "• Either-Or: Both False + Same Elements + (Some + No)"
+                            ],
+                            hi: [
+                                "• (+) + (+) = (+) निष्कर्ष",
+                                "• (+) + (−) = (−) निष्कर्ष",
+                                "• (−) + (−) = कोई निश्चित निष्कर्ष नहीं",
+                                "• या तो (Either-Or): दोनों गलत + समान तत्व + (कुछ + कोई नहीं)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Piyush Varshney Sir",
+                                title: "Syllogism 100-50 Complete Concept + Either-Or & Possibility",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "r3",
+                        title: { en: "Seating Arrangement, Blood Relations & Direction", hi: "बैठक व्यवस्था, रक्त संबंध और दिशा-दूरी" },
+                        preWt: "3–4 Qs", mainsWt: "5–6 Qs", tag: "High Weightage",
+                        concepts: {
+                            en: [
+                                "<strong>Circular Seating (Facing Center):</strong> Left = Clockwise, Right = Anti-Clockwise. 'Who' refers to the 2nd person; 'And' refers to the 1st person.",
+                                "<strong>Coded Blood Relations:</strong> Always decode equations like `P + Q × R − S` from Right to Left and check generation gaps.",
+                                "<strong>Direction NESW Trick:</strong> Cancel North with South and East with West; apply Pythagoras triplets (3-4-5, 5-12-13, 8-15-17)."
+                            ],
+                            hi: [
+                                "<strong>वृत्ताकार बैठक (केंद्र की ओर मुख):</strong> बायां = दक्षिणावर्त (Clockwise), दायां = वामावर्त (Anti-Clockwise)। 'जो (Who)' दूसरे व्यक्ति के लिए और 'और (And)' पहले व्यक्ति के लिए आता है।",
+                                "<strong>कोडेड रक्त संबंध:</strong> `P + Q × R − S` जैसे समीकरणों को हमेशा दाएं से बाएं (Right to Left) हल करें।",
+                                "<strong>दिशा NESW ट्रिक:</strong> उत्तर को दक्षिण से और पूर्व को पश्चिम से काटें; अंत में पाइथागोरस त्रिक लगाएं।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Row Total = Left + Right − 1",
+                                "• Overlap Between = (Left + Right) − Total − 2",
+                                "• Clock Angle θ = |30H − (11/2)M|"
+                            ],
+                            hi: [
+                                "• कुल व्यक्ति = बायां + दायां − 1",
+                                "• ओवरलैप बीच के व्यक्ति = (बायां + दायां) − कुल − 2",
+                                "• घड़ी कोण θ = |30H − (11/2)M|"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Vikramjeet Sir (Rankers Gurukul)",
+                                title: "Seating Arrangement & Blood Relation Mains Level PYQs",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            }
+                        ]
+                    },
+                    {
+                        id: "r4",
+                        title: { en: "Dice, Counting Figures, Mirror & BODMAS", hi: "पासा (Dice), आकृति गिनना, दर्पण और BODMAS" },
+                        preWt: "5–6 Qs", mainsWt: "5–6 Qs", tag: "100% Accuracy",
+                        concepts: {
+                            en: [
+                                "<strong>Dice Rules:</strong> 1-Common Face → Rotate clockwise from common face. 2-Common Faces → Remaining 3rd faces are opposite. Open Dice → Alternate boxes are opposite.",
+                                "<strong>Counting Triangles:</strong> Divided into 'n' vertical parts = n(n+1)/2 × Horizontal Floors. Diagonal square = Parts × 2.",
+                                "<strong>BODMAS Sign Interchange:</strong> Always test the option where `÷` divides cleanly without leaving a fraction."
+                            ],
+                            hi: [
+                                "<strong>पासा (Dice) नियम:</strong> 1 सतह समान → समान अंक से Clockwise घूमें। 2 सतह समान → बची हुई तीसरी सतह विपरीत होगी। खुला पासा → हर एकांतर (Alternate) बॉक्स विपरीत होता है।",
+                                "<strong>त्रिभुज गिनना:</strong> n भागों में बंटा त्रिभुज = n(n+1)/2 × क्षैतिज मंजिलें। विकर्ण वाला वर्ग = कुल भाग × 2।",
+                                "<strong>BODMAS चिह्न बदलना:</strong> सबसे पहले उस विकल्प को जांचें जहां `÷` का चिह्न पूरी तरह विभाजित होता हो।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• 0-Face Painted Inner Cubes = (n − 2)³",
+                                "• Grid Squares (n×n) = 1² + 2² + ... + n²",
+                                "• Clock Mirror Time = 11:60 − Given_Time"
+                            ],
+                            hi: [
+                                "• बिना रंग वाले आंतरिक घन = (n − 2)³",
+                                "• ग्रिड वर्ग (n×n) = 1² + 2² + ... + n²",
+                                "• घड़ी दर्पण समय = 11:60 − दिया गया समय"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Vikramjeet Sir (Rankers Gurukul)",
+                                title: "Dice, Cube & Counting Figures Complete Tricks",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=GPCF32Y8e5c",
+                                embedId: "GPCF32Y8e5c"
+                            }
+                        ]
+                    }
+                ]
+            },
+            english: {
+                name: { en: "English Comprehension", hi: "अंग्रेजी (English Comprehension)" },
+                badge: "ENGLISH",
+                topics: [
+                    {
+                        id: "e1",
+                        title: { en: "Grammar Core: Subject-Verb Agreement, Tenses & Conditionals", hi: "व्याकरण (Grammar): Subject-Verb Agreement, Tense और Conditionals" },
+                        preWt: "4–5 Qs", mainsWt: "8–10 Qs", tag: "High Weightage",
+                        concepts: {
+                            en: [
+                                "<strong>SVA Connector Rule:</strong> With `as well as, along with, together with, besides`, the verb agrees with the <strong>1st Subject</strong>. With `Neither...nor, Either...or, Not only...but also`, verb agrees with the <strong>Nearest Subject</strong>.",
+                                "<strong>3 Golden Conditional Structures:</strong><br>1) If + Present Simple → Future (will + V1)<br>2) If + Past Simple (V2 / were) → would + V1<br>3) If + Past Perfect (had + V3) → would have + V3.",
+                                "<strong>Fixed Prepositions & Inversion:</strong> Hardly/Scarcely...when, No sooner...than (always followed by inverted helping verb: `No sooner did he arrive than...`)."
+                            ],
+                            hi: [
+                                "<strong>SVA नियम:</strong> `as well as, along with, together with` के साथ क्रिया (Verb) <strong>पहले Subject</strong> के अनुसार आती है। `Neither...nor, Either...or` में <strong>नजदीकी Subject</strong> के अनुसार।",
+                                "<strong>3 मुख्य Conditional वाक्य:</strong><br>1) If + V1 → will + V1<br>2) If + V2/were → would + V1<br>3) If + had + V3 → would have + V3।",
+                                "<strong>Inversion नियम:</strong> Hardly/Scarcely के साथ `when` और No sooner के साथ `than` तथा तुरंत बाद Helping Verb आती है।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Each / Every / Either / Neither + Singular Verb",
+                                "• A number of + Plural Verb | The number of + Singular Verb",
+                                "• It is high time + Subject + V2 (Past Indefinite)",
+                                "• Prefer / Senior / Junior / Inferior + 'to' (never 'than')"
+                            ],
+                            hi: [
+                                "• Each / Every / Either / Neither + एकवचन क्रिया",
+                                "• A number of + बहुवचन क्रिया | The number of + एकवचन क्रिया",
+                                "• It is high time + Subject + V2 (Past Indefinite)",
+                                "• Prefer / Senior / Junior / Inferior + 'to' ('than' नहीं)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Rani Ma'am (UC Live)",
+                                title: "60 Important Rules of Grammar — Complete SSC CGL Marathon",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            },
+                            {
+                                teacher: "Aman Vashishth Sir",
+                                title: "Complete English Grammar Foundation for SSC CGL Pre + Mains",
+                                duration: "Concept Class",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "e2",
+                        title: { en: "Active-Passive Voice & Direct-Indirect Narration", hi: "Active-Passive Voice और Direct-Indirect Narration" },
+                        preWt: "2–3 Qs", mainsWt: "6–8 Qs", tag: "100% Free Marks",
+                        concepts: {
+                            en: [
+                                "<strong>Voice Golden Rule (Zero Tense Change):</strong> Tense NEVER changes in Active-Passive! Only `be + V3` is inserted (V1 → is/am/are + V3; V2 → was/were + V3; has/have → has/have been + V3; V-ing → being + V3).",
+                                "<strong>Narration Golden Rule (Backshift):</strong> When reporting verb is in Past (`said`), Present shifts to Past, `will → would`, `can → could`, `now → then`, `yesterday → the previous day`.",
+                                "<strong>Interrogative Narration:</strong> Always change question order (`did he go?`) into assertive order (`he had gone`) and remove question mark."
+                            ],
+                            hi: [
+                                "<strong>Voice का नियम (Tense नहीं बदलता):</strong> Active-Passive में Tense कभी नहीं बदलता, केवल `be + V3` जुड़ता है (V1 → is/am/are + V3; V2 → was/were + V3; V-ing → being + V3)।",
+                                "<strong>Narration का नियम:</strong> जब Reporting Verb Past (`said`) में हो, तो Present को Past में बदलें (`will → would`, `can → could`, `yesterday → the previous day`)।",
+                                "<strong>प्रश्नवाचक वाक्य:</strong> Narration में प्रश्नवाचक वाक्य को साधारण वाक्य (Subject + Verb) में बदलें।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Voice Elimination: Check Helping Verb + V3 first!",
+                                "• Let + Object + be + V3 (Imperative Passive)",
+                                "• Universal Truth in Narration: No Tense Change"
+                            ],
+                            hi: [
+                                "• Voice ट्रिक: सबसे पहले Helping Verb + V3 चेक करें!",
+                                "• Imperative Passive: Let + Object + be + V3",
+                                "• सार्वभौमिक सत्य (Universal Truth): Tense नहीं बदलता"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Rani Ma'am (UC Live)",
+                                title: "Voice & Narration Complete PYQ Practice (100% Accuracy Trick)",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            }
+                        ]
+                    },
+                    {
+                        id: "e3",
+                        title: { en: "Vocabulary: Blackbook Synonyms, Antonyms, OWS & Idioms", hi: "शब्दावली (Vocabulary): Synonyms, Antonyms, OWS और Idioms" },
+                        preWt: "8–10 Qs", mainsWt: "12–15 Qs", tag: "Mains Gamechanger",
+                        concepts: {
+                            en: [
+                                "<strong>Root Word Strategy:</strong> Master Latin/Greek roots (`Bene` = good, `Mal` = bad, `Omni` = all, `Chron` = time, `Cide` = killing, `Phobia` = fear, `Mania` = obsession).",
+                                "<strong>TCS Repetition Rule:</strong> 85% of SSC CGL Tier-1 & Tier-2 vocabulary comes directly from previous 5 years' TCS papers (CGL, CHSL, CPO, MTS).",
+                                "<strong>Tone Elimination:</strong> Identify whether the target word has a Positive (+), Negative (−), or Neutral tone and eliminate opposite-tone options."
+                            ],
+                            hi: [
+                                "<strong>रूट वर्ड तकनीक:</strong> मुख्य लैटिन/ग्रीक रूट्स (`Bene` = अच्छा, `Mal` = बुरा, `Cide` = हत्या, `Phobia` = डर, `Mania` = जुनून) याद करें।",
+                                "<strong>TCS रिपीट नियम:</strong> SSC CGL प्री और मेन्स की 85% वोकैब पिछले 5 वर्षों के TCS पेपर्स से ही दोहराई जाती है।",
+                                "<strong>टोन एलिमिनेशन:</strong> शब्द का भाव (सकारात्मक + या नकारात्मक −) पहचान कर विपरीत विकल्प हटाएं।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Daily Quota: 25 OWS + 25 Idioms + 20 Syn/Ant",
+                                "• Revision Cycle: Day 1 → Day 3 → Day 7 → Day 21"
+                            ],
+                            hi: [
+                                "• दैनिक लक्ष्य: 25 OWS + 25 मुहावरे + 20 पर्यायवाची/विलोम",
+                                "• रिवीजन चक्र: दिन 1 → दिन 3 → दिन 7 → दिन 21"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Rani Ma'am / Aman Vashishth Sir",
+                                title: "Complete TCS Repeated Vocabulary Marathon (OWS + Idioms + Syn/Ant)",
+                                duration: "Vocab Booster",
+                                url: "https://www.youtube.com/watch?v=GPCF32Y8e5c",
+                                embedId: "GPCF32Y8e5c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "e4",
+                        title: { en: "Reading Comprehension, Cloze Test & PQRS Para-Jumbles", hi: "Reading Comprehension, Cloze Test और PQRS पैरा-जंबल" },
+                        preWt: "6–8 Qs", mainsWt: "15–18 Qs", tag: "135 Marks Core",
+                        concepts: {
+                            en: [
+                                "<strong>PQRS Mandatory Pairs:</strong> Look for Noun → Pronoun links (e.g., 'Dr. Kalam' in P followed by 'He' in R), Chronological years, and Full Form → Abbreviation links.",
+                                "<strong>Cloze Test Context Flow:</strong> Read the entire passage once before filling blanks to catch tense (Past vs Present) and tone (Optimistic vs Critical).",
+                                "<strong>Tier-2 RC Strategy:</strong> Read questions first to spot keywords, then scan the passage—never assume facts outside the passage."
+                            ],
+                            hi: [
+                                "<strong>PQRS अनिवार्य जोड़े:</strong> संज्ञा → सर्वनाम (Noun → Pronoun), कालक्रम (Years), और Full Form → Short Form के जोड़े बनाएं।",
+                                "<strong>Cloze Test नियम:</strong> खाली स्थान भरने से पहले पूरा पैराग्राफ एक बार पढ़ें ताकि Tense और टोन समझ आ सके।",
+                                "<strong>टियर-2 पैसेज रणनीति:</strong> पहले प्रश्न पढ़ें, कीवर्ड पकड़ें और फिर पैसेज में उत्तर खोजें।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Introductory Sentence Rule: Never starts with However/Therefore/He/Thus",
+                                "• Collocation Check: Fixed verb + preposition pairs in Cloze Test"
+                            ],
+                            hi: [
+                                "• शुरुआती वाक्य: कभी भी However/Therefore/He/Thus से शुरू नहीं होता",
+                                "• Collocation: निश्चित क्रिया + प्रीपोजिशन जोड़े पहचानें"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Aman Vashishth Sir",
+                                title: "PQRS Para-Jumbles & Cloze Test Elimination Masterclass",
+                                duration: "Mains Special",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            }
+                        ]
+                    }
+                ]
+            },
+            gk: {
+                name: { en: "General Awareness (GK / GS)", hi: "सामान्य अध्ययन (GK / GS)" },
+                badge: "GK / GS",
+                topics: [
+                    {
+                        id: "g1",
+                        title: { en: "Indian Polity & Constitution (Articles, Amendments & Parliament)", hi: "भारतीय राजव्यवस्था (संविधान, अनुच्छेद, संशोधन और संसद)" },
+                        preWt: "3–4 Qs", mainsWt: "4–5 Qs", tag: "Highest ROI",
+                        concepts: {
+                            en: [
+                                "<strong>Must-Know Articles:</strong> Fundamental Rights (Art 12–35: Art 17 Untouchability, Art 21 Life, Art 32 Remedies), DPSP (Art 36–51: Art 40 Panchayat, Art 44 UCC), President (Art 52–72), Parliament (Art 79–123), Supreme Court (Art 124–147), CAG (Art 148), Election Commission (Art 324).",
+                                "<strong>Major Amendments:</strong> 42nd (1976 Mini Constitution), 44th (1978 Right to Property removed), 61st (Voting age 21→18), 73rd & 74th (Panchayat & Municipality), 86th (Art 21A), 101st (GST).",
+                                "<strong>Sources of Constitution:</strong> Fundamental Rights & Judicial Review (USA), DPSP (Ireland), Parliamentary System & Single Citizenship (UK), Concurrent List (Australia), Fundamental Duties (USSR)."
+                            ],
+                            hi: [
+                                "<strong>महत्वपूर्ण अनुच्छेद:</strong> मौलिक अधिकार (अनुच्छेद 12–35: 17 अस्पृश्यता, 21 प्राण एवं दैहिक स्वतंत्रता, 32 संवैधानिक उपचार), DPSP (36–51: 40 पंचायत, 44 UCC), राष्ट्रपति (52–72), संसद (79–123), CAG (148), निर्वाचन आयोग (324)।",
+                                "<strong>प्रमुख संशोधन:</strong> 42वां (1976 लघु संविधान), 44वां (1978 संपत्ति का अधिकार हटा), 61वां (मतदान आयु 21→18), 73वां-74वां (पंचायत-नगरपालिका), 86वां (21A), 101वां (GST)।",
+                                "<strong>संविधान के स्रोत:</strong> मौलिक अधिकार (USA), DPSP (आयरलैंड), संसदीय प्रणाली (ब्रिटेन), समवर्ती सूची (ऑस्ट्रेलिया), मौलिक कर्तव्य (रूस)।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• 12 Schedules Trick: TEARS OF OLD PM",
+                                "• Money Bill = Article 110 (Lok Sabha Speaker certifies)",
+                                "• Joint Sitting = Article 108 (Summoned by President, Presided by Speaker)"
+                            ],
+                            hi: [
+                                "• 12 अनुसूचियां ट्रिक: TEARS OF OLD PM",
+                                "• धन विधेयक (Money Bill) = अनुच्छेद 110",
+                                "• संयुक्त बैठक = अनुच्छेद 108 (राष्ट्रपति बुलाता है, अध्यक्ष अध्यक्षता करता है)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Parmar SSC (Parmar Sir)",
+                                title: "Complete Indian Polity One-Shot Marathon for SSC CGL",
+                                duration: "Full Marathon",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "g2",
+                        title: { en: "Modern, Medieval & Ancient History (Chronology & Movements)", hi: "इतिहास (आधुनिक, मध्यकालीन और प्राचीन भारत)" },
+                        preWt: "3–4 Qs", mainsWt: "4–5 Qs", tag: "High Weightage",
+                        concepts: {
+                            en: [
+                                "<strong>Modern History (1857–1947):</strong> 1857 Revolt centers, INC Sessions (1885 Bombay, 1907 Surat Split, 1916 Lucknow, 1924 Belgaum-Gandhi, 1929 Lahore-Purna Swaraj), Gandhian Era (Champaran 1917, Non-Cooperation 1920, Civil Disobedience 1930, Quit India 1942).",
+                                "<strong>Delhi Sultanate & Mughals:</strong> Slave, Khilji, Tughlaq, Sayyid, Lodi dynasties; Battles of Panipat (1526, 1556, 1761), Battle of Plassey (1757) & Buxar (1764).",
+                                "<strong>Ancient India:</strong> Indus Valley sites, Buddhism & Jainism Councils, Mauryan (Ashoka Edicts) & Gupta Golden Age."
+                            ],
+                            hi: [
+                                "<strong>आधुनिक इतिहास (1857–1947):</strong> 1857 की क्रांति, कांग्रेस अधिवेशन (1885 बंबई, 1907 सूरत फूट, 1924 बेलगाम-गांधीजी, 1929 लाहौर-पूर्ण स्वराज), गांधी युग (चंपारण 1917, असहयोग 1920, सविनय अवज्ञा 1930, भारत छोड़ो 1942)।",
+                                "<strong>दिल्ली सल्तनत और मुगल:</strong> गुलाम, खिलजी, तुगलक, सैय्यद, लोदी वंश; पानीपत के युद्ध (1526, 1556, 1761), प्लासी (1757) और बक्सर (1764)।",
+                                "<strong>प्राचीन भारत:</strong> सिंधु घाटी स्थल, बौद्ध और जैन संगीतियां, मौर्य (अशोक के शिलालेख) और गुप्त काल।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Sultanate Order: Gulab Khile To Saans Lo (Slave, Khilji, Tughlaq, Sayyid, Lodi)",
+                                "• Mughal Order: BHAJSA (Babur, Humayun, Akbar, Jahangir, Shah Jahan, Aurangzeb)"
+                            ],
+                            hi: [
+                                "• सल्तनत क्रम: गुलाम → खिलजी → तुगलक → सैय्यद → लोदी",
+                                "• मुगल क्रम: बाबर → हुमायूं → अकबर → जहांगीर → शाहजहां → औरंगजेब"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Parmar SSC (Parmar Sir)",
+                                title: "Complete History Marathon (Ancient + Medieval + Modern) SSC PYQs",
+                                duration: "Full Marathon",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            }
+                        ]
+                    },
+                    {
+                        id: "g3",
+                        title: { en: "Geography, Economics & General Science (NCERT Core)", hi: "भूगोल, अर्थशास्त्र और सामान्य विज्ञान (NCERT)" },
+                        preWt: "6–8 Qs", mainsWt: "8–10 Qs", tag: "Core GS",
+                        concepts: {
+                            en: [
+                                "<strong>Indian Geography:</strong> Himalayan & Peninsular River systems (tributaries), Soil types, National Parks & Biosphere Reserves, Census 2011 (Literacy, Sex Ratio, Density).",
+                                "<strong>Economics:</strong> Five-Year Plans (1st to 12th), RBI Monetary Policy (Repo, Reverse Repo, CRR, SLR), Budget & GDP concepts.",
+                                "<strong>General Science:</strong> Physics (SI Units, Optics, Electricity), Chemistry (Common names, Acids/Bases, Periodic Table), Biology (Vitamins & Deficiencies, Cell organelles, Human diseases)."
+                            ],
+                            hi: [
+                                "<strong>भारतीय भूगोल:</strong> हिमालयी और प्रायद्वीपीय नदियां (सहायक नदियां), मिट्टी के प्रकार, राष्ट्रीय उद्यान, और जनगणना 2011 (साक्षरता, लिंगानुपात, घनत्व)।",
+                                "<strong>अर्थशास्त्र:</strong> पंचवर्षीय योजनाएं (1 से 12), RBI मौद्रिक नीति (रेपो रेट, रिवर्स रेपो, CRR, SLR), बजट और GDP।",
+                                "<strong>सामान्य विज्ञान:</strong> भौतिकी (SI मात्रक, प्रकाशिकी), रसायन (रासायनिक नाम, अम्ल-क्षार), जीवविज्ञान (विटामिन और रोग, कोशिका अंग)।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Census 2011 Highest Literacy: Kerala (94%) | Lowest: Bihar (61.8%)",
+                                "• Vitamins: A (Retinol), B1 (Thiamine), C (Ascorbic), D (Calciferol), E (Tocopherol), K (Phylloquinone)"
+                            ],
+                            hi: [
+                                "• जनगणना 2011 सर्वाधिक साक्षरता: केरल (94%) | न्यूनतम: बिहार (61.8%)",
+                                "• विटामिन: A (रेटिनॉल), B1 (थायमीन), C (एस्कॉर्बिक), D (कैल्सिफेरॉल), K (फिलोक्विनोन)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Parmar SSC (Parmar Sir)",
+                                title: "Complete Geography + General Science One-Shot for SSC CGL",
+                                duration: "Full Masterclass",
+                                url: "https://www.youtube.com/watch?v=GPCF32Y8e5c",
+                                embedId: "GPCF32Y8e5c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "g4",
+                        title: { en: "Static GK & Current Affairs (Dances, Festivals, Awards, Sports)", hi: "स्टैटिक GK और करंट अफेयर्स (लोक नृत्य, त्योहार, पुरस्कार, खेल)" },
+                        preWt: "8–10 Qs", mainsWt: "6–8 Qs", tag: "TCS Favorite",
+                        concepts: {
+                            en: [
+                                "<strong>8 Classical Dances & Exponents:</strong> Bharatanatyam (TN), Kathak (UP), Kathakali & Mohiniyattam (Kerala), Kuchipudi (AP), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam).",
+                                "<strong>Musical Gharanas & Instruments:</strong> Pandit Ravi Shankar (Sitar), Zakir Hussain (Tabla), Bismillah Khan (Shehnai), Hariprasad Chaurasia (Flute), Shivkumar Sharma (Santoor).",
+                                "<strong>Current Affairs (Last 10 Months):</strong> Padma Awards, Bharat Ratna, Olympics/Asian Games/Cricket World Cup, Government Schemes, Books & Authors."
+                            ],
+                            hi: [
+                                "<strong>8 शास्त्रीय नृत्य और कलाकार:</strong> भरतनाट्यम (तमिलनाडु), कथक (उत्तर प्रदेश), कथकली और मोहिनीअट्टम (केरल), कुचिपुड़ी (आंध्र प्रदेश), ओडिसी (ओडिशा), मणिपुरी (मणिपुर), सत्त्रिया (असम)।",
+                                "<strong>वाद्ययंत्र और वादक:</strong> पं. रविशंकर (सितार), जाकिर हुसैन (तबला), बिस्मिल्लाह खान (शहनाई), हरिप्रसाद चौरसिया (बांसुरी), शिवकुमार शर्मा (संतूर)।",
+                                "<strong>करंट अफेयर्स (पिछले 10 महीने):</strong> पद्म पुरस्कार, खेल प्रतियोगिताएं, सरकारी योजनाएं, पुस्तकें और लेखक।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Oldest Classical Dance: Bharatanatyam | Newest (2000): Sattriya",
+                                "• Major Festivals: Hornbill (Nagaland), Losar (Ladakh), Pongal (TN), Onam (Kerala)"
+                            ],
+                            hi: [
+                                "• सबसे प्राचीन शास्त्रीय नृत्य: भरतनाट्यम | नवीनतम (2000): सत्त्रिया",
+                                "• प्रमुख त्योहार: हॉर्नबिल (नागालैंड), लोसार (लद्दाख), पोंगल (तमिलनाडु), ओणम (केरल)"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Parmar SSC / RBE (Shubham Jain)",
+                                title: "Static GK Complete Revision (Classical Dance, Music, Festivals)",
+                                duration: "Static Booster",
+                                url: "https://www.youtube.com/watch?v=Q_0Gzd-26ik",
+                                embedId: "Q_0Gzd-26ik"
+                            }
+                        ]
+                    }
+                ]
+            },
+            computer: {
+                name: { en: "Computer Knowledge (Tier-2)", hi: "कंप्यूटर ज्ञान (Tier-2 Qualifying)" },
+                badge: "COMPUTER",
+                topics: [
+                    {
+                        id: "c1",
+                        title: { en: "Computer Architecture, Memory Hierarchy & I/O Devices", hi: "कंप्यूटर आर्किटेक्चर, मेमोरी और इनपुट/आउटपुट डिवाइस" },
+                        preWt: "0 Qs", mainsWt: "5–6 Qs", tag: "Tier-2 Mandatory",
+                        concepts: {
+                            en: [
+                                "<strong>Memory Speed Hierarchy (Fastest to Slowest):</strong> CPU Registers → Cache Memory (SRAM) → Main Memory (RAM - DRAM) → SSD / Hard Disk (Magnetic).",
+                                "<strong>Volatile vs Non-Volatile:</strong> RAM (SRAM, DRAM) is Volatile (loses data on power off). ROM (PROM, EPROM, EEPROM) is Non-Volatile.",
+                                "<strong>Memory Units:</strong> 1 Nibble = 4 bits, 1 Byte = 8 bits, 1 KB = 1024 Bytes, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB."
+                            ],
+                            hi: [
+                                "<strong>मेमोरी गति क्रम (तेज से धीमा):</strong> CPU रजिस्टर → कैश मेमोरी (SRAM) → मुख्य मेमोरी (RAM - DRAM) → SSD / हार्ड डिस्क।",
+                                "<strong>Volatile बनाम Non-Volatile:</strong> RAM अस्थायी (Volatile) मेमोरी है, जबकि ROM (PROM, EPROM, EEPROM) स्थायी (Non-Volatile) मेमोरी है।",
+                                "<strong>मेमोरी इकाइयां:</strong> 1 निबल = 4 बिट, 1 बाइट = 8 बिट, 1 KB = 1024 बाइट, 1 MB = 1024 KB, 1 GB = 1024 MB।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• CPU = ALU (Arithmetic Logic Unit) + CU (Control Unit) + Registers",
+                                "• BIOS is stored in ROM (Firmware)",
+                                "• Cold Boot = Power On from off | Warm Boot = Restart (Ctrl+Alt+Del)"
+                            ],
+                            hi: [
+                                "• CPU = ALU (अंकगणितीय तर्क इकाई) + CU (नियंत्रण इकाई) + रजिस्टर",
+                                "• BIOS हमेशा ROM में संग्रहीत होता है",
+                                "• कोल्ड बूट = बंद से चालू करना | वार्म बूट = रीस्टार्ट करना"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Arora Educator / RBE Computer",
+                                title: "Complete Computer Knowledge Marathon for SSC CGL Tier-2",
+                                duration: "Tier-2 Special",
+                                url: "https://www.youtube.com/watch?v=aOF9EL_5slI",
+                                embedId: "aOF9EL_5slI"
+                            }
+                        ]
+                    },
+                    {
+                        id: "c2",
+                        title: { en: "MS Office 365 (Word, Excel, PowerPoint Shortcuts) & Networking", hi: "MS Office 365 (Word, Excel, PPT शॉर्टकट) और नेटवर्किंग" },
+                        preWt: "0 Qs", mainsWt: "14–15 Qs", tag: "75% of Computer",
+                        concepts: {
+                            en: [
+                                "<strong>MS Excel & Word Crucial Shortcuts:</strong> `F2` (Edit cell), `F4` (Toggle absolute reference `$A$1`), `Ctrl + ;` (Insert current date), `Ctrl + Shift + :` (Insert time), `Ctrl + K` (Hyperlink), `Shift + F3` (Change case in Word), `F7` (Spell check).",
+                                "<strong>OSI Model 7 Layers:</strong> Physical → Data Link → Network (Router, IP) → Transport (TCP/UDP) → Session → Presentation → Application (HTTP, SMTP, FTP, DNS).",
+                                "<strong>Cyber Security & Ports:</strong> HTTP (Port 80), HTTPS (Port 443), FTP (Port 21), SMTP (Port 25). Phishing, Ransomware, Trojan Horse, Firewall."
+                            ],
+                            hi: [
+                                "<strong>MS Excel और Word शॉर्टकट:</strong> `F2` (सेल एडिट), `F4` (एब्सोल्यूट रेफरेंस `$A$1`), `Ctrl + ;` (वर्तमान दिनांक), `Ctrl + K` (हाइपरलिंक), `Shift + F3` (चेंज केस), `F7` (स्पेलिंग चेक)।",
+                                "<strong>OSI मॉडल की 7 परतें:</strong> Physical → Data Link → Network (Router, IP) → Transport (TCP/UDP) → Session → Presentation → Application (HTTP, SMTP, FTP, DNS)।",
+                                "<strong>साइबर सुरक्षा और पोर्ट:</strong> HTTP (80), HTTPS (443), FTP (21), SMTP (25)। फ़िशिंग, रैंसमवेयर, ट्रोजन हॉर्स, फ़ायरवॉल।"
+                            ]
+                        },
+                        formulas: {
+                            en: [
+                                "• Excel Formula always starts with '=' (e.g. =SUM, =AVERAGE, =VLOOKUP)",
+                                "• IPv4 = 32-bit (4 octets) | IPv6 = 128-bit | MAC Address = 48-bit",
+                                "• PowerPoint Start Slideshow = F5 | Current Slide = Shift + F5"
+                            ],
+                            hi: [
+                                "• Excel फॉर्मूला हमेशा '=' से शुरू होता है",
+                                "• IPv4 = 32-बिट | IPv6 = 128-बिट | MAC एड्रेस = 48-बिट",
+                                "• PowerPoint स्लाइडशो शुरू = F5 | वर्तमान स्लाइड से = Shift + F5"
+                            ]
+                        },
+                        videos: [
+                            {
+                                teacher: "Arora Educator / RBE Computer",
+                                title: "MS Office 365 + Networking & Cyber Security SSC CGL Mains PYQs",
+                                duration: "Full Class",
+                                url: "https://www.youtube.com/watch?v=baBXuUw8UiU",
+                                embedId: "baBXuUw8UiU"
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 3. BILINGUAL TCS-PATTERN PYQ QUESTION BANK (PRE + MAINS)
+        // =========================================================================
+        const cbtQuestionsBank = [
+            // MATHS (PRE & MAINS)
+            {
+                id: "Q1", subject: "maths", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "If A is 28% less than B, and C is 25% less than the sum of A and B, then by what percentage will C be more than A (correct to one decimal place)?",
+                    hi: "यदि A, B से 28% कम है, और C, A और B के योग से 25% कम है, तो C, A से कितने प्रतिशत अधिक होगा (एक दशमलव स्थान तक सही)?"
+                },
+                options: {
+                    en: ["A) 81.2%", "B) 79.2%", "C) 84.3%", "D) 75.5%"],
+                    hi: ["A) 81.2%", "B) 79.2%", "C) 84.3%", "D) 75.5%"]
+                },
+                ans: "B",
+                sol: {
+                    en: "Let B = 100 → A = 72. Sum (A + B) = 172. C = 75% of 172 = (3/4) × 172 = 129. % More = [(129 − 72) / 72] × 100 = (57 / 72) × 100 = 79.16% ≈ 79.2%.",
+                    hi: "माना B = 100 → A = 72। योग (A + B) = 172। C = 172 का 75% = (3/4) × 172 = 129। प्रतिशत अधिक = [(129 − 72) / 72] × 100 = (57 / 72) × 100 = 79.16% ≈ 79.2%।"
+                }
+            },
+            {
+                id: "Q2", subject: "maths", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "A dishonest shopkeeper sells sugar at cost price, but uses a weight of 840 grams instead of 1 kg. What is his actual profit percentage (correct to two decimal places)?",
+                    hi: "एक बेईमान दुकानदार चीनी को क्रय मूल्य पर बेचता है, लेकिन 1 किग्रा के स्थान पर 840 ग्राम के बाट का उपयोग करता है। उसका वास्तविक लाभ प्रतिशत क्या है (दो दशमलव स्थान तक सही)?"
+                },
+                options: {
+                    en: ["A) 16.00%", "B) 19.05%", "C) 18.25%", "D) 20.00%"],
+                    hi: ["A) 16.00%", "B) 19.05%", "C) 18.25%", "D) 20.00%"]
+                },
+                ans: "B",
+                sol: {
+                    en: "Ratio of Cost : Selling = Weight Given : Weight Claimed = 840 : 1000 = 21 : 25. Profit% = (4 / 21) × 100 = 19.047% ≈ 19.05%.",
+                    hi: "क्रय : विक्रय का अनुपात = दिया गया वजन : दिखाया गया वजन = 840 : 1000 = 21 : 25। लाभ% = (4 / 21) × 100 = 19.047% ≈ 19.05%।"
+                }
+            },
+            {
+                id: "Q3", subject: "maths", tier: "Tier-2", exam: "SSC CGL 2022 Tier-2",
+                q: {
+                    en: "If x + 1/x = 5, what is the value of x³ + 1/x³?",
+                    hi: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या है?"
+                },
+                options: {
+                    en: ["A) 110", "B) 125", "C) 140", "D) 115"],
+                    hi: ["A) 110", "B) 125", "C) 140", "D) 115"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Direct Algebra Identity: If x + 1/x = k, then x³ + 1/x³ = k³ − 3k = 5³ − 3(5) = 125 − 15 = 110.",
+                    hi: "सीधा बीजगणित सूत्र: यदि x + 1/x = k, तो x³ + 1/x³ = k³ − 3k = 5³ − 3(5) = 125 − 15 = 110।"
+                }
+            },
+            {
+                id: "Q4", subject: "maths", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "The radius of a right circular cylinder is increased by 20% and its height is decreased by 25%. What is the net percentage change in its volume?",
+                    hi: "एक लंब वृत्तीय बेलन की त्रिज्या में 20% की वृद्धि की जाती है और इसकी ऊंचाई में 25% की कमी की जाती है। इसके आयतन में शुद्ध प्रतिशत परिवर्तन क्या है?"
+                },
+                options: {
+                    en: ["A) 8% Increase", "B) 8% Decrease", "C) 5% Increase", "D) 5% Decrease"],
+                    hi: ["A) 8% वृद्धि", "B) 8% कमी", "C) 5% वृद्धि", "D) 5% कमी"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Vol ∝ r²h. Radius (+20% = 5→6 twice: 25→36), Height (-25% = 4→3). Initial = 25×4 = 100, Final = 36×3 = 108 → +8% Increase.",
+                    hi: "आयतन ∝ r²h। त्रिज्या (+20% = 5→6 दो बार: 25→36), ऊंचाई (-25% = 4→3)। प्रारंभिक = 25×4 = 100, अंतिम = 36×3 = 108 → +8% वृद्धि।"
+                }
+            },
+            {
+                id: "Q5", subject: "maths", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "The difference between Compound Interest and Simple Interest on a certain sum at 10% per annum for 3 years is ₹620. Find the principal sum.",
+                    hi: "एक निश्चित राशि पर 10% वार्षिक दर से 3 वर्षों के लिए चक्रवृद्धि ब्याज और साधारण ब्याज का अंतर ₹620 है। मूलधन ज्ञात कीजिए।"
+                },
+                options: {
+                    en: ["A) ₹20,000", "B) ₹18,000", "C) ₹25,000", "D) ₹15,000"],
+                    hi: ["A) ₹20,000", "B) ₹18,000", "C) ₹25,000", "D) ₹15,000"]
+                },
+                ans: "A",
+                sol: {
+                    en: "At 10% for 3 yrs: CI = 33.1%, SI = 30% → Diff = 3.1%. Given 3.1% = ₹620 → 1% = ₹200 → 100% (Principal) = ₹20,000.",
+                    hi: "10% पर 3 वर्ष के लिए: CI = 33.1%, SI = 30% → अंतर = 3.1%। दिया है 3.1% = ₹620 → 1% = ₹200 → 100% (मूलधन) = ₹20,000।"
+                }
+            },
+
+            // REASONING (PRE & MAINS)
+            {
+                id: "Q6", subject: "reasoning", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "Select the number that will replace the question mark (?) in the series: 0, 6, 24, 60, 120, ?",
+                    hi: "निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर आने वाली संख्या का चयन करें: 0, 6, 24, 60, 120, ?"
+                },
+                options: {
+                    en: ["A) 210", "B) 216", "C) 180", "D) 240"],
+                    hi: ["A) 210", "B) 216", "C) 180", "D) 240"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Standard TCS Cube pattern (n³ − n): 1³−1=0, 2³−2=6, 3³−3=24, 4³−4=60, 5³−5=120, Next = 6³−6 = 216−6 = 210.",
+                    hi: "मानक TCS घन पैटर्न (n³ − n): 1³−1=0, 2³−2=6, 3³−3=24, 4³−4=60, 5³−5=120, अगला = 6³−6 = 216−6 = 210।"
+                }
+            },
+            {
+                id: "Q7", subject: "reasoning", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "Statements: 1) Some cats are dogs. 2) No dog is a rat.<br>Conclusions: I. Some cats are not rats. II. No cat is a rat.",
+                    hi: "कथन: 1) कुछ बिल्लियाँ कुत्ते हैं। 2) कोई कुत्ता चूहा नहीं है।<br>निष्कर्ष: I. कुछ बिल्लियाँ चूहे नहीं हैं। II. कोई बिल्ली चूहा नहीं है।"
+                },
+                options: {
+                    en: ["A) Only conclusion I follows", "B) Only conclusion II follows", "C) Both I and II follow", "D) Neither I nor II follows"],
+                    hi: ["A) केवल निष्कर्ष I अनुसरण करता है", "B) केवल निष्कर्ष II अनुसरण करता है", "C) I और II दोनों अनुसरण करते हैं", "D) न तो I और न ही II अनुसरण करता है"]
+                },
+                ans: "A",
+                sol: {
+                    en: "100-50 Method: Cats(50) are Dogs(50) [+]; No Dog(100) is Rat(100) [-]. Common 'Dog' = 100. Cats income is 50 so 'Some cats are not rats(100)' is TRUE, while 'No cat(100)' is FALSE.",
+                    hi: "100-50 विधि: बिल्ली(50) कुत्ते(50) [+]; कोई कुत्ता(100) चूहा(100) नहीं [-]। 'कुत्ता' = 100 से जुड़ाव सही है। बिल्ली की आय 50 है, इसलिए 'कुछ बिल्लियाँ चूहे नहीं हैं' सही है।"
+                }
+            },
+            {
+                id: "Q8", subject: "reasoning", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "In a certain code language, 'MASTER' is written as 'NZHGVI'. How will 'DOCTOR' be written in that language?",
+                    hi: "एक निश्चित कूट भाषा में, 'MASTER' को 'NZHGVI' लिखा जाता है। उसी भाषा में 'DOCTOR' को कैसे लिखा जाएगा?"
+                },
+                options: {
+                    en: ["A) WLXGLI", "B) WLXGLH", "C) WMXGLI", "D) VLWGKI"],
+                    hi: ["A) WLXGLI", "B) WLXGLH", "C) WMXGLI", "D) VLWGKI"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Opposite Letter Pair rule (Sum = 27): D↔W, O↔L, C↔X, T↔G, O↔L, R↔I → WLXGLI.",
+                    hi: "विपरीत अक्षर जोड़ा नियम (योग = 27): D↔W, O↔L, C↔X, T↔G, O↔L, R↔I → WLXGLI।"
+                }
+            },
+            {
+                id: "Q9", subject: "reasoning", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "If 'A + B' means 'A is father of B', 'A − B' means 'A is mother of B', 'A × B' means 'A is brother of B', how is P related to S in 'P + Q × R − S'?",
+                    hi: "यदि 'A + B' का अर्थ 'A, B का पिता है', 'A − B' का अर्थ 'A, B की माता है', 'A × B' का अर्थ 'A, B का भाई है', तो 'P + Q × R − S' में P, S से किस प्रकार संबंधित है?"
+                },
+                options: {
+                    en: ["A) Maternal Grandfather", "B) Paternal Grandfather", "C) Father", "D) Maternal Uncle"],
+                    hi: ["A) नाना (Maternal Grandfather)", "B) दादा (Paternal Grandfather)", "C) पिता", "D) मामा"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Decode Right-to-Left: R − S (R is mother of S) → Q × R (Q is brother of R) → P + Q (P is father of Q & R). Father of S's mother = Maternal Grandfather.",
+                    hi: "दाएं से बाएं हल करें: R − S (R, S की माता है) → Q × R (Q, R का भाई है) → P + Q (P, Q और R का पिता है)। S की माता के पिता = नाना।"
+                }
+            },
+            {
+                id: "Q10", subject: "reasoning", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "What is the smaller angle between the hour hand and the minute hand of a clock at 4:20?",
+                    hi: "4:20 बजे घड़ी की घंटे की सुई और मिनट की सुई के बीच का छोटा कोण कितना होगा?"
+                },
+                options: {
+                    en: ["A) 10°", "B) 0°", "C) 20°", "D) 15°"],
+                    hi: ["A) 10°", "B) 0°", "C) 20°", "D) 15°"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Clock Angle Formula: θ = |30H − (11/2)M| = |30(4) − 5.5(20)| = |120 − 110| = 10°.",
+                    hi: "घड़ी कोण सूत्र: θ = |30H − (11/2)M| = |30(4) − 5.5(20)| = |120 − 110| = 10°।"
+                }
+            },
+
+            // ENGLISH (PRE & MAINS)
+            {
+                id: "Q11", subject: "english", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "Spot the grammatical error: 'No sooner did the chief guest arrived (A) / than the audience stood up (B) / to welcome him. (C) / No error (D)'",
+                    hi: "व्याकरण की त्रुटि पहचानें: 'No sooner did the chief guest arrived (A) / than the audience stood up (B) / to welcome him. (C) / No error (D)'"
+                },
+                options: {
+                    en: ["A) Part (A)", "B) Part (B)", "C) Part (C)", "D) No error"],
+                    hi: ["A) भाग (A)", "B) भाग (B)", "C) भाग (C)", "D) कोई त्रुटि नहीं"]
+                },
+                ans: "A",
+                sol: {
+                    en: "After 'did', always use base form of verb (V1). Replace 'arrived' with 'arrive' in Part (A).",
+                    hi: "'did' के बाद हमेशा क्रिया का पहला रूप (V1) आता है। भाग (A) में 'arrived' के स्थान पर 'arrive' होगा।"
+                }
+            },
+            {
+                id: "Q12", subject: "english", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "Select the correct Passive Voice: 'The committee is reviewing the new policy proposals.'",
+                    hi: "सही Passive Voice चुनें: 'The committee is reviewing the new policy proposals.'"
+                },
+                options: {
+                    en: [
+                        "A) The new policy proposals are being reviewed by the committee.",
+                        "B) The new policy proposals were being reviewed by the committee.",
+                        "C) The new policy proposals have been reviewed by the committee.",
+                        "D) The new policy proposals is being reviewed by the committee."
+                    ],
+                    hi: [
+                        "A) The new policy proposals are being reviewed by the committee.",
+                        "B) The new policy proposals were being reviewed by the committee.",
+                        "C) The new policy proposals have been reviewed by the committee.",
+                        "D) The new policy proposals is being reviewed by the committee."
+                    ]
+                },
+                ans: "A",
+                sol: {
+                    en: "Present Continuous ('is reviewing') changes to 'are being reviewed' (plural subject 'proposals'). Tense never shifts to past ('were').",
+                    hi: "Present Continuous ('is reviewing') को बहुवचन कर्ता 'proposals' के साथ 'are being reviewed' में बदला जाता है।"
+                }
+            },
+            {
+                id: "Q13", subject: "english", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "Select the most appropriate One-Word Substitution: 'A person who is indifferent to pleasure or pain'",
+                    hi: "सबसे उपयुक्त एक शब्द (One-Word Substitution) चुनें: 'A person who is indifferent to pleasure or pain'"
+                },
+                options: {
+                    en: ["A) Stoic", "B) Cynic", "C) Ascetic", "D) Altruist"],
+                    hi: ["A) Stoic", "B) Cynic", "C) Ascetic", "D) Altruist"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Stoic = One who endures pain/hardship without showing feelings; Altruist = Philanthropist; Ascetic = One who practices severe self-discipline.",
+                    hi: "Stoic = सुख-दुख में समान रहने वाला व्यक्ति; Altruist = परोपकारी; Ascetic = तपस्वी।"
+                }
+            },
+            {
+                id: "Q14", subject: "english", tier: "Tier-2", exam: "SSC CGL 2022 Tier-2",
+                q: {
+                    en: "Select the most appropriate meaning of the idiom: 'To bite the bullet'",
+                    hi: "मुहावरे का सबसे उपयुक्त अर्थ चुनें: 'To bite the bullet'"
+                },
+                options: {
+                    en: [
+                        "A) To face a painful or difficult situation with courage",
+                        "B) To speak harshly to someone",
+                        "C) To waste money on useless things",
+                        "D) To surrender immediately"
+                    ],
+                    hi: [
+                        "A) कठिन या दर्दनाक स्थिति का साहसपूर्वक सामना करना",
+                        "B) किसी से कठोर बात करना",
+                        "C) बेकार चीजों पर पैसा बर्बाद करना",
+                        "D) तुरंत आत्मसमर्पण करना"
+                    ]
+                },
+                ans: "A",
+                sol: {
+                    en: "'To bite the bullet' means to force yourself to do something unpleasant or difficult bravely.",
+                    hi: "'To bite the bullet' का अर्थ किसी कठिन या अप्रिय परिस्थिति का साहस के साथ सामना करना है।"
+                }
+            },
+            {
+                id: "Q15", subject: "english", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "Spot the error: 'The manager as well as the team members (A) / were present at the meeting (B) / yesterday morning. (C) / No error (D)'",
+                    hi: "त्रुटि पहचानें: 'The manager as well as the team members (A) / were present at the meeting (B) / yesterday morning. (C) / No error (D)'"
+                },
+                options: {
+                    en: ["A) Part (B)", "B) Part (A)", "C) Part (C)", "D) No error"],
+                    hi: ["A) भाग (B)", "B) भाग (A)", "C) भाग (C)", "D) कोई त्रुटि नहीं"]
+                },
+                ans: "A",
+                sol: {
+                    en: "With 'as well as', the verb agrees with the 1st Subject ('The manager' = Singular). Replace 'were' with 'was' in Part (B).",
+                    hi: "'as well as' के साथ क्रिया पहले कर्ता ('The manager' = एकवचन) के अनुसार आती है। भाग (B) में 'were' के स्थान पर 'was' होगा।"
+                }
+            },
+
+            // GK / GS (PRE & MAINS)
+            {
+                id: "Q16", subject: "gk", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "Which Article of the Indian Constitution deals with the 'Abolition of Untouchability'?",
+                    hi: "भारतीय संविधान का कौन सा अनुच्छेद 'अस्पृश्यता के उन्मूलन' (Abolition of Untouchability) से संबंधित है?"
+                },
+                options: {
+                    en: ["A) Article 17", "B) Article 16", "C) Article 18", "D) Article 15"],
+                    hi: ["A) अनुच्छेद 17", "B) अनुच्छेद 16", "C) अनुच्छेद 18", "D) अनुच्छेद 15"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Article 17 abolishes untouchability; Article 18 abolishes titles; Article 15 prohibits discrimination.",
+                    hi: "अनुच्छेद 17 अस्पृश्यता का अंत करता है; अनुच्छेद 18 उपाधियों का अंत करता है; अनुच्छेद 15 भेदभाव का निषेध करता है।"
+                }
+            },
+            {
+                id: "Q17", subject: "gk", tier: "Tier-1", exam: "SSC CGL 2024 Tier-1",
+                q: {
+                    en: "Sattriya, recognized as a classical dance form of India in 2000, belongs to which state?",
+                    hi: "वर्ष 2000 में भारत के शास्त्रीय नृत्य के रूप में मान्यता प्राप्त 'सत्त्रिया' (Sattriya) किस राज्य से संबंधित है?"
+                },
+                options: {
+                    en: ["A) Assam", "B) Manipur", "C) Odisha", "D) Kerala"],
+                    hi: ["A) असम", "B) मणिपुर", "C) ओडिशा", "D) केरल"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Sattriya was introduced in the 15th century by Vaishnava saint Srimanta Sankardev in Assam.",
+                    hi: "सत्त्रिया नृत्य की शुरुआत 15वीं शताब्दी में वैष्णव संत श्रीमंत शंकरदेव द्वारा असम में की गई थी।"
+                }
+            },
+            {
+                id: "Q18", subject: "gk", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "Which Constitutional Amendment lowered the voting age in India from 21 years to 18 years?",
+                    hi: "किस संवैधानिक संशोधन द्वारा भारत में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी गई थी?"
+                },
+                options: {
+                    en: ["A) 61st Amendment Act, 1988", "B) 42nd Amendment Act, 1976", "C) 44th Amendment Act, 1978", "D) 73rd Amendment Act, 1992"],
+                    hi: ["A) 61वां संशोधन अधिनियम, 1988", "B) 42वां संशोधन अधिनियम, 1976", "C) 44वां संशोधन अधिनियम, 1978", "D) 73वां संशोधन अधिनियम, 1992"]
+                },
+                ans: "A",
+                sol: {
+                    en: "The 61st Constitutional Amendment Act (enacted in 1988, effective 1989) amended Article 326 to lower voting age to 18.",
+                    hi: "61वें संविधान संशोधन अधिनियम (1988) द्वारा अनुच्छेद 326 में संशोधन करके मतदान की आयु 18 वर्ष की गई।"
+                }
+            },
+            {
+                id: "Q19", subject: "gk", tier: "Tier-1", exam: "SSC CGL 2023 Tier-1",
+                q: {
+                    en: "Which vitamin is scientifically known as 'Phylloquinone' and is essential for blood clotting?",
+                    hi: "किस विटामिन को वैज्ञानिक रूप से 'फिलोक्विनोन' (Phylloquinone) कहा जाता है और यह रक्त का थक्का जमने के लिए आवश्यक है?"
+                },
+                options: {
+                    en: ["A) Vitamin K", "B) Vitamin E", "C) Vitamin D", "D) Vitamin B12"],
+                    hi: ["A) विटामिन K", "B) विटामिन E", "C) विटामिन D", "D) विटामिन B12"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Vitamin K (Phylloquinone) aids blood coagulation; Vitamin E = Tocopherol; Vitamin D = Calciferol.",
+                    hi: "विटामिन K (फिलोक्विनोन) रक्त का थक्का जमाने में मदद करता है; विटामिन E = टोकोफेरॉल; विटामिन D = कैल्सिफेरॉल।"
+                }
+            },
+            {
+                id: "Q20", subject: "gk", tier: "Tier-2", exam: "SSC CGL 2022 Tier-2",
+                q: {
+                    en: "Who presided over the historic 1929 Lahore Session of the Indian National Congress where 'Purna Swaraj' resolution was passed?",
+                    hi: "1929 के भारतीय राष्ट्रीय कांग्रेस के ऐतिहासिक लाहौर अधिवेशन की अध्यक्षता किसने की थी, जिसमें 'पूर्ण स्वराज' का प्रस्ताव पारित हुआ था?"
+                },
+                options: {
+                    en: ["A) Jawaharlal Nehru", "B) Subhas Chandra Bose", "C) Sardar Vallabhbhai Patel", "D) Motilal Nehru"],
+                    hi: ["A) जवाहरलाल नेहरू", "B) सुभाष चंद्र बोस", "C) सरदार वल्लभभाई पटेल", "D) मोतीलाल नेहरू"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Jawaharlal Nehru presided over the December 1929 Lahore Session, declaring 26 January 1930 as Independence Day.",
+                    hi: "दिसंबर 1929 के लाहौर अधिवेशन की अध्यक्षता जवाहरलाल नेहरू ने की थी।"
+                }
+            },
+
+            // COMPUTER (TIER-2 MANDATORY)
+            {
+                id: "Q21", subject: "computer", tier: "Tier-2", exam: "SSC CGL 2024 Tier-2",
+                q: {
+                    en: "Which of the following is the fastest memory in a computer system?",
+                    hi: "निम्नलिखित में से कौन सी कंप्यूटर सिस्टम की सबसे तेज मेमोरी है?"
+                },
+                options: {
+                    en: ["A) CPU Registers", "B) Cache Memory", "C) DRAM", "D) Solid State Drive (SSD)"],
+                    hi: ["A) CPU रजिस्टर", "B) कैश मेमोरी", "C) DRAM", "D) सॉलिड स्टेट ड्राइव (SSD)"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Speed Hierarchy: CPU Registers > L1/L2/L3 Cache > RAM > SSD > HDD.",
+                    hi: "गति क्रम: CPU रजिस्टर > कैश मेमोरी > RAM > SSD > हार्ड डिस्क।"
+                }
+            },
+            {
+                id: "Q22", subject: "computer", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "In MS Excel 365, which function key is used to edit the active cell directly?",
+                    hi: "MS Excel 365 में, सक्रिय सेल (Active Cell) को सीधे संपादित (Edit) करने के लिए किस फंक्शन कुंजी का उपयोग किया जाता है?"
+                },
+                options: {
+                    en: ["A) F2", "B) F4", "C) F5", "D) F7"],
+                    hi: ["A) F2", "B) F4", "C) F5", "D) F7"]
+                },
+                ans: "A",
+                sol: {
+                    en: "F2 edits the active cell; F4 toggles absolute/relative cell references ($A$1); F7 runs Spell Check.",
+                    hi: "F2 सक्रिय सेल को एडिट करता है; F4 सेल रेफरेंस ($A$1) बदलता है; F7 स्पेलिंग चेक करता है।"
+                }
+            },
+            {
+                id: "Q23", subject: "computer", tier: "Tier-2", exam: "SSC CGL 2023 Tier-2",
+                q: {
+                    en: "On which layer of the OSI Model does a Network Router operate?",
+                    hi: "नेटवर्क राउटर (Router) OSI मॉडल की किस परत (Layer) पर कार्य करता है?"
+                },
+                options: {
+                    en: ["A) Network Layer (Layer 3)", "B) Data Link Layer (Layer 2)", "C) Transport Layer (Layer 4)", "D) Physical Layer (Layer 1)"],
+                    hi: ["A) नेटवर्क लेयर (Layer 3)", "B) डेटा लिंक लेयर (Layer 2)", "C) ट्रांसपोर्ट लेयर (Layer 4)", "D) फिजिकल लेयर (Layer 1)"]
+                },
+                ans: "A",
+                sol: {
+                    en: "Router works on Layer 3 (Network Layer - IP packets); Switch/Bridge works on Layer 2 (Data Link - MAC frames); Hub works on Layer 1.",
+                    hi: "राउटर लेयर 3 (नेटवर्क लेयर - IP) पर काम करता है; स्विच लेयर 2 (डेटा लिंक - MAC) पर; हब लेयर 1 पर।"
+                }
+            },
+            {
+                id: "Q24", subject: "computer", tier: "Tier-2", exam: "SSC CGL 2024 Tier-2",
+                q: {
+                    en: "What is the bit-length of an IPv6 address?",
+                    hi: "IPv6 एड्रेस की बिट-लंबाई (Bit-length) कितनी होती है?"
+                },
+                options: {
+                    en: ["A) 128 bits", "B) 32 bits", "C) 48 bits", "D) 64 bits"],
+                    hi: ["A) 128 बिट्स", "B) 32 बिट्स", "C) 48 बिट्स", "D) 64 बिट्स"]
+                },
+                ans: "A",
+                sol: {
+                    en: "IPv4 = 32 bits, MAC Address = 48 bits, IPv6 = 128 bits (written in hexadecimal).",
+                    hi: "IPv4 = 32 बिट्स, MAC एड्रेस = 48 बिट्स, IPv6 = 128 बिट्स (हेक्साडेसिमल में लिखा जाता है)।"
+                }
+            },
+            {
+                id: "Q25", subject: "computer", tier: "Tier-2", exam: "SSC CGL 2022 Tier-2",
+                q: {
+                    en: "Which default port number is used by HTTPS (Hypertext Transfer Protocol Secure)?",
+                    hi: "HTTPS (Hypertext Transfer Protocol Secure) द्वारा किस डिफ़ॉल्ट पोर्ट नंबर का उपयोग किया जाता है?"
+                },
+                options: {
+                    en: ["A) 443", "B) 80", "C) 21", "D) 25"],
+                    hi: ["A) 443", "B) 80", "C) 21", "D) 25"]
+                },
+                ans: "A",
+                sol: {
+                    en: "HTTPS = Port 443, HTTP = Port 80, FTP = Port 21, SMTP = Port 25.",
+                    hi: "HTTPS = पोर्ट 443, HTTP = पोर्ट 80, FTP = पोर्ट 21, SMTP = पोर्ट 25।"
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 4. OFFICIAL CUTOFF DATA (2023-2025) & TIER-2 POST MATRIX
+        // =========================================================================
+        const tier1CutoffData = [
+            { cat: "UR", y23: "150.04", y24: "153.18", y25: "148.50", safe26: "155+ Raw" },
+            { cat: "OBC", y23: "145.93", y24: "146.26", y25: "143.00", safe26: "148+ Raw" },
+            { cat: "EWS", y23: "143.44", y24: "142.01", y25: "139.50", safe26: "145+ Raw" },
+            { cat: "SC", y23: "126.68", y24: "126.80", y25: "124.00", safe26: "130+ Raw" },
+            { cat: "ST", y23: "118.16", y24: "114.67", y25: "112.50", safe26: "118+ Raw" }
+        ];
+
+        const postCutoffMatrix = [
+            {
+                post: { en: "ASO in Ministry of External Affairs (MEA)", hi: "ASO — विदेश मंत्रालय (MEA)" },
+                gp: "Level-7 (4600 GP)", cpt: "CPT + DEST",
+                c24: { UR: 334, OBC: 328, EWS: 327, SC: 306, ST: 294 },
+                t26: { UR: 338, OBC: 332, EWS: 331, SC: 310, ST: 298 }
+            },
+            {
+                post: { en: "Income Tax Inspector (CBDT)", hi: "इनकम टैक्स इंस्पेक्टर (CBDT)" },
+                gp: "Level-7 (4600 GP)", cpt: "DEST Only",
+                c24: { UR: 331, OBC: 325, EWS: 324, SC: 302, ST: 290 },
+                t26: { UR: 335, OBC: 329, EWS: 328, SC: 306, ST: 294 }
+            },
+            {
+                post: { en: "ASO in Central Secretariat Service (CSS)", hi: "ASO — केंद्रीय सचिवालय सेवा (CSS)" },
+                gp: "Level-7 (4600 GP)", cpt: "CPT + DEST",
+                c24: { UR: 326, OBC: 320, EWS: 319, SC: 297, ST: 285 },
+                t26: { UR: 330, OBC: 324, EWS: 323, SC: 301, ST: 289 }
+            },
+            {
+                post: { en: "GST / Central Excise Inspector (CBIC)", hi: "GST / सेंट्रल एक्साइज इंस्पेक्टर (CBIC)" },
+                gp: "Level-7 (4600 GP)", cpt: "CPT + DEST",
+                c24: { UR: 321, OBC: 315, EWS: 314, SC: 292, ST: 280 },
+                t26: { UR: 325, OBC: 319, EWS: 318, SC: 296, ST: 284 }
+            },
+            {
+                post: { en: "Sub-Inspector in CBI / NIA", hi: "सब-इंस्पेक्टर (CBI / NIA)" },
+                gp: "Level-7 (4600 GP)", cpt: "DEST Only",
+                c24: { UR: 324, OBC: 318, EWS: 317, SC: 295, ST: 283 },
+                t26: { UR: 328, OBC: 322, EWS: 321, SC: 299, ST: 287 }
+            },
+            {
+                post: { en: "Auditor in CAG / CGDA", hi: "ऑडिटर (CAG / CGDA)" },
+                gp: "Level-5 (2800 GP)", cpt: "DEST Only",
+                c24: { UR: 312, OBC: 306, EWS: 305, SC: 283, ST: 270 },
+                t26: { UR: 316, OBC: 310, EWS: 309, SC: 287, ST: 274 }
+            },
+            {
+                post: { en: "Tax Assistant (CBDT / CBIC)", hi: "टैक्स असिस्टेंट (CBDT / CBIC)" },
+                gp: "Level-4 (2400 GP)", cpt: "Higher DEST",
+                c24: { UR: 307, OBC: 301, EWS: 300, SC: 278, ST: 265 },
+                t26: { UR: 311, OBC: 305, EWS: 304, SC: 282, ST: 269 }
+            }
+        ];
+
+        // =========================================================================
+        // 5. CORE NAVIGATION & LANGUAGE CONTROLLER
+        // =========================================================================
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem("ssc_cgl_lang", lang);
+
+            const enBtn = document.getElementById("lang-btn-en");
+            const hiBtn = document.getElementById("lang-btn-hi");
+            if (lang === "en") {
+                enBtn.className = "font-mono-code text-xs px-3 py-1.5 rounded-lg font-bold transition bg-indigo-600 text-white shadow";
+                hiBtn.className = "text-xs px-3 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+            } else {
+                hiBtn.className = "text-xs px-3 py-1.5 rounded-lg font-bold transition bg-indigo-600 text-white shadow";
+                enBtn.className = "font-mono-code text-xs px-3 py-1.5 rounded-lg font-bold transition text-slate-400 hover:text-white";
+            }
+
+            applyStaticTranslations();
+            renderSyllabusTab();
+            renderStudyTab();
+            renderCutoffSection();
+            renderPlannerSection();
+            if (currentMainTab === "cbt") {
+                if (cbtSession.active) renderActiveCbtUI();
+                else if (cbtSession.submitted) renderCbtResultsUI();
+                else renderCbtLobby();
+            }
+        }
+
+        function applyStaticTranslations() {
+            const t = uiText[currentLang];
+            document.getElementById("header-subtitle").textContent = t.subtitle;
+            document.getElementById("global-readiness-label").textContent = t.readiness;
+
+            const navBtns = document.querySelectorAll(".main-nav-btn");
+            navBtns.forEach((btn, idx) => {
+                btn.querySelector("span").textContent = t.navTabs[idx];
+            });
+
+            document.getElementById("t1-card-title").textContent = t.t1Title;
+            document.getElementById("t1-note").textContent = t.t1Note;
+            document.getElementById("t2-card-title").textContent = t.t2Title;
+            document.getElementById("t2-note").textContent = t.t2Note;
+            document.getElementById("syllabus-tracker-heading").textContent = t.sylHeading;
+            document.getElementById("syllabus-tracker-sub").textContent = t.sylSub;
+            document.getElementById("study-select-subj-label").textContent = t.studySelectSubj;
+            document.getElementById("lesson-concepts-heading").textContent = t.conceptsHeading;
+            document.getElementById("lesson-formulas-heading").textContent = t.formulasHeading;
+            document.getElementById("lesson-yt-heading").textContent = t.ytHeading;
+            document.getElementById("pred-title").textContent = t.predTitle;
+            document.getElementById("t1-cutoff-heading").textContent = t.t1CutoffHeading;
+            document.getElementById("post-cutoff-heading").textContent = t.postCutoffHeading;
+            document.getElementById("planner-heading").textContent = t.plannerHeading;
+            document.getElementById("vault-heading").textContent = t.vaultHeading;
+        }
+
+        function switchMainTab(tabName) {
+            currentMainTab = tabName;
+            ["syllabus", "study", "cbt", "cutoff", "planner"].forEach(name => {
+                const sec = document.getElementById(`section-${name}`);
+                const btn = document.getElementById(`nav-tab-${name}`);
+                if (name === tabName) {
+                    sec.classList.remove("hidden");
+                    btn.className = "main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-2 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40";
+                } else {
+                    sec.classList.add("hidden");
+                    btn.className = "main-nav-btn shrink-0 text-xs sm:text-sm px-3.5 py-2 rounded-lg font-semibold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60";
+                }
+            });
+
+            if (tabName === "cbt" && !cbtSession.active && !cbtSession.submitted) {
+                renderCbtLobby();
+            }
+        }
+
+        function updateGlobalReadiness() {
+            let totalCount = 0;
+            Object.values(subjectsData).forEach(s => totalCount += s.topics.length);
+            const doneCount = completedTopics.size;
+            const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+            document.getElementById("global-readiness-pct").textContent = `${pct}% (${doneCount}/${totalCount})`;
+            document.getElementById("global-readiness-bar").style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 6. TAB 1: SYLLABUS & EXAM PATTERN RENDERER
+        // =========================================================================
+        function renderSyllabusTab() {
+            // Tier-1 Table
+            const t1Rows = currentLang === "en" ? [
+                ["General Intelligence & Reasoning", "25", "50", "47.5+"],
+                ["General Awareness (GK/GS)", "25", "50", "32.0+"],
+                ["Quantitative Aptitude (Maths)", "25", "50", "45.0+"],
+                ["English Comprehension", "25", "50", "45.0+"]
+            ] : [
+                ["सामान्य बुद्धिमत्ता और तर्कशक्ति", "25", "50", "47.5+"],
+                ["सामान्य जागरूकता (GK/GS)", "25", "50", "32.0+"],
+                ["गणित (Quantitative Aptitude)", "25", "50", "45.0+"],
+                ["अंग्रेजी बोधगम्यता (English)", "25", "50", "45.0+"]
+            ];
+            document.getElementById("t1-pattern-tbody").innerHTML = t1Rows.map(r => `
+                <tr>
+                    <td class="py-2.5 font-medium text-slate-200">${r[0]}</td>
+                    <td class="py-2.5 text-center font-mono-code text-slate-300">${r[1]}</td>
+                    <td class="py-2.5 text-center font-mono-code text-slate-300">${r[2]}</td>
+                    <td class="py-2.5 text-right font-mono-code font-bold text-emerald-400">${r[3]}</td>
+                </tr>
+            `).join("");
+
+            // Tier-2 Table
+            const t2Rows = currentLang === "en" ? [
+                ["Sec-I: Mathematical Abilities", "30", "90", "1 Hr", "Merit"],
+                ["Sec-I: Reasoning & Gen. Intelligence", "30", "90", "(Combined)", "Merit"],
+                ["Sec-II: English Language & Comp.", "45", "135", "1 Hr", "Merit"],
+                ["Sec-II: General Awareness", "25", "75", "(Combined)", "Merit"],
+                ["Sec-III: Computer Knowledge", "20", "60", "15 Mins", "Qualifying"],
+                ["Session-II: DEST Typing Test", "2000 Keys", "—", "15 Mins", "Qualifying"]
+            ] : [
+                ["सेक्शन-I: गणितीय योग्यता (Maths)", "30", "90", "1 घंटा", "मेरिट (390)"],
+                ["सेक्शन-I: तर्कशक्ति (Reasoning)", "30", "90", "(संयुक्त)", "मेरिट (390)"],
+                ["सेक्शन-II: अंग्रेजी भाषा (English)", "45", "135", "1 घंटा", "मेरिट (390)"],
+                ["सेक्शन-II: सामान्य जागरूकता (GK)", "25", "75", "(संयुक्त)", "मेरिट (390)"],
+                ["सेक्शन-III: कंप्यूटर ज्ञान", "20", "60", "15 मिनट", "क्वालिफाइंग"],
+                ["सेशन-II: DEST टाइपिंग टेस्ट", "2000 की", "—", "15 मिनट", "क्वालिफाइंग"]
+            ];
+            document.getElementById("t2-pattern-tbody").innerHTML = t2Rows.map(r => `
+                <tr>
+                    <td class="py-2 font-medium text-slate-200">${r[0]}</td>
+                    <td class="py-2 text-center font-mono-code text-slate-300">${r[1]}</td>
+                    <td class="py-2 text-center font-mono-code text-slate-300">${r[2]}</td>
+                    <td class="py-2 text-center font-mono-code text-slate-400">${r[3]}</td>
+                    <td class="py-2 text-right font-mono-code font-bold ${r[4].includes('Merit') || r[4].includes('मेरिट') ? 'text-emerald-400' : 'text-amber-300'}">${r[4]}</td>
+                </tr>
+            `).join("");
+
+            // Subject Filter Pills
+            const pillsEl = document.getElementById("syllabus-subject-pills");
+            pillsEl.innerHTML = Object.entries(subjectsData).map(([key, subj]) => {
+                const active = key === activeSyllabusSubject;
+                return `
+                    <button onclick="activeSyllabusSubject='${key}'; renderSyllabusTab()"
+                        class="text-xs px-3 py-1.5 rounded-lg font-bold transition
+                        ${active ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'}">
+                        ${subj.name[currentLang]}
+                    </button>
+                `;
+            }).join("");
+
+            // Topic Checklist Cards
+            const subj = subjectsData[activeSyllabusSubject];
+            document.getElementById("syllabus-topics-grid").innerHTML = subj.topics.map(t => {
+                const isDone = completedTopics.has(t.id);
+                return `
+                    <div class="p-4 rounded-xl bg-slate-950/90 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300">
+                                    ${t.tag}
+                                </span>
+                                <button onclick="toggleTopicComplete('${t.id}')"
+                                    class="font-mono-code text-xs px-2.5 py-0.5 rounded border transition font-bold
+                                    ${isDone ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
+                                    ${isDone ? (currentLang === 'en' ? '✓ Done' : '✓ पूर्ण') : (currentLang === 'en' ? '○ Mark' : '○ टिक करें')}
+                                </button>
+                            </div>
+                            <h4 class="text-sm font-bold text-white leading-snug">${t.title[currentLang]}</h4>
+                            <div class="flex gap-2 font-mono-code text-[11px] text-slate-400">
+                                <span>Pre: <b class="text-cyan-300">${t.preWt}</b></span>
+                                <span>•</span>
+                                <span>Mains: <b class="text-emerald-300">${t.mainsWt}</b></span>
+                            </div>
+                        </div>
+
+                        <button onclick="openTopicInStudyHub('${activeSyllabusSubject}', '${t.id}')"
+                            class="w-full py-2 px-3 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/40 font-mono-code text-xs font-bold transition">
+                            ${currentLang === 'en' ? 'Study Notes + YouTube →' : 'नोट्स + वीडियो देखें →'}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            updateGlobalReadiness();
+        }
+
+        function toggleTopicComplete(id) {
+            if (completedTopics.has(id)) completedTopics.delete(id);
+            else completedTopics.add(id);
+            localStorage.setItem("ssc_cgl_completed_v2", JSON.stringify([...completedTopics]));
+            renderSyllabusTab();
+            renderStudyTab();
+        }
+
+        function openTopicInStudyHub(subjKey, topicId) {
+            activeStudySubject = subjKey;
+            activeStudyTopicId = topicId;
+            switchMainTab("study");
+            renderStudyTab();
+        }
+
+        // =========================================================================
+        // 7. TAB 2: TOPIC STUDY HUB + YOUTUBE MASTERCLASSES
+        // =========================================================================
+        function renderStudyTab() {
+            const subjSelect = document.getElementById("study-subject-select");
+            subjSelect.innerHTML = Object.entries(subjectsData).map(([key, s]) =>
+                `<option value="${key}" ${key === activeStudySubject ? "selected" : ""}>${s.name[currentLang]}</option>`
+            ).join("");
+
+            const subj = subjectsData[activeStudySubject];
+            if (!subj.topics.some(t => t.id === activeStudyTopicId)) {
+                activeStudyTopicId = subj.topics[0].id;
+            }
+
+            // Sidebar Topic List
+            document.getElementById("study-topic-list").innerHTML = subj.topics.map(t => {
+                const isActive = t.id === activeStudyTopicId;
+                const isDone = completedTopics.has(t.id);
+                return `
+                    <button onclick="activeStudyTopicId='${t.id}'; renderStudyTab()"
+                        class="shrink-0 lg:shrink text-left text-xs px-3 py-2.5 rounded-xl border transition flex items-center justify-between gap-2
+                        ${isActive ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-200 font-bold' : 'bg-slate-900/50 border-transparent text-slate-400 hover:bg-slate-800/80 hover:text-white'}">
+                        <span class="truncate">${t.title[currentLang]}</span>
+                        <span class="${isDone ? 'text-emerald-400 font-bold' : 'text-slate-600'} shrink-0">${isDone ? '✓' : '○'}</span>
+                    </button>
+                `;
+            }).join("");
+
+            // Active Lesson Content
+            const topic = subj.topics.find(t => t.id === activeStudyTopicId) || subj.topics[0];
+            document.getElementById("lesson-subj-badge").textContent = subj.name[currentLang].toUpperCase();
+            document.getElementById("lesson-pre-wt").textContent = `Pre: ${topic.preWt}`;
+            document.getElementById("lesson-mains-wt").textContent = `Mains: ${topic.mainsWt}`;
+            document.getElementById("lesson-title").textContent = topic.title[currentLang];
+
+            const isDone = completedTopics.has(topic.id);
+            const mBtn = document.getElementById("lesson-mastery-btn");
+            if (isDone) {
+                mBtn.className = "font-mono-code text-xs px-3.5 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/20 text-emerald-300 font-bold";
+                mBtn.textContent = currentLang === "en" ? "✓ Completed" : "✓ पूर्ण हो गया";
+            } else {
+                mBtn.className = "font-mono-code text-xs px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-emerald-500/40 text-slate-300 font-bold";
+                mBtn.textContent = currentLang === "en" ? "○ Mark Completed" : "○ पूर्ण चिह्नित करें";
+            }
+
+            document.getElementById("lesson-concepts-list").innerHTML = topic.concepts[currentLang]
+                .map(c => `<li class="pl-3 border-l-2 border-amber-500/60">${c}</li>`).join("");
+
+            document.getElementById("lesson-formulas-box").innerHTML = topic.formulas[currentLang]
+                .map(f => `<div class="p-2 rounded-lg bg-slate-950/90 border border-slate-800/90">${f}</div>`).join("");
+
+            // Curated YouTube Masterclasses Cards + Embedded Player
+            document.getElementById("lesson-yt-grid").innerHTML = topic.videos.map((v, idx) => `
+                <div class="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col justify-between">
+                    <div class="aspect-video w-full bg-slate-900 relative">
+                        <iframe class="w-full h-full"
+                            src="https://www.youtube.com/embed/${v.embedId}"
+                            title="${v.title}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-3.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2 font-mono-code text-[11px]">
+                            <span class="text-red-400 font-bold">${v.teacher}</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">${v.duration}</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-bold text-white leading-snug">${v.title}</h4>
+                        <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 font-mono-code text-xs text-cyan-400 hover:text-cyan-300 underline pt-1">
+                            <span>${currentLang === 'en' ? 'Open directly on YouTube ↗' : 'YouTube पर खोलें ↗'}</span>
+                        </a>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function onStudySubjectChange(newSubj) {
+            activeStudySubject = newSubj;
+            activeStudyTopicId = subjectsData[newSubj].topics[0].id;
+            renderStudyTab();
+        }
+
+        function toggleCurrentLessonMastery() {
+            toggleTopicComplete(activeStudyTopicId);
+        }
+
+        function jumpToSubjectTest() {
+            switchMainTab("cbt");
+            startCbtExam(activeStudySubject);
+        }
+
+        // =========================================================================
+        // 8. TAB 3: AUTHENTIC TCS iON / SSC CBT EXAM SIMULATOR
+        // =========================================================================
+        let cbtSession = {
+            active: false,
+            submitted: false,
+            modeTitle: "",
+            isTier2Scoring: false,
+            questions: [],
+            currentIdx: 0,
+            responses: {}, // { idx: 'A' }
+            status: {},    // { idx: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'answered-marked' }
+            secondsLeft: 1200,
+            startTime: null,
+            timerId: null
+        };
+
+        function renderCbtLobby() {
+            const root = document.getElementById("cbt-root");
+            const isEn = currentLang === "en";
+            root.innerHTML = `
+                <div class="space-y-5">
+                    <!-- Hero CBT Banner -->
+                    <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-[#0f1623] via-[#111d32] to-[#0d1f1d] border-cyan-500/30 flex flex-wrap items-center justify-between gap-4">
+                        <div class="space-y-2 max-w-2xl">
+                            <span class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">
+                                TCS iON OFFICIAL CBT INTERFACE • BILINGUAL (EN / हिंदी)
+                            </span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                                ${isEn ? "SSC CGL Real CBT Exam Simulator (Pre + Mains PYQs)" : "असली SSC CGL CBT परीक्षा सिम्युलेटर (प्री + मेन्स PYQs)"}
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                ${isEn
+                                    ? "Experience exact SSC exam hall pressure: live countdown clock, bilingual question switcher inside the exam header, TCS color-coded question palette, and post-test step-by-step solutions."
+                                    : "बिल्कुल असली SSC परीक्षा हॉल जैसा अनुभव: लाइव टाइमर, परीक्षा के अंदर भाषा बदलने का विकल्प, कलर-कोडेड प्रश्न पैलेट और टेस्ट के बाद विस्तृत व्याख्या।"}
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="startCbtExam('ALL_PRE')"
+                                class="font-mono-code text-xs sm:text-sm px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20">
+                                ${isEn ? "▶ Full 25Q Mixed PYQ Mock (+2 / −0.5)" : "▶ फुल 25Q मिक्स PYQ मॉक (+2 / −0.5)"}
+                            </button>
+                            <button onclick="startCbtExam('MAINS_ONLY')"
+                                class="font-mono-code text-xs sm:text-sm px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg shadow-indigo-500/20">
+                                ${isEn ? "⚡ Tier-2 Mains Level Drill (+3 / −1)" : "⚡ टियर-2 मेन्स लेवल ड्रिल (+3 / −1)"}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Subject-Wise CBT Mini-Mocks -->
+                    <div>
+                        <h3 class="font-mono-code text-xs sm:text-sm font-bold text-slate-300 uppercase mb-3 px-1">
+                            ${isEn ? "// SECTION-WISE CBT DRILLS (5 REAL PYQs EACH)" : "// विषय-वार CBT मिनी-मॉक (प्रत्येक में 5 असली PYQs)"}
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            ${Object.entries(subjectsData).map(([key, s]) => `
+                                <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <span class="font-mono-code text-[11px] text-cyan-400 font-bold">${s.badge}</span>
+                                        <h4 class="text-sm font-bold text-white mt-1">${s.name[currentLang]}</h4>
+                                        <p class="text-[11px] text-slate-400 mt-1">
+                                            ${isEn ? "Pre + Mains Bilingual PYQs with Topper Solutions" : "प्री + मेन्स द्विभाषी PYQs और शॉर्टकट हल"}
+                                        </p>
+                                    </div>
+                                    <button onclick="startCbtExam('${key}')"
+                                        class="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 hover:border-cyan-500/40 font-mono-code text-xs font-bold transition">
+                                        ${isEn ? "Launch CBT →" : "टेस्ट शुरू करें →"}
+                                    </button>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startCbtExam(mode) {
+            if (cbtSession.timerId) clearInterval(cbtSession.timerId);
+            let qList = [];
+            let title = "";
+            let isTier2 = false;
+            let duration = 15 * 60;
+
+            if (mode === "ALL_PRE") {
+                title = "SSC CGL Full 25-Question Mixed PYQ Mock";
+                qList = [...cbtQuestionsBank];
+                duration = 15 * 60;
+            } else if (mode === "MAINS_ONLY") {
+                title = "SSC CGL Tier-2 Mains Level High-Yield Drill";
+                qList = cbtQuestionsBank.filter(q => q.tier === "Tier-2");
+                isTier2 = true;
+                duration = 12 * 60;
+            } else {
+                const subj = subjectsData[mode];
+                title = `${subj.name.en} — Sectional PYQ Drill`;
+                qList = cbtQuestionsBank.filter(q => q.subject === mode);
+                isTier2 = mode === "computer";
+                duration = 6 * 60;
+            }
+
+            const initStatus = {};
+            qList.forEach((_, i) => initStatus[i] = i === 0 ? "not-answered" : "not-visited");
+
+            cbtSession = {
+                active: true,
+                submitted: false,
+                modeTitle: title,
+                isTier2Scoring: isTier2,
+                questions: qList,
+                currentIdx: 0,
+                responses: {},
+                status: initStatus,
+                secondsLeft: duration,
+                startTime: Date.now(),
+                timerId: setInterval(tickCbtTimer, 1000)
+            };
+
+            renderActiveCbtUI();
+        }
+
+        function tickCbtTimer() {
+            cbtSession.secondsLeft--;
+            const el = document.getElementById("cbt-clock");
+            if (el) {
+                const m = String(Math.floor(Math.max(0, cbtSession.secondsLeft) / 60)).padStart(2, '0');
+                const s = String(Math.max(0, cbtSession.secondsLeft) % 60).padStart(2, '0');
+                el.textContent = `${m}:${s}`;
+            }
+            if (cbtSession.secondsLeft <= 0) submitCbtExam();
+        }
+
+        function renderActiveCbtUI() {
+            const root = document.getElementById("cbt-root");
+            const idx = cbtSession.currentIdx;
+            const qObj = cbtSession.questions[idx];
+            const chosen = cbtSession.responses[idx];
+            const isEn = currentLang === "en";
+
+            const m = String(Math.floor(Math.max(0, cbtSession.secondsLeft) / 60)).padStart(2, '0');
+            const s = String(Math.max(0, cbtSession.secondsLeft) % 60).padStart(2, '0');
+
+            // Count palette statuses
+            const counts = { "answered": 0, "not-answered": 0, "not-visited": 0, "marked": 0, "answered-marked": 0 };
+            Object.values(cbtSession.status).forEach(st => counts[st] = (counts[st] || 0) + 1);
+
+            const posMarks = cbtSession.isTier2Scoring ? "+3.0" : "+2.0";
+            const negMarks = cbtSession.isTier2Scoring ? "−1.0" : "−0.5";
+
+            root.innerHTML = `
+                <div class="space-y-3">
+                    <!-- Authentic TCS CBT Top Strip -->
+                    <div class="glass-card rounded-xl px-4 py-2.5 bg-[#0d1424] flex flex-wrap items-center justify-between gap-2 border-slate-700">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono-code text-xs font-bold text-cyan-400">${cbtSession.modeTitle}</span>
+                            <span class="hidden sm:inline-block font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300">
+                                ${qObj.exam}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 font-mono-code text-xs">
+                            <span>Marks: <b class="text-emerald-400">${posMarks}</b> | <b class="text-rose-400">${negMarks}</b></span>
+                            <div class="px-3 py-1 rounded-lg bg-slate-950 border border-amber-500/40 text-amber-300 font-bold text-sm">
+                                Time Left: <span id="cbt-clock">${m}:${s}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Split CBT Canvas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <!-- Left Question Pane -->
+                        <div class="lg:col-span-8 glass-card rounded-xl p-4 sm:p-6 flex flex-col justify-between min-h-[430px] space-y-5">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between pb-2.5 border-b border-slate-800 font-mono-code text-xs">
+                                    <span class="font-bold text-white">Question No. ${idx + 1}</span>
+                                    <span class="text-slate-400">Section: <b class="text-cyan-300 uppercase">${qObj.subject}</b></span>
+                                </div>
+
+                                <p class="text-sm sm:text-base text-white font-medium leading-relaxed">
+                                    ${qObj.q[currentLang]}
+                                </p>
+
+                                <div class="space-y-2.5 pt-2 text-xs sm:text-sm">
+                                    ${qObj.options[currentLang].map(opt => {
+                                        const letter = opt.charAt(0);
+                                        const isPicked = chosen === letter;
+                                        return `
+                                            <label onclick="pickCbtOption('${letter}')"
+                                                class="cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl border transition
+                                                ${isPicked ? 'bg-indigo-600/20 border-indigo-400 text-white font-semibold' : 'bg-slate-900/80 border-slate-800 hover:border-slate-600 text-slate-300'}">
+                                                <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${isPicked ? 'border-indigo-400 bg-indigo-500' : 'border-slate-500'}">
+                                                    ${isPicked ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                                                </span>
+                                                <span>${opt}</span>
+                                            </label>
+                                        `;
+                                    }).join("")}
+                                </div>
+                            </div>
+
+                            <!-- Authentic TCS Action Buttons -->
+                            <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="cbtMarkForReviewAndNext()"
+                                        class="px-3.5 py-2.5 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-500/40 font-semibold transition">
+                                        ${isEn ? "Mark for Review & Next" : "रिव्यू के लिए चिह्नित करें"}
+                                    </button>
+                                    <button onclick="cbtClearResponse()"
+                                        class="px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition">
+                                        ${isEn ? "Clear Response" : "उत्तर हटाएं"}
+                                    </button>
+                                </div>
+
+                                <button onclick="cbtSaveAndNext()"
+                                    class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20">
+                                    ${idx < cbtSession.questions.length - 1
+                                        ? (isEn ? "Save & Next →" : "सेव और अगला →")
+                                        : (isEn ? "Save & Review Palette" : "सेव करें")}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right TCS Question Palette & Legend -->
+                        <div class="lg:col-span-4 glass-card rounded-xl p-4 flex flex-col justify-between space-y-4 h-fit">
+                            <div class="space-y-4">
+                                <!-- TCS 5-State Legend -->
+                                <div class="grid grid-cols-2 gap-2 font-mono-code text-[11px] bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                    <div class="flex items-center gap-2"><span class="w-6 h-6 cbt-answered flex items-center justify-center font-bold">${counts["answered"]}</span><span>Answered</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-6 h-6 cbt-not-answered flex items-center justify-center font-bold">${counts["not-answered"]}</span><span>Not Answered</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-6 h-6 cbt-not-visited flex items-center justify-center font-bold">${counts["not-visited"]}</span><span>Not Visited</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-6 h-6 cbt-marked flex items-center justify-center font-bold">${counts["marked"]}</span><span>Marked</span></div>
+                                    <div class="col-span-2 flex items-center gap-2"><span class="w-6 h-6 cbt-answered-marked flex items-center justify-center font-bold">${counts["answered-marked"]}</span><span>Answered & Marked for Review</span></div>
+                                </div>
+
+                                <!-- Numbered Question Grid -->
+                                <div>
+                                    <div class="font-mono-code text-xs font-bold text-slate-300 mb-2">Choose a Question:</div>
+                                    <div class="grid grid-cols-5 gap-2 font-mono-code text-xs">
+                                        ${cbtSession.questions.map((_, qIdx) => {
+                                            const st = cbtSession.status[qIdx] || "not-visited";
+                                            const ring = qIdx === idx ? "ring-2 ring-cyan-400 scale-105" : "";
+                                            return `
+                                                <button onclick="jumpCbtQuestion(${qIdx})"
+                                                    class="h-9 font-bold transition cbt-${st} ${ring}">
+                                                    ${qIdx + 1}
+                                                </button>
+                                            `;
+                                        }).join("")}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="submitCbtExam()"
+                                class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono-code text-xs font-extrabold transition shadow-lg shadow-cyan-500/20">
+                                ${isEn ? "SUBMIT EXAM & VIEW SOLUTIONS" : "परीक्षा सबमिट करें और हल देखें"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function pickCbtOption(letter) {
+            cbtSession.responses[cbtSession.currentIdx] = letter;
+            renderActiveCbtUI();
+        }
+
+        function cbtClearResponse() {
+            const idx = cbtSession.currentIdx;
+            delete cbtSession.responses[idx];
+            cbtSession.status[idx] = "not-answered";
+            renderActiveCbtUI();
+        }
+
+        function cbtSaveAndNext() {
+            const idx = cbtSession.currentIdx;
+            cbtSession.status[idx] = cbtSession.responses[idx] ? "answered" : "not-answered";
+            if (idx < cbtSession.questions.length - 1) {
+                jumpCbtQuestion(idx + 1);
+            } else {
+                renderActiveCbtUI();
+            }
+        }
+
+        function cbtMarkForReviewAndNext() {
+            const idx = cbtSession.currentIdx;
+            cbtSession.status[idx] = cbtSession.responses[idx] ? "answered-marked" : "marked";
+            if (idx < cbtSession.questions.length - 1) {
+                jumpCbtQuestion(idx + 1);
+            } else {
+                renderActiveCbtUI();
+            }
+        }
+
+        function jumpCbtQuestion(targetIdx) {
+            const cur = cbtSession.currentIdx;
+            if (cbtSession.status[cur] === "not-visited") {
+                cbtSession.status[cur] = cbtSession.responses[cur] ? "answered" : "not-answered";
+            }
+            cbtSession.currentIdx = targetIdx;
+            if (cbtSession.status[targetIdx] === "not-visited") {
+                cbtSession.status[targetIdx] = "not-answered";
+            }
+            renderActiveCbtUI();
+        }
+
+        function submitCbtExam() {
+            if (cbtSession.timerId) clearInterval(cbtSession.timerId);
+            cbtSession.active = false;
+            cbtSession.submitted = true;
+            renderCbtResultsUI();
+        }
+
+        function renderCbtResultsUI() {
+            const root = document.getElementById("cbt-root");
+            const isEn = currentLang === "en";
+            const pos = cbtSession.isTier2Scoring ? 3 : 2;
+            const neg = cbtSession.isTier2Scoring ? 1 : 0.5;
+
+            let correct = 0, wrong = 0, unattempted = 0;
+            cbtSession.questions.forEach((q, idx) => {
+                const ans = cbtSession.responses[idx];
+                if (!ans) unattempted++;
+                else if (ans === q.ans) correct++;
+                else wrong++;
+            });
+
+            const maxScore = cbtSession.questions.length * pos;
+            const netScore = correct * pos - wrong * neg;
+            const accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+            root.innerHTML = `
+                <div class="space-y-5">
+                    <!-- Scorecard Summary -->
+                    <div class="glass-card rounded-2xl p-5 space-y-4 border-emerald-500/30">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                            <div>
+                                <span class="font-mono-code text-xs text-emerald-400 font-bold">OFFICIAL CBT SCORECARD & BILINGUAL SOLUTIONS</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-white">${cbtSession.modeTitle}</h2>
+                            </div>
+                            <button onclick="renderCbtLobby()"
+                                class="font-mono-code text-xs px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold">
+                                ${isEn ? "← Back to CBT Lobby" : "← CBT लॉबी पर जाएं"}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-code text-center">
+                            <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/40">
+                                <div class="text-[11px] text-slate-400">NET SCORE</div>
+                                <div class="text-xl font-extrabold text-emerald-400">${netScore} / ${maxScore}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                                <div class="text-[11px] text-slate-400">CORRECT (+${pos})</div>
+                                <div class="text-xl font-extrabold text-cyan-400">${correct}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                                <div class="text-[11px] text-slate-400">WRONG (−${neg})</div>
+                                <div class="text-xl font-extrabold text-rose-400">${wrong}</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                                <div class="text-[11px] text-slate-400">ACCURACY</div>
+                                <div class="text-xl font-extrabold text-amber-400">${accuracy}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question-by-Question Bilingual Step-by-Step Solutions -->
+                    <div class="space-y-3">
+                        <h3 class="font-mono-code text-xs sm:text-sm font-bold text-slate-300 uppercase px-1">
+                            ${isEn ? "// COMPLETE STEP-BY-STEP EXPLANATIONS" : "// सभी प्रश्नों की चरण-दर-चरण व्याख्या"}
+                        </h3>
+                        ${cbtSession.questions.map((q, idx) => {
+                            const userAns = cbtSession.responses[idx] || null;
+                            const isRight = userAns === q.ans;
+                            const badgeCls = !userAns
+                                ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                                : isRight
+                                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                                    : "bg-rose-500/15 text-rose-300 border-rose-500/30";
+                            const statusLabel = !userAns ? "UNATTEMPTED" : isRight ? "CORRECT" : "INCORRECT";
+
+                            return `
+                                <div class="glass-card rounded-xl p-4 sm:p-5 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
+                                        <span class="font-bold text-white">Q${idx + 1}. [${q.exam}]</span>
+                                        <span class="px-2.5 py-0.5 rounded border font-bold ${badgeCls}">
+                                            ${statusLabel} • Your Ans: ${userAns || "—"} | Correct: ${q.ans}
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-slate-100 font-medium leading-relaxed">${q.q[currentLang]}</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono-code text-xs">
+                                        ${q.options[currentLang].map(opt => {
+                                            const letter = opt.charAt(0);
+                                            let cls = "bg-slate-900/70 border-slate-800 text-slate-400";
+                                            if (letter === q.ans) cls = "bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold";
+                                            else if (letter === userAns && userAns !== q.ans) cls = "bg-rose-500/20 border-rose-500 text-rose-200";
+                                            return `<div class="px-3 py-2 rounded-lg border ${cls}">${opt}</div>`;
+                                        }).join("")}
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-slate-950 border border-cyan-500/30 text-xs text-cyan-200 leading-relaxed">
+                                        <b class="text-amber-300 font-mono-code">⚡ Topper Solution: </b>${q.sol[currentLang]}
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 9. TAB 4: CUTOFF & POST PREDICTOR ENGINE
+        // =========================================================================
+        function renderCutoffSection() {
+            const cat = document.getElementById("cutoff-category-select").value;
+            document.getElementById("active-cat-pill").textContent = currentLang === "en"
+                ? `Showing: ${cat} Category`
+                : `श्रेणी: ${cat}`;
+
+            // Tier-1 Cutoff Table
+            document.getElementById("t1-cutoff-tbody").innerHTML = tier1CutoffData.map(row => {
+                const isSelected = row.cat === cat;
+                return `
+                    <tr class="${isSelected ? 'bg-indigo-500/15 font-bold' : ''}">
+                        <td class="py-2.5 text-white">${row.cat}</td>
+                        <td class="py-2.5 text-center text-slate-300">${row.y23}</td>
+                        <td class="py-2.5 text-center text-slate-300">${row.y24}</td>
+                        <td class="py-2.5 text-center text-slate-300">${row.y25}</td>
+                        <td class="py-2.5 text-right text-emerald-400 font-bold">${row.safe26}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            // Post-Wise Tier-2 Table
+            document.getElementById("post-cutoff-tbody").innerHTML = postCutoffMatrix.map(item => `
+                <tr class="hover:bg-slate-900/50">
+                    <td class="py-3 font-semibold text-white">${item.post[currentLang]}</td>
+                    <td class="py-3 text-center font-mono-code text-cyan-300">${item.gp}</td>
+                    <td class="py-3 text-center font-mono-code text-amber-300">${item.cpt}</td>
+                    <td class="py-3 text-center font-mono-code text-slate-300">${item.c24[cat]} / 390</td>
+                    <td class="py-3 text-right font-mono-code font-bold text-emerald-400">${item.t26[cat]} / 390</td>
+                </tr>
+            `).join("");
+
+            updatePostPredictor();
+        }
+
+        function updatePostPredictor() {
+            const cat = document.getElementById("cutoff-category-select").value;
+            const m = Math.min(90, Math.max(0, Number(document.getElementById("sim-m-score").value) || 0));
+            const r = Math.min(90, Math.max(0, Number(document.getElementById("sim-r-score").value) || 0));
+            const e = Math.min(135, Math.max(0, Number(document.getElementById("sim-e-score").value) || 0));
+            const g = Math.min(75, Math.max(0, Number(document.getElementById("sim-g-score").value) || 0));
+            const total = m + r + e + g;
+
+            const eligiblePosts = postCutoffMatrix.filter(p => total >= p.t26[cat]);
+            const topPost = eligiblePosts.length > 0 ? eligiblePosts[0].post[currentLang] : null;
+            const minReq = postCutoffMatrix[postCutoffMatrix.length - 1].t26[cat];
+
+            const box = document.getElementById("predictor-result-box");
+            box.innerHTML = `
+                <div class="flex items-center justify-between font-mono-code">
+                    <span class="text-xs text-slate-400">Your Projected Tier-2 Score:</span>
+                    <span class="text-lg font-extrabold text-emerald-400">${total} / 390</span>
+                </div>
+                <div class="text-xs leading-relaxed ${topPost ? 'text-emerald-200' : 'text-amber-300'}">
+                    ${topPost
+                        ? (currentLang === 'en'
+                            ? `🎉 Eligible for <b>${eligiblePosts.length} / 7</b> top posts in <b>${cat}</b>! Highest predicted post: <b>${topPost}</b>.`
+                            : `🎉 आप <b>${cat}</b> श्रेणी में <b>${eligiblePosts.length} / 7</b> प्रमुख पदों के लिए योग्य हैं! सर्वोच्च संभावित पद: <b>${topPost}</b>।`)
+                        : (currentLang === 'en'
+                            ? `⚠ Need <b>+${minReq - total} more marks</b> to clear the safe cutoff (${minReq}/390) for Tax Assistant in <b>${cat}</b>.`
+                            : `⚠ <b>${cat}</b> श्रेणी में टैक्स असिस्टेंट की सुरक्षित कटऑफ (${minReq}/390) पार करने के लिए <b>+${minReq - total} अंक</b> और चाहिए।`)}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 10. TAB 5: 90-DAY PLANNER & FORMULA VAULT
+        // =========================================================================
+        function renderPlannerSection() {
+            const isEn = currentLang === "en";
+            const slots = isEn ? [
+                { time: "07:00 – 09:30 AM", title: "Maths Concept + 50 TCS PYQs", desc: "1 hr revision of formulas + 1.5 hrs timed PYQ solving (25 Arithmetic + 25 Advance)." },
+                { time: "10:30 – 12:30 PM", title: "English Vocab + Grammar + RC", desc: "45 mins Blackbook Vocab (OWS/Idioms/Syn) + 45 mins Grammar Rules + 2 Cloze/PQRS." },
+                { time: "03:00 – 05:00 PM", title: "GK/GS Static + NCERT + CA", desc: "1 hr Static GK/Polity/History notes + 1 hr PYQ quizzes & monthly current affairs." },
+                { time: "06:30 – 08:30 PM", title: "Reasoning + Full Mock Analysis", desc: "1 hr Full Tier-1/Tier-2 Mock + 1 hr deep error-log analysis & 15 mins DEST typing." }
+            ] : [
+                { time: "07:00 – 09:30 AM", title: "गणित कॉन्सेप्ट + 50 TCS PYQs", desc: "1 घंटा फॉर्मूला रिवीजन + 1.5 घंटे टाइमर के साथ PYQ अभ्यास (25 अंकगणित + 25 एडवांस)।" },
+                { time: "10:30 – 12:30 PM", title: "अंग्रेजी वोकैब + ग्रामर + पैसेज", desc: "45 मिनट Blackbook वोकैब + 45 मिनट ग्रामर नियम + 2 Cloze Test/PQRS।" },
+                { time: "03:00 – 05:00 PM", title: "GK/GS स्टैटिक + NCERT + करंट", desc: "1 घंटा स्टैटिक GK/राजव्यवस्था/इतिहास + 1 घंटा PYQ प्रश्नोत्तरी।" },
+                { time: "06:30 – 08:30 PM", title: "रीजनिंग + फुल मॉक विश्लेषण", desc: "1 घंटा फुल मॉक टेस्ट + 1 घंटा गलतियों का विश्लेषण + 15 मिनट DEST टाइपिंग।" }
+            ];
+
+            document.getElementById("daily-schedule-grid").innerHTML = slots.map(s => `
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                    <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">${s.time}</span>
+                    <h4 class="text-sm font-bold text-white">${s.title}</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">${s.desc}</p>
+                </div>
+            `).join("");
+
+            const phases = isEn ? [
+                { badge: "DAYS 1 – 45", title: "Phase 1: Complete Syllabus & Concept Foundation", text: "Finish all 5 subjects topic-by-topic using Tab 2 video lectures. Build your personal error notebook and memorize 1/2–1/25 fractions, EJOTY, and 60 Grammar rules." },
+                { badge: "DAYS 46 – 75", title: "Phase 2: TCS PYQ Blitz & Sectional Speed", text: "Solve last 5 years' TCS PYQs (2020–2025) under strict time limits. Take 3 Full Mocks per week and maintain 90%+ accuracy in Reasoning & Maths." },
+                { badge: "DAYS 76 – 90", title: "Phase 3: Final Exam Simulation & Revision", text: "Daily 1 Full Mock in your exact exam shift slot + rapid revision of Static GK, Formulas, and Tier-2 Computer/Typing readiness." }
+            ] : [
+                { badge: "दिन 1 – 45", title: "चरण 1: संपूर्ण सिलेबस और कॉन्सेप्ट निर्माण", text: "टैब 2 के वीडियो लेक्चर से सभी 5 विषयों को पूरा करें। फॉर्मूला वॉल्ट, EJOTY और 60 ग्रामर नियम कंठस्थ करें।" },
+                { badge: "दिन 46 – 75", title: "चरण 2: TCS PYQ अभ्यास और स्पीड बूस्टर", text: "पिछले 5 वर्षों के TCS PYQs हल करें। सप्ताह में 3 फुल मॉक दें और रीजनिंग व गणित में 90%+ सटीकता बनाएं।" },
+                { badge: "दिन 76 – 90", title: "चरण 3: अंतिम परीक्षा सिमुलेशन और रिवीजन", text: "रोजाना परीक्षा शिफ्ट के समय पर 1 फुल मॉक दें + स्टैटिक GK, फॉर्मूले और कंप्यूटर/टाइपिंग का त्वरित रिवीजन करें।" }
+            ];
+
+            document.getElementById("phases-grid").innerHTML = phases.map(p => `
+                <div class="glass-card rounded-2xl p-5 space-y-2 border-indigo-500/25">
+                    <span class="font-mono-code text-xs px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">${p.badge}</span>
+                    <h3 class="text-base font-extrabold text-white">${p.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">${p.text}</p>
+                </div>
+            `).join("");
+
+            const vaultItems = [
+                {
+                    title: "MATHS RAPID FORMULAS",
+                    lines: [
+                        "• CP : MP = (100 − D%) : (100 + P%)",
+                        "• 2-Yr CI − SI = P(R/100)² | 3-Yr = P(R/100)²(3 + R/100)",
+                        "• Inradius r = Δ / s | Right Δ r = (P + B − H)/2, R = H/2",
+                        "• Cone Vol = (1/3)πr²h | Sphere Vol = (4/3)πr³"
+                    ]
+                },
+                {
+                    title: "REASONING GOLDEN RULES",
+                    lines: [
+                        "• Opposite Letters Sum = 27 (AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN)",
+                        "• Clock Angle θ = |30H − (11/2)M| | Mirror = 11:60 − Time",
+                        "• Calendar Repeat: Leap+1 (+6 yrs), Leap+2/+3 (+11 yrs), Leap (+28 yrs)",
+                        "• Counting Triangles = [n(n+1)/2] × Floors"
+                    ]
+                },
+                {
+                    title: "ENGLISH GRAMMAR HOTSPOTS",
+                    lines: [
+                        "• Hardly/Scarcely...when | No sooner...than (+ Inverted Verb)",
+                        "• It is high time + Subject + V2 (Past Simple)",
+                        "• Prefer / Senior / Junior / Prior / Inferior + 'to'",
+                        "• Voice: Never change Tense; Narration: Backshift Present → Past"
+                    ]
+                },
+                {
+                    title: "STATIC GK & COMPUTER SNAPSHOT",
+                    lines: [
+                        "• Articles: 17 (Untouchability), 32 (Writs), 110 (Money Bill), 148 (CAG), 324 (ECI)",
+                        "• 42nd Amendment (1976) = Mini Constitution | 61st = Voting Age 18",
+                        "• Memory Speed: Register > Cache > RAM > SSD > HDD",
+                        "• Ports: HTTP(80), HTTPS(443), FTP(21), SMTP(25) | IPv6 = 128-bit"
+                    ]
+                }
+            ];
+
+            document.getElementById("vault-cards-grid").innerHTML = vaultItems.map(v => `
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                    <div class="text-amber-400 font-bold">${v.title}</div>
+                    <div class="space-y-1 text-slate-300 leading-relaxed">
+                        ${v.lines.map(l => `<div>${l}</div>`).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function copyVaultToClipboard() {
+            const text = document.getElementById("vault-cards-grid").innerText;
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+
+            const btn = document.getElementById("btn-copy-vault");
+            btn.textContent = currentLang === "en" ? "✓ Copied!" : "✓ कॉपी हो गया!";
+            setTimeout(() => {
+                btn.textContent = currentLang === "en" ? "Copy All Notes" : "Copy All Notes";
+            }, 2000);
+        }
+
+        // =========================================================================
+        // 11. BOOT APPLICATION
+        // =========================================================================
+        window.onload = () => {
+            setLanguage(currentLang);
+            switchMainTab("syllabus");
+        };
+    </script>
+</body>
+</html>

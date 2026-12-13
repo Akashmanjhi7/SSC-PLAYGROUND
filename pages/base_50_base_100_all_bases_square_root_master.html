@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base 50, Base 100 & All Bases: Square & Root Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #0f172a, #172554, #090d16);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeSlide 0.35s ease-out forwards;
+        }
+        input[type=range] {
+            accent-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl text-center mb-6">
+        <div class="inline-block px-3 py-1 mb-2 text-xs font-semibold tracking-wider text-amber-400 uppercase bg-amber-500/10 border border-amber-500/20 rounded-full">
+            Vedic Maths Speed Master
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent mb-2">
+            Base 50, 100 & All Bases
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+            <strong>Base 50</strong>, <strong>Base 100</strong> aur kisi bhi <strong>Any Base (150, 200, 1000)</strong> se Square aur Square Root (√) nikalne ka complete system!
+        </p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl mb-8 w-full max-w-3xl">
+        <button id="btn-concept" onclick="switchTab('concept')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-lg">
+            1. Base 50 Method
+        </button>
+        <button id="btn-base100" onclick="switchTab('base100')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+            2. Base 100 & Others
+        </button>
+        <button id="btn-square" onclick="switchTab('square')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+            3. All-Base Simulator
+        </button>
+        <button id="btn-sqrt" onclick="switchTab('sqrt')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+            4. Square Root Trick
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: BASE 50 CONCEPT & FLOW              -->
+    <!-- ========================================== -->
+    <section id="tab-concept" class="w-full max-w-4xl space-y-6 animate-fade">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-l-4 border-amber-400">
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-3">
+                🤔 Base 50 Method Aakhir Hai Kya?
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                Jab bhi humein <strong>50 ke aas-paas</strong> (jaise 42, 48, 53, 56, 62) kisi number ka <strong>Square</strong> nikalna ho, ya inke squares ka <strong>Square Root (√)</strong> nikalna ho, toh hum <strong>50</strong> ko apna "Base" (Benchmark) maante hain.
+            </p>
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-wider text-amber-400 font-bold">Is Method Ka Golden Number</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mono mt-1">25 <span class="text-sm font-normal text-slate-400">(50 ka aadha)</span></h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-md">
+                    Yaad rakhein: Number 50 se jitna <strong>kam</strong> ya <strong>zyada</strong> hoga, hum utna hi <strong>25</strong> mein ghatayenge ya jodenge!
+                </p>
+            </div>
+        </div>
+
+        <!-- 2 Side-by-Side Examples -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Case A: Less than 50 -->
+            <div class="glass-card rounded-3xl p-6">
+                <div class="inline-block px-3 py-1 rounded-full bg-rose-500/10 text-rose-300 text-xs font-bold mb-3">
+                    Case 1: Number 50 se Chhota Ho (e.g., 46²)
+                </div>
+                <ol class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 1:</span>
+                        <span>Dekhein <strong>46</strong>, 50 se kitna kam hai? → <strong>4 kam hai</strong> (50 - 46 = 4).</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 2:</span>
+                        <span>Left side ke liye <strong>25</strong> mein se 4 ghatayein: <br><span class="mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">25 - 4 = 21</span></span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 3:</span>
+                        <span>Right side ke liye usi 4 ka square likhein (2 digits mein): <br><span class="mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">4² = 16</span></span>
+                    </li>
+                    <li class="pt-2 border-t border-slate-700/60 text-base font-bold text-emerald-400">
+                        Final Answer: <span class="mono text-xl">2116</span>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Case B: More than 50 -->
+            <div class="glass-card rounded-3xl p-6">
+                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-bold mb-3">
+                    Case 2: Number 50 se Bada Ho (e.g., 56²)
+                </div>
+                <ol class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 1:</span>
+                        <span>Dekhein <strong>56</strong>, 50 se kitna zyada hai? → <strong>6 zyada hai</strong> (56 - 50 = 6).</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 2:</span>
+                        <span>Left side ke liye <strong>25</strong> mein 6 jodein: <br><span class="mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">25 + 6 = 31</span></span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="font-bold text-sky-400">Step 3:</span>
+                        <span>Right side ke liye usi 6 ka square likhein (2 digits mein): <br><span class="mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">6² = 36</span></span>
+                    </li>
+                    <li class="pt-2 border-t border-slate-700/60 text-base font-bold text-emerald-400">
+                        Final Answer: <span class="mono text-xl">3136</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: BASE 100 & OTHER BASES (MASTER KEY) -->
+    <!-- ========================================== -->
+    <section id="tab-base100" class="hidden w-full max-w-4xl space-y-6 animate-fade">
+        <!-- Base 100 Explanation -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-l-4 border-emerald-400">
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                🚀 Base 100 Method (75 se 125 ke beech ke numbers)
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                <strong>Base 100</strong> sabse aasan hai! Isme aapko 25 ya kisi alag golden number ki zaroorat nahi hoti. Number 100 se jitna kam ya zyada ho, bas <strong>usi number mein</strong> utna ghata ya jod dein!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                    <span class="text-xs font-bold text-rose-400 uppercase">Example 1: 96² (100 se 4 kam)</span>
+                    <p class="text-sm text-slate-300 mt-2">
+                        • Left: Number mein se hi 4 ghatayein → <span class="mono font-bold text-white">96 - 4 = 92</span><br>
+                        • Right: 4 ka square → <span class="mono font-bold text-white">4² = 16</span><br>
+                        • Answer: <span class="mono font-bold text-emerald-400 text-lg">9216</span>
+                    </p>
+                </div>
+                <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                    <span class="text-xs font-bold text-emerald-400 uppercase">Example 2: 107² (100 se 7 zyada)</span>
+                    <p class="text-sm text-slate-300 mt-2">
+                        • Left: Number mein hi 7 jodein → <span class="mono font-bold text-white">107 + 7 = 114</span><br>
+                        • Right: 7 ka square → <span class="mono font-bold text-white">7² = 49</span><br>
+                        • Answer: <span class="mono font-bold text-emerald-400 text-lg">11449</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Formula for ALL Bases -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-l-4 border-indigo-400">
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                🧠 Aur Kaun-Kaun Se Base Hote Hain? (Master Rule)
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mb-4">
+                Aap <strong>100 ke multiple ya fraction</strong> par koi bhi Base bana sakte hain! Bas <strong>Base ÷ 100</strong> ka multiplier yaad rakhein:
+            </p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-700 text-amber-300 uppercase">
+                            <th class="py-3 px-3">Base Name</th>
+                            <th class="py-3 px-3">Range</th>
+                            <th class="py-3 px-3">Left Side Rule (Multiplier)</th>
+                            <th class="py-3 px-3">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="py-3 px-3 font-bold text-white">Base 50</td>
+                            <td class="py-3 px-3">26 – 74</td>
+                            <td class="py-3 px-3">Base = ½ of 100 → <span class="text-sky-300 font-bold">(Number ± Diff) × ½</span> (ya seedha 25 ± Diff)</td>
+                            <td class="py-3 px-3 mono">48² = 2304</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-bold text-emerald-400">Base 100</td>
+                            <td class="py-3 px-3">75 – 125</td>
+                            <td class="py-3 px-3">Base = 1 × 100 → <span class="text-emerald-300 font-bold">(Number ± Diff) × 1</span></td>
+                            <td class="py-3 px-3 mono">104² = 10816</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-bold text-indigo-300">Base 150</td>
+                            <td class="py-3 px-3">126 – 174</td>
+                            <td class="py-3 px-3">Base = 1.5 × 100 → <span class="text-indigo-300 font-bold">(Number ± Diff) × 1.5</span></td>
+                            <td class="py-3 px-3 mono">152² = (154×1.5)|04 = 23104</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-bold text-purple-300">Base 200</td>
+                            <td class="py-3 px-3">175 – 225</td>
+                            <td class="py-3 px-3">Base = 2 × 100 → <span class="text-purple-300 font-bold">(Number ± Diff) × 2</span></td>
+                            <td class="py-3 px-3 mono">203² = (206×2)|09 = 41209</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-bold text-amber-300">Base 1000</td>
+                            <td class="py-3 px-3">975 – 1025</td>
+                            <td class="py-3 px-3">Right side mein <strong>3 digits</strong> rakhein!</td>
+                            <td class="py-3 px-3 mono">998² = 996|004</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: LIVE MULTI-BASE SQUARE SIMULATOR    -->
+    <!-- ========================================== -->
+    <section id="tab-square" class="hidden w-full max-w-4xl space-y-6 animate-fade">
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <!-- Base Selector Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-700/60">
+                <span class="text-sm font-semibold text-slate-300">Base Chunein:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setSimBase(50)" id="base-btn-50" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white">Base 50</button>
+                    <button onclick="setSimBase(100)" id="base-btn-100" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Base 100</button>
+                    <button onclick="setSimBase(150)" id="base-btn-150" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Base 150</button>
+                    <button onclick="setSimBase(200)" id="base-btn-200" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Base 200</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+                <div>
+                    <label for="numSlider" class="text-sm text-slate-400 block" id="sliderLabel">Slider ghumayein (26 se 74):</label>
+                    <div class="text-4xl sm:text-5xl font-extrabold text-sky-400 mono mt-1" id="selectedNumDisplay">54</div>
+                </div>
+                <div class="w-full sm:w-2/3">
+                    <input type="range" id="numSlider" min="26" max="74" value="54" oninput="updateSquareSimulator()" class="w-full h-3 bg-slate-800 rounded-lg cursor-pointer">
+                    <div class="flex justify-between text-xs mono text-slate-400 mt-2" id="sliderTicks">
+                        <span>26</span>
+                        <span>40</span>
+                        <span class="text-amber-400 font-bold">50 (Base)</span>
+                        <span>60</span>
+                        <span>74</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Calculation Breakdown -->
+            <div id="simOutput" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-700/60">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: SQUARE ROOT (√) TRICK & PRACTICE    -->
+    <!-- ========================================== -->
+    <section id="tab-sqrt" class="hidden w-full max-w-4xl space-y-6 animate-fade">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-l-4 border-sky-400">
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                🔍 Base 50 aur Base 100 se Square Root (√) Kaise Nikalte Hain?
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mb-4">
+                Base 50 ke liye <strong>2500 (50²)</strong> se compare karte hain, aur Base 100 ke liye <strong>10000 (100²)</strong> se compare karte hain!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800 text-sm">
+                <div>
+                    <span class="text-amber-400 font-bold block mb-1">Base 50 Benchmark: 2500</span>
+                    <p class="text-slate-300"><strong>√2209</strong> → 2500 se chhota hai, aakhiri mein <strong>09 (3²)</strong> hai → <span class="mono text-white font-bold">50 - 3 = 47</span>!</p>
+                </div>
+                <div>
+                    <span class="text-emerald-400 font-bold block mb-1">Base 100 Benchmark: 10000</span>
+                    <p class="text-slate-300"><strong>√9216</strong> → 10000 se chhota hai, aakhiri mein <strong>16 (4²)</strong> hai → <span class="mono text-white font-bold">100 - 4 = 96</span>!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Square Root Reverse Calculator -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-white mb-4">Live Square Root Tester (Base 50 & Base 100 Examples):</h3>
+            <div class="flex flex-wrap gap-2 mb-6" id="sqrtPresets">
+                <!-- Buttons injected by JS -->
+            </div>
+
+            <div id="sqrtResultBox" class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 text-center">
+                <!-- Result injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentBase = 50;
+
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            ['concept', 'base100', 'square', 'sqrt'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`btn-${t}`);
+                btn.className = "py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white";
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.className = "py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-lg";
+        }
+
+        // Switch Base inside Tab 3 Simulator
+        function setSimBase(base) {
+            currentBase = base;
+            [50, 100, 150, 200].forEach(b => {
+                const btn = document.getElementById(`base-btn-${b}`);
+                btn.className = b === base 
+                    ? "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow" 
+                    : "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
+            });
+
+            const slider = document.getElementById('numSlider');
+            const minVal = base - 24;
+            const maxVal = base + 24;
+            slider.min = minVal;
+            slider.max = maxVal;
+            slider.value = base + 4;
+
+            document.getElementById('sliderLabel').innerText = `Slider ghumayein (${minVal} se ${maxVal}):`;
+            document.getElementById('sliderTicks').innerHTML = `
+                <span>${minVal}</span>
+                <span>${base - 10}</span>
+                <span class="text-amber-400 font-bold">${base} (Base)</span>
+                <span>${base + 10}</span>
+                <span>${maxVal}</span>
+            `;
+
+            updateSquareSimulator();
+        }
+
+        // Tab 3: Live Multi-Base Square Simulator Logic
+        function updateSquareSimulator() {
+            const num = parseInt(document.getElementById('numSlider').value);
+            document.getElementById('selectedNumDisplay').innerText = num;
+
+            const diff = num - currentBase;
+            const absDiff = Math.abs(diff);
+            const isLess = diff < 0;
+            const multiplier = currentBase / 100; // 0.5 for 50, 1 for 100, 1.5 for 150, 2 for 200
+
+            const shiftedNum = num + diff; // e.g., for 104: 104 + 4 = 108
+            let leftPart = shiftedNum * multiplier;
+            let rightPart = absDiff * absDiff;
+            let carryNote = "";
+
+            if (rightPart >= 100) {
+                const carry = Math.floor(rightPart / 100);
+                leftPart += carry;
+                const rem = rightPart % 100;
+                carryNote = `<p class="text-xs text-amber-300 mt-2">⚠️ Carry Rule: ${absDiff}² = ${rightPart}. Sirf aakhiri 2 digits (${String(rem).padStart(2, '0')}) rakhein aur ${carry} left mein jodein!</p>`;
+                rightPart = rem;
+            }
+
+            const rightFormatted = String(rightPart).padStart(2, '0');
+            const finalSquare = num * num;
+
+            const leftFormulaText = currentBase === 50 
+                ? `25 ${isLess ? '-' : '+'} ${absDiff} = ${shiftedNum * multiplier}`
+                : `(${num} ${isLess ? '-' : '+'} ${absDiff}) × ${multiplier} = ${shiftedNum * multiplier}`;
+
+            document.getElementById('simOutput').innerHTML = `
+                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+                    <span class="text-xs font-bold uppercase text-indigo-400">Step 1: Base ${currentBase} se Diff</span>
+                    <div class="text-2xl font-bold text-white mono my-2">
+                        ${isLess ? `${currentBase} - ${num} = <span class="text-rose-400">-${absDiff}</span>` : `${num} - ${currentBase} = <span class="text-emerald-400">+${absDiff}</span>`}
+                    </div>
+                    <p class="text-xs text-slate-400">${num}, Base ${currentBase} se ${absDiff} ${isLess ? 'kam' : 'zyada'} hai.</p>
+                </div>
+
+                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+                    <span class="text-xs font-bold uppercase text-amber-400">Step 2: Left & Right Parts</span>
+                    <div class="text-sm text-slate-300 mt-2 space-y-1">
+                        <div>Left: <strong class="mono text-white">${leftFormulaText}</strong></div>
+                        <div>Right (${absDiff}²): <strong class="mono text-white">${String(absDiff * absDiff).padStart(2, '0')}</strong></div>
+                    </div>
+                    ${carryNote}
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-900/50 to-teal-900/50 p-4 rounded-2xl border border-emerald-500/30 flex flex-col justify-center items-center text-center">
+                    <span class="text-xs font-bold uppercase text-emerald-300">Final Square (${num}²)</span>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white mono my-1">${finalSquare}</div>
+                    <span class="text-xs text-emerald-200 mono">[ ${leftPart} | ${rightFormatted} ]</span>
+                </div>
+            `;
+        }
+
+        // Tab 4: Square Root Presets & Reverse Logic (Base 50 & Base 100)
+        const sqrtExamples = [
+            { sq: 2209, base: 50, bench: 2500 },
+            { sq: 2916, base: 50, bench: 2500 },
+            { sq: 3136, base: 50, bench: 2500 },
+            { sq: 8836, base: 100, bench: 10000 },
+            { sq: 9216, base: 100, bench: 10000 },
+            { sq: 9604, base: 100, bench: 10000 },
+            { sq: 10609, base: 100, bench: 10000 },
+            { sq: 11449, base: 100, bench: 10000 }
+        ];
+
+        function initSqrtTab() {
+            const container = document.getElementById('sqrtPresets');
+            sqrtExamples.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "mono text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-sky-600 text-sky-300 hover:text-white border border-slate-700 transition cursor-pointer";
+                btn.innerText = `√${item.sq} (B-${item.base})`;
+                btn.onclick = () => showSqrtSteps(item);
+                container.appendChild(btn);
+            });
+            showSqrtSteps(sqrtExamples[4]); // Default to √9216 (Base 100)
+        }
+
+        function showSqrtSteps(item) {
+            const { sq, base, bench } = item;
+            const root = Math.sqrt(sq);
+            const isLess = sq < bench;
+            const lastTwo = sq % 100;
+            const diff = Math.sqrt(lastTwo);
+
+            document.getElementById('sqrtResultBox').innerHTML = `
+                <div class="text-xs uppercase tracking-wider text-sky-400 font-bold mb-1">Base ${base} Reverse Trick</div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-white mono mb-4">√${sq} = <span class="text-emerald-400">${root}</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm">
+                    <div class="bg-slate-800/80 p-3 rounded-xl">
+                        <strong class="text-amber-300 block mb-1">1. ${bench} (${base}²) se Check:</strong>
+                        ${sq} number ${bench} se <strong>${isLess ? 'chhota' : 'bada'}</strong> hai, matlab answer <strong>${base} se ${isLess ? 'kam' : 'zyada'}</strong> hoga.
+                    </div>
+                    <div class="bg-slate-800/80 p-3 rounded-xl">
+                        <strong class="text-sky-300 block mb-1">2. Last 2 Digits:</strong>
+                        Aakhiri 2 digits <strong>${String(lastTwo).padStart(2, '0')}</strong> hain, jo ki <strong>${diff}</strong> ka square (${diff}² = ${lastTwo}) hota hai.
+                    </div>
+                    <div class="bg-slate-800/80 p-3 rounded-xl">
+                        <strong class="text-emerald-300 block mb-1">3. Final Answer:</strong>
+                        ${base} mein ${diff} ${isLess ? 'ghatayein' : 'jodein'}: <br><span class="mono font-bold text-white">${base} ${isLess ? '-' : '+'} ${diff} = ${root}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            updateSquareSimulator();
+            initSqrtTab();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Sum: Live Visual Flow & Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #1e1b4b, #090d16);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Smooth step animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(15px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-step {
+            animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+        .glow-digit {
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        }
+        .strike-nine {
+            position: relative;
+            color: #94a3b8;
+        }
+        .strike-nine::after {
+            content: '';
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            top: 50%;
+            height: 2px;
+            background: #ef4444;
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl text-center mb-8">
+        <div class="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider text-sky-400 uppercase bg-sky-500/10 border border-sky-500/20 rounded-full">
+            Interactive Maths Lab
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent mb-2">
+            Digit Sum Visualizer
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+            Dekhiye kaise bade numbers baar-baar judkar (multiple times) ek single digit mein badalte hain, aur phir quiz solve karein!
+        </p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="flex gap-2 p-1.5 bg-slate-900/80 border border-slate-800 rounded-2xl mb-8 w-full max-w-md">
+        <button id="tab-visualizer" onclick="switchTab('visualizer')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+            1. Live Flow Preview
+        </button>
+        <button id="tab-quiz" onclick="switchTab('quiz')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white">
+            2. Practice Questions
+        </button>
+    </div>
+
+    <!-- SECTION 1: LIVE VISUALIZER -->
+    <main id="section-visualizer" class="w-full max-w-4xl space-y-6">
+        
+        <!-- Input Box Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <label for="numberInput" class="block text-sm font-medium text-slate-300 mb-3">
+                Koi bhi bada number daalein (e.g., 452, 9452, 78954):
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="text" 
+                    id="numberInput" 
+                    value="9452" 
+                    maxlength="12"
+                    placeholder="Enter numbers only..."
+                    class="mono flex-1 bg-slate-950/70 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 rounded-2xl px-5 py-3.5 text-xl sm:text-2xl font-bold text-white outline-none transition-all"
+                >
+                <button 
+                    onclick="startVisualization()" 
+                    class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 active:scale-95 transition-all cursor-pointer">
+                    Flow Dekhein ⚡
+                </button>
+            </div>
+
+            <!-- Quick Preset Pills -->
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+                <span class="text-xs text-slate-400">Try Examples:</span>
+                <button onclick="setPreset('452')" class="text-xs mono bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">452</button>
+                <button onclick="setPreset('9452')" class="text-xs mono bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">9452 (9 Magic)</button>
+                <button onclick="setPreset('789')" class="text-xs mono bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">789</button>
+                <button onclick="setPreset('55596')" class="text-xs mono bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">55596</button>
+            </div>
+
+            <!-- Error Message Box -->
+            <div id="inputError" class="hidden mt-3 text-sm text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-4 py-2">
+                Kripya sirf numbers (0-9) enter karein!
+            </div>
+        </div>
+
+        <!-- Step-by-Step Flow Output Container -->
+        <div id="flowContainer" class="space-y-4">
+            <!-- Steps will be injected here dynamically via JS -->
+        </div>
+
+        <!-- Pro Tip Banner -->
+        <div id="nineTrickBox" class="hidden glass-card rounded-3xl p-6 border-l-4 border-amber-400">
+            <h3 class="text-amber-400 font-bold text-base sm:text-lg flex items-center gap-2 mb-1">
+                <span>⚡</span> "9" Hatane Wali Smart Trick (Casting Out Nines)
+            </h3>
+            <p id="nineTrickText" class="text-slate-300 text-sm leading-relaxed"></p>
+        </div>
+
+        <!-- Next Action Button -->
+        <div class="text-center pt-4">
+            <button onclick="switchTab('quiz')" class="inline-flex items-center gap-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold px-6 py-3 rounded-2xl transition-all">
+                Samajh aa gaya? Ab Practice Questions Solve Karein →
+            </button>
+        </div>
+    </main>
+
+    <!-- SECTION 2: INTERACTIVE QUIZ -->
+    <section id="section-quiz" class="hidden w-full max-w-3xl space-y-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex justify-between items-center mb-6">
+                <span id="qProgress" class="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                    Question 1 of 5
+                </span>
+                <span id="qScore" class="text-sm font-bold text-emerald-400">
+                    Score: 0 / 5
+                </span>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="qTitle" class="text-xl sm:text-2xl font-bold text-white mb-2">
+                Loading Question...
+            </h2>
+            <p id="qSubtitle" class="text-slate-400 text-sm mb-6">
+                Hint text here
+            </p>
+
+            <!-- Options Grid -->
+            <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <!-- Options injected here -->
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="qFeedback" class="hidden rounded-2xl p-4 mb-6 text-sm leading-relaxed"></div>
+
+            <!-- Controls -->
+            <div class="flex justify-between items-center">
+                <button onclick="resetQuiz()" class="text-xs text-slate-400 hover:text-white underline">
+                    Restart Quiz
+                </button>
+                <button id="nextBtn" onclick="nextQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-2.5 rounded-xl shadow-lg transition-all">
+                    Next Question →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ==========================================
+        // 1. TAB NAVIGATION LOGIC
+        // ==========================================
+        function switchTab(tab) {
+            const visSection = document.getElementById('section-visualizer');
+            const quizSection = document.getElementById('section-quiz');
+            const tabVis = document.getElementById('tab-visualizer');
+            const tabQuiz = document.getElementById('tab-quiz');
+
+            if (tab === 'visualizer') {
+                visSection.classList.remove('hidden');
+                quizSection.classList.add('hidden');
+                tabVis.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30";
+                tabQuiz.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white";
+            } else {
+                visSection.classList.add('hidden');
+                quizSection.classList.remove('hidden');
+                tabQuiz.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30";
+                tabVis.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white";
+                loadQuestion();
+            }
+        }
+
+        // ==========================================
+        // 2. VISUALIZER FLOW LOGIC
+        // ==========================================
+        function setPreset(val) {
+            document.getElementById('numberInput').value = val;
+            startVisualization();
+        }
+
+        function startVisualization() {
+            const rawInput = document.getElementById('numberInput').value.trim();
+            const errorBox = document.getElementById('inputError');
+            const flowContainer = document.getElementById('flowContainer');
+            const nineTrickBox = document.getElementById('nineTrickBox');
+
+            // Validation: Allow only digits
+            if (!/^\d+$/.test(rawInput)) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+            flowContainer.innerHTML = '';
+            nineTrickBox.classList.add('hidden');
+
+            let currentStr = rawInput;
+            let stepCount = 1;
+            let delay = 0;
+
+            // Loop multiple times until single digit
+            while (currentStr.length > 1) {
+                const digits = currentStr.split('').map(Number);
+                const sum = digits.reduce((a, b) => a + b, 0);
+                const isFinal = String(sum).length === 1;
+
+                // Build visual step card
+                const stepCard = document.createElement('div');
+                stepCard.className = `glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 animate-step`;
+                stepCard.style.animationDelay = `${delay}ms`;
+
+                const breakdownHTML = digits.map(d => 
+                    `<span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-sky-300 font-bold mono">${d}</span>`
+                ).join('<span class="text-slate-500 font-bold mx-1">+</span>');
+
+                stepCard.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-bold uppercase">
+                            Step ${stepCount}
+                        </span>
+                        <span class="text-slate-400 text-xs sm:text-sm">
+                            ${stepCount === 1 ? 'Digits ko alag karke jodein:' : 'Abhi bhi double digit hai, phir se jodein:'}
+                        </span>
+                    </div>
+                    <div class="flex items-center flex-wrap justify-center gap-1">
+                        ${breakdownHTML}
+                        <span class="text-slate-400 font-bold mx-2">=</span>
+                        <span class="inline-flex items-center justify-center px-4 h-10 rounded-xl font-extrabold mono text-lg ${isFinal ? 'bg-emerald-500/20 border border-emerald-400 text-emerald-300 glow-digit' : 'bg-amber-500/20 border border-amber-400/50 text-amber-300'}">
+                            ${sum}
+                        </span>
+                    </div>
+                `;
+
+                flowContainer.appendChild(stepCard);
+                currentStr = String(sum);
+                stepCount++;
+                delay += 220;
+            }
+
+            // Final Summary Banner
+            const finalCard = document.createElement('div');
+            finalCard.className = `rounded-3xl p-6 bg-gradient-to-r from-emerald-900/40 to-teal-900/40 border border-emerald-500/30 text-center animate-step`;
+            finalCard.style.animationDelay = `${delay}ms`;
+            finalCard.innerHTML = `
+                <p class="text-emerald-300 text-xs uppercase tracking-widest font-bold mb-1">Final Single Digit Result</p>
+                <div class="text-4xl sm:text-5xl font-extrabold text-white mono glow-digit my-2">${currentStr}</div>
+                <p class="text-slate-300 text-sm">
+                    Number <span class="mono font-bold text-white">${rawInput}</span> ko <span class="font-bold text-emerald-300">${stepCount - 1} baar</span> jodne par single digit <span class="mono font-bold text-emerald-300">${currentStr}</span> mila!
+                </p>
+            `;
+            flowContainer.appendChild(finalCard);
+
+            // Show "9" Shortcut Explanation if '9' exists in input
+            if (rawInput.includes('9')) {
+                const withoutNines = rawInput.split('').filter(d => d !== '9');
+                const visualStrike = rawInput.split('').map(d => 
+                    d === '9' ? `<span class="strike-nine mono font-bold mx-0.5">${d}</span>` : `<span class="text-sky-300 mono font-bold mx-0.5">${d}</span>`
+                ).join('');
+
+                document.getElementById('nineTrickText').innerHTML = `
+                    Aapke number (${visualStrike}) mein <strong>9</strong> maujood hai. Digit Sum mein 9 ko <strong>0</strong> maana jata hai. Agar aap 9 ko bina jode hi kaat dein, toh sirf <strong>${withoutNines.length ? withoutNines.join(' + ') : '0'}</strong> bachega, jiska Digit Sum seedha <strong>${currentStr}</strong> aata hai!
+                `;
+                nineTrickBox.classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // 3. QUIZ QUESTIONS DATA & LOGIC
+        // ==========================================
+        const questions = [
+            {
+                title: "Sawal 1: Number 789 ka Digit Sum kya hoga?",
+                subtitle: "Trick: 9 ko ignore karein aur baaki digits ko jodein!",
+                options: ["6", "9", "24", "7"],
+                correct: 0, // "6"
+                explanation: "9 ko hata dein. Bacha 7 + 8 = 15. Ab 15 double digit hai, toh phir se jodein: 1 + 5 = 6!"
+            },
+            {
+                title: "Sawal 2: Hum Digit Sum ko 'Multiple Times' (baar-baar) kyun jodte hain?",
+                subtitle: "Concept check karein:",
+                options: [
+                    "Taaki number bada ho jaye",
+                    "Jab tak 1 se 9 ke beech ek Single Digit na mil jaye",
+                    "Sirf even numbers nikalne ke liye",
+                    "Multiplication ko divide karne ke liye"
+                ],
+                correct: 1,
+                explanation: "Bilkul sahi! Digit Sum ka rule hi yahi hai ki digits ko tab tak joda jaye jab tak ek akela (single) digit na aa jaye."
+            },
+            {
+                title: "Sawal 3: Number 9994 ka Digit Sum bina pen-paper ke batayein:",
+                subtitle: "Smart Shortcut lagayein!",
+                options: ["9", "31", "4", "1"],
+                correct: 2, // "4"
+                explanation: "Teeno 9 ko 0 maan kar kaat dein! Sirf 4 bacha, isliye Digit Sum = 4."
+            },
+            {
+                title: "Sawal 4: Check karein ki kya 12 × 13 = 156 sahi hai? (Digit Sum se)",
+                subtitle: "Left side (12 × 13) ka Digit Sum kya aayega?",
+                options: ["3", "6", "12", "5"],
+                correct: 0, // "3"
+                explanation: "12 ka digit sum = 3. 13 ka digit sum = 4. Dono ko multiply karein: 3 × 4 = 12 -> 1 + 2 = 3. Aur answer 156 ka digit sum (1+5+6=12 -> 3) bhi 3 hai!"
+            },
+            {
+                title: "Sawal 5: Agar kisi number ka Digit Sum 9 hai, aur usme 5 jod dein, toh naya Digit Sum kya hoga?",
+                subtitle: "Yaad rakhein: Digit Sum mein 9 = 0 hota hai!",
+                options: ["14", "9", "5", "4"],
+                correct: 2, // "5"
+                explanation: "Kyunki Digit Sum mein 9 ka matlab 0 hota hai, toh 0 + 5 = 5! (Example: 9 + 5 = 14 -> 1 + 4 = 5)."
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQIndex];
+            document.getElementById('qProgress').innerText = `Question ${currentQIndex + 1} of ${questions.length}`;
+            document.getElementById('qScore').innerText = `Score: ${score} / ${questions.length}`;
+            document.getElementById('qTitle').innerText = q.title;
+            document.getElementById('qSubtitle').innerText = q.subtitle;
+            document.getElementById('qFeedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('qOptions');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 font-medium text-slate-200 transition-all cursor-pointer";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQIndex];
+            const feedbackBox = document.getElementById('qFeedback');
+            const allButtons = document.getElementById('qOptions').children;
+
+            if (selectedIndex === q.correct) {
+                score++;
+                btnElement.className = "text-left p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 font-bold text-emerald-300";
+                feedbackBox.className = "rounded-2xl p-4 mb-6 text-sm leading-relaxed bg-emerald-500/10 border border-emerald-500/30 text-emerald-200";
+                feedbackBox.innerHTML = `<strong>✅ Sahi Jawab!</strong> ${q.explanation}`;
+            } else {
+                btnElement.className = "text-left p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-400 font-bold text-rose-300";
+                allButtons[q.correct].className = "text-left p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 font-bold text-emerald-300";
+                feedbackBox.className = "rounded-2xl p-4 mb-6 text-sm leading-relaxed bg-rose-500/10 border border-rose-500/30 text-rose-200";
+                feedbackBox.innerHTML = `<strong>❌ Galat Jawab!</strong> ${q.explanation}`;
+            }
+
+            document.getElementById('qScore').innerText = `Score: ${score} / ${questions.length}`;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerText = currentQIndex === questions.length - 1 ? "Finish Quiz 🎉" : "Next Question →";
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < questions.length - 1) {
+                currentQIndex++;
+                loadQuestion();
+            } else {
+                // Show Final Result Screen
+                const quizSection = document.getElementById('section-quiz');
+                quizSection.innerHTML = `
+                    <div class="glass-card rounded-3xl p-8 text-center animate-step">
+                        <div class="text-5xl mb-4">🏆</div>
+                        <h2 class="text-3xl font-extrabold text-white mb-2">Quiz Complete!</h2>
+                        <p class="text-slate-300 text-lg mb-6">
+                            Aapka Final Score hai: <span class="text-emerald-400 font-extrabold text-2xl">${score} / ${questions.length}</span>
+                        </p>
+                        <button onclick="location.reload()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-3 rounded-2xl shadow-lg transition-all">
+                            Phir Se Practice Karein 🔄
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        // Run initial visualization on page load
+        window.onload = function() {
+            startVisualization();
+        };
+    </script>
+</body>
+</html>

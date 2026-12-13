@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAYGROUND SSC // Speed & Concept Arena</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk (Display) & Plus Jakarta Sans (Body) & JetBrains Mono (Numbers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for Tactile Audio Feedback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#121215',
+                        surfaceHighlight: '#1c1c21',
+                        limeAccent: '#bef264', // Acid Lime
+                        cyanAccent: '#22d3ee', // Electric Cyan
+                        coralAccent: '#fb7185',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Awwwards-grade subtle aesthetics */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(190, 242, 100, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.06) 0%, transparent 40%);
+        }
+
+        /* Subtle Noise Texture Overlay */
+        .noise-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism Cards */
+        .bento-card {
+            background: rgba(18, 18, 21, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bento-card:hover {
+            border-color: rgba(190, 242, 100, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(190, 242, 100, 0.08);
+        }
+
+        /* Shake animation for wrong answer */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bef264; }
+
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-limeAccent selection:text-obsidian">
+
+    <!-- Noise Overlay -->
+    <div class="noise-bg"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-limeAccent to-cyanAccent flex items-center justify-center text-obsidian font-display font-bold text-xl shadow-lg shadow-limeAccent/20">
+                    ∑
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white">PLAYGROUND<span class="text-limeAccent">.SSC</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">CGL / CHSL Arena</span>
+                </div>
+            </div>
+
+            <!-- Live User Stats Pill -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <button id="soundToggle" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 transition" title="Toggle Sound Effects">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-sm text-limeAccent"></i>
+                </button>
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surfaceHighlight border border-white/10">
+                    <i class="fa-solid fa-fire text-orange-400 text-sm"></i>
+                    <span class="text-xs text-zinc-400 hidden sm:inline">Best Streak:</span>
+                    <span id="globalBestStreak" class="font-mono font-bold text-sm text-white">0</span>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surfaceHighlight border border-white/10">
+                    <i class="fa-solid fa-bolt text-limeAccent text-sm"></i>
+                    <span class="text-xs text-zinc-400 hidden sm:inline">XP:</span>
+                    <span id="globalXP" class="font-mono font-bold text-sm text-limeAccent">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- ==================== VIEW 1: DASHBOARD (BENTO GRID) ==================== -->
+        <div id="dashboardView" class="space-y-12 transition-opacity duration-300">
+            
+            <!-- Hero Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-limeAccent/10 border border-limeAccent/20 text-limeAccent text-xs font-mono uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-limeAccent animate-ping"></span>
+                        Zero Repetition Engine Active
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                        Sharpen Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-limeAccent via-emerald-300 to-cyanAccent">SSC Quant</span> Reflexes.
+                    </h1>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        Pehle <strong class="text-zinc-200">No-MCQ Speed Drills</strong> se apna dimaag calculator banao (Squares, Cubes, Tables, Multiplication), phir <strong class="text-zinc-200">Topic-Wise SSC Quizzes</strong> mein har baar naye shuffled values ke saath exam phodo.
+                    </p>
+                </div>
+
+                <!-- Quick Filter / Mode Indicator -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="startCustomSession('speed-mix')" class="px-5 py-3 rounded-2xl bg-limeAccent hover:bg-lime-300 text-obsidian font-display font-bold text-sm transition transform hover:scale-105 shadow-lg shadow-limeAccent/20 flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Rapid Fire Mix (No MCQ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION 1: BASIC TO PRO - BRAIN SHARPENING SPEED DRILLS (NO MCQ) -->
+            <section class="space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-limeAccent">Level 01 // Pure Mental Calculation</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Brain Sharpening Arena <span class="text-sm font-normal text-zinc-400">(No Options • Direct Input)</span></h2>
+                    </div>
+                    <span class="hidden sm:inline-block text-xs font-mono text-zinc-500 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">Auto-submit on right answer ⚡</span>
+                </div>
+
+                <!-- Bento Grid for Speed Drills -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    
+                    <!-- Card 1: Tables & Multiplication -->
+                    <div onclick="openConfigModal('multiplication')" class="bento-card rounded-3xl p-6 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-limeAccent/10 group-hover:bg-limeAccent/20 transition blur-xl"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-limeAccent/10 border border-limeAccent/20 flex items-center justify-center text-limeAccent text-xl font-mono font-bold">
+                                ×
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">NO MCQ</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Tables & Multiply</h3>
+                        <p class="text-zinc-400 text-xs mt-2 leading-relaxed">12×13, 17×19, 2-digit Vedic tricks. Instant mental recall bina pen-paper ke.</p>
+                        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>Tables 12–30 + Pro</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition text-limeAccent"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Squares & Square Roots -->
+                    <div onclick="openConfigModal('squares')" class="bento-card rounded-3xl p-6 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-cyanAccent/10 group-hover:bg-cyanAccent/20 transition blur-xl"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-cyanAccent/10 border border-cyanAccent/20 flex items-center justify-center text-cyanAccent text-xl font-mono font-bold">
+                                x²
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">NO MCQ</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-cyanAccent transition">Squares & √Roots</h3>
+                        <p class="text-zinc-400 text-xs mt-2 leading-relaxed">1 se 50 tak ke squares aur perfect square roots (e.g., √1369 = ?). Simplification ka base.</p>
+                        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>Range: 1² to 60²</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition text-cyanAccent"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Cubes & Cube Roots -->
+                    <div onclick="openConfigModal('cubes')" class="bento-card rounded-3xl p-6 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-purple-500/10 group-hover:bg-purple-500/20 transition blur-xl"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl font-mono font-bold">
+                                x³
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">NO MCQ</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-400 transition">Cubes & ∛Roots</h3>
+                        <p class="text-zinc-400 text-xs mt-2 leading-relaxed">1 se 25 tak ke cubes aur unit-digit trick se bade cube roots (e.g., ∛4913 = ?) nikalna.</p>
+                        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>Range: 1³ to 30³</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition text-purple-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Fraction to Percentage (SSC Special) -->
+                    <div onclick="openConfigModal('fractions')" class="bento-card rounded-3xl p-6 cursor-pointer relative overflow-hidden group">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-500/10 group-hover:bg-amber-500/20 transition blur-xl"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl font-mono font-bold">
+                                %
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">NO MCQ</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition">Percentage Values</h3>
+                        <p class="text-zinc-400 text-xs mt-2 leading-relaxed">16.66% of 216, 12.5% of 640, 37.5% of 88. Arithmetic ke har chapter ki jaan.</p>
+                        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
+                            <span>SSC Fraction Tricks</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition text-amber-400"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: SSC SYLLABUS TOPIC-WISE QUIZZES (DYNAMIC VALUES, NEVER REPEATS) -->
+            <section class="space-y-5 pt-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-cyanAccent">Level 02 // SSC CGL, CHSL, CPO, MTS Syllabus</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Topic-Wise Exam Arena <span class="text-sm font-normal text-zinc-400">(Dynamic Shuffled Values)</span></h2>
+                    </div>
+                    <p class="text-xs text-zinc-400">Jis topic par test dena hai uspe click karein • Har question mein naye numbers aayenge</p>
+                </div>
+
+                <!-- Topics Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    
+                    <!-- Topic 1: Percentage & Profit/Loss -->
+                    <div onclick="openConfigModal('profit_loss')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Arithmetic</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Percentage, Profit & Loss</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">Successive discount, CP-SP ratio, dishonest shopkeeper aur percentage change ke real SSC patterns.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">Dynamic Variables</span>
+                            <span class="text-xs font-bold text-white group-hover:text-limeAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Topic 2: Ratio, Proportion & Ages -->
+                    <div onclick="openConfigModal('ratio_ages')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Arithmetic</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Ratio, Mixture & Ages</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">A:B aur B:C combine karna, mean/third proportion, aur present/future age ratios.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">Dynamic Variables</span>
+                            <span class="text-xs font-bold text-white group-hover:text-limeAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Topic 3: Time & Work / Pipes -->
+                    <div onclick="openConfigModal('time_work')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Arithmetic</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Time & Work + Pipes</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">LCM method questions, efficiency ratios, alternate days work aur tank filling problems.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">Dynamic Variables</span>
+                            <span class="text-xs font-bold text-white group-hover:text-limeAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Topic 4: Speed, Time, Distance & Trains -->
+                    <div onclick="openConfigModal('tsd_trains')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Arithmetic</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Speed, Distance & Trains</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">km/h to m/s conversion, average speed, train crossing pole/platform aur relative speed.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">Dynamic Variables</span>
+                            <span class="text-xs font-bold text-white group-hover:text-limeAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Topic 5: SI & CI -->
+                    <div onclick="openConfigModal('si_ci')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Arithmetic</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-limeAccent transition">Simple & Compound Interest</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">2-year & 3-year CI-SI difference, effective rate %, aur principal doubling tricks.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">Dynamic Variables</span>
+                            <span class="text-xs font-bold text-white group-hover:text-limeAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Topic 6: Advance Maths (Algebra, Trigo, Mensuration) -->
+                    <div onclick="openConfigModal('advance_math')" class="bento-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between group border-cyanAccent/20">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/20">Advance SSC</span>
+                                <span class="text-xs font-mono text-zinc-500">4 Options + Sol</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyanAccent transition">Algebra, Trigo & Mensuration</h3>
+                            <p class="text-zinc-400 text-xs mt-2 leading-relaxed">x + 1/x identities, trigonometric values, cylinder/sphere/cone volume & surface area.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400 font-mono">CGL Tier-1 & 2 Special</span>
+                            <span class="text-xs font-bold text-white group-hover:text-cyanAccent flex items-center gap-1">Start Test <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 2: CONFIGURATION MODAL ==================== -->
+        <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+            <div class="bento-card max-w-md w-full rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-6 relative">
+                <button onclick="closeConfigModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div>
+                    <span id="modalBadge" class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-limeAccent/10 text-limeAccent border border-limeAccent/20">Speed Drill</span>
+                    <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-3">Tables & Multiplication</h3>
+                    <p id="modalDesc" class="text-zinc-400 text-xs mt-1">Apna difficulty level aur questions ki sankhya chunein.</p>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="space-y-2">
+                    <label class="text-xs font-mono uppercase text-zinc-400">Difficulty Level</label>
+                    <div class="grid grid-cols-3 gap-2" id="difficultySelector">
+                        <button type="button" onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn py-2.5 px-3 rounded-xl border border-limeAccent bg-limeAccent/15 text-limeAccent font-display font-bold text-xs transition">
+                            Easy (Base)
+                        </button>
+                        <button type="button" onclick="selectDifficulty('medium')" data-diff="medium" class="diff-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-display font-bold text-xs hover:border-white/30 transition">
+                            Moderate
+                        </button>
+                        <button type="button" onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-display font-bold text-xs hover:border-white/30 transition">
+                            SSC Pro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Count Selection -->
+                <div class="space-y-2">
+                    <label class="text-xs font-mono uppercase text-zinc-400">Number of Questions</label>
+                    <div class="grid grid-cols-3 gap-2" id="countSelector">
+                        <button type="button" onclick="selectCount(10)" data-cnt="10" class="cnt-btn py-2.5 px-3 rounded-xl border border-limeAccent bg-limeAccent/15 text-limeAccent font-mono font-bold text-xs transition">
+                            10 Qs
+                        </button>
+                        <button type="button" onclick="selectCount(20)" data-cnt="20" class="cnt-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-mono font-bold text-xs hover:border-white/30 transition">
+                            20 Qs
+                        </button>
+                        <button type="button" onclick="selectCount(30)" data-cnt="30" class="cnt-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-mono font-bold text-xs hover:border-white/30 transition">
+                            30 Qs
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="launchQuiz()" class="w-full py-3.5 rounded-2xl bg-limeAccent hover:bg-lime-300 text-obsidian font-display font-bold text-sm transition transform active:scale-95 shadow-lg shadow-limeAccent/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> Start Practice Arena
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 3: ACTIVE QUIZ ARENA ==================== -->
+        <div id="quizView" class="hidden max-w-3xl mx-auto space-y-6">
+            
+            <!-- Top Arena Bar -->
+            <div class="flex items-center justify-between gap-4 bento-card p-4 rounded-2xl">
+                <button onclick="quitQuiz()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Exit
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <span id="arenaTopicBadge" class="text-xs font-display font-bold text-white">Multiplication</span>
+                    <span class="text-zinc-600">•</span>
+                    <span id="arenaDiffBadge" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-limeAccent/10 text-limeAccent">EASY</span>
+                </div>
+
+                <div class="flex items-center gap-3 font-mono text-sm">
+                    <div class="flex items-center gap-1.5 text-orange-400" title="Current Streak">
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="currentStreak">0</span>
+                    </div>
+                    <div class="px-2.5 py-1 rounded-lg bg-white/5 text-zinc-300 text-xs">
+                        <i class="fa-regular fa-clock mr-1 text-cyanAccent"></i><span id="arenaTimer">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-mono text-zinc-400">
+                    <span>Question <strong id="qCurrentNum" class="text-white">1</strong> of <span id="qTotalNum">10</span></span>
+                    <span id="qAccuracyLive">Accuracy: 100%</span>
+                </div>
+                <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-limeAccent to-cyanAccent transition-all duration-300 rounded-full" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div id="questionCard" class="bento-card rounded-3xl p-6 sm:p-10 text-center space-y-8 relative overflow-hidden">
+                
+                <!-- Question Type Tag -->
+                <div class="flex justify-center">
+                    <span id="questionPromptTag" class="text-[11px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-zinc-400 border border-white/10">
+                        Mental Calculation • Type Answer
+                    </span>
+                </div>
+
+                <!-- Question Display -->
+                <div class="min-h-[100px] flex items-center justify-center">
+                    <h2 id="questionText" class="font-mono text-3xl sm:text-5xl font-bold text-white tracking-tight leading-snug">
+                        12 × 13 = ?
+                    </h2>
+                </div>
+
+                <!-- MODE A: DIRECT TYPING INPUT (NO MCQ - FOR BASIC & SPEED DRILLS) -->
+                <div id="directInputArea" class="max-w-xs mx-auto space-y-4">
+                    <div class="relative">
+                        <input type="text" id="directAnswerInput" inputmode="decimal" autocomplete="off" placeholder="Type answer..." 
+                            class="w-full text-center font-mono text-2xl sm:text-3xl font-bold py-4 px-6 rounded-2xl bg-obsidian border-2 border-white/15 focus:border-limeAccent focus:outline-none text-white placeholder-zinc-600 transition">
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button onclick="submitDirectAnswer()" class="flex-1 py-3 rounded-xl bg-limeAccent hover:bg-lime-300 text-obsidian font-display font-bold text-sm transition">
+                            Check <span class="text-[10px] opacity-75 ml-1">[Enter]</span>
+                        </button>
+                        <button onclick="skipDirectQuestion()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 text-xs font-mono transition" title="Show Answer & Next">
+                            Skip
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-zinc-500 font-mono">Tip: Sahi number type karte hi automatically next question aa jayega!</p>
+                </div>
+
+                <!-- MODE B: 4 OPTIONS MCQ (FOR SSC CONCEPT TOPICS) -->
+                <div id="mcqOptionsArea" class="hidden grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Instant Feedback & Shortcut Trick Box -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-4 text-left border transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <h4 id="feedbackTitle" class="font-display font-bold text-sm">Correct!</h4>
+                            <p id="feedbackExplanation" class="text-xs text-zinc-300 leading-relaxed font-mono"></p>
+                        </div>
+                        <button id="nextQuestionBtn" onclick="nextQuestion()" class="shrink-0 px-4 py-2 rounded-xl bg-white text-obsidian font-display font-bold text-xs hover:bg-zinc-200 transition">
+                            Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 4: SESSION REPORT / SUMMARY ==================== -->
+        <div id="resultView" class="hidden max-w-2xl mx-auto space-y-6">
+            <div class="bento-card rounded-3xl p-8 text-center space-y-6 relative overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-limeAccent/15 border border-limeAccent/30 text-limeAccent flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-limeAccent">Session Complete</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Performance Analytics</h2>
+                    <p id="resultSubtitle" class="text-zinc-400 text-sm mt-1">Tables & Multiplication • Easy Level</p>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-zinc-400 font-mono">Score</div>
+                        <div id="resScore" class="font-display text-2xl font-bold text-white mt-1">9/10</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-zinc-400 font-mono">Accuracy</div>
+                        <div id="resAccuracy" class="font-display text-2xl font-bold text-limeAccent mt-1">90%</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-zinc-400 font-mono">Avg Speed</div>
+                        <div id="resAvgTime" class="font-display text-2xl font-bold text-cyanAccent mt-1">2.4s</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs text-zinc-400 font-mono">XP Earned</div>
+                        <div id="resXP" class="font-display text-2xl font-bold text-amber-400 mt-1">+120</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button onclick="launchQuiz()" class="flex-1 py-3.5 rounded-2xl bg-limeAccent hover:bg-lime-300 text-obsidian font-display font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Play Again (New Shuffled Values)
+                    </button>
+                    <button onclick="goHome()" class="flex-1 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-display font-bold text-sm transition">
+                        Choose Another Topic
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Mistakes Section -->
+            <div id="reviewMistakesContainer" class="hidden space-y-3">
+                <h3 class="font-display text-lg font-bold text-white px-2">Review & Tricks (Jahan Time Laga Ya Galti Hui)</h3>
+                <div id="mistakesList" class="space-y-3"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-6 text-center text-xs text-zinc-500 font-mono">
+        PLAYGROUND.SSC // Built for SSC CGL, CHSL, CPO & Banking Aspirants • Dynamic Non-Repeating Engine
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+    <script>
+        /**
+         * SOUND ENGINE (Tone.js) - Synthesizes crisp tactile feedback without external URLs
+         */
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.01, decay: 0.1, sustain: 0.05, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["F3", "E3"], "8n");
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("A4", "32n");
+                }
+            } catch (e) { /* Ignore audio policy block if any */ }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = "fa-solid fa-volume-high text-sm text-limeAccent";
+                playSound('click');
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-sm text-zinc-500";
+            }
+        }
+
+        /**
+         * GLOBAL STATE & PERSISTENCE
+         */
+        const state = {
+            selectedTopic: 'multiplication',
+            selectedDifficulty: 'easy',
+            questionCount: 10,
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            bestStreak: parseInt(localStorage.getItem('ssc_best_streak') || '0'),
+            totalXP: parseInt(localStorage.getItem('ssc_total_xp') || '0'),
+            usedSignatures: new Set(), // Guarantees ZERO repetition
+            startTime: 0,
+            timerInterval: null,
+            elapsedSeconds: 0,
+            questionAnswered: false,
+            sessionLog: []
+        };
+
+        // Update Top Stats UI
+        function updateGlobalStatsUI() {
+            document.getElementById('globalBestStreak').innerText = state.bestStreak;
+            document.getElementById('globalXP').innerText = state.totalXP;
+        }
+        updateGlobalStatsUI();
+
+        /**
+         * TOPIC METADATA
+         */
+        const TOPIC_INFO = {
+            'multiplication': { title: 'Tables & Multiplication', mode: 'direct', badge: 'No-MCQ Speed Drill', desc: 'Tables (12-30) aur fast mental multiplication. Direct answer type karein.' },
+            'squares': { title: 'Squares & Square Roots', mode: 'direct', badge: 'No-MCQ Speed Drill', desc: 'Squares aur perfect Square Roots. Bina pen uthaye solve karein.' },
+            'cubes': { title: 'Cubes & Cube Roots', mode: 'direct', badge: 'No-MCQ Speed Drill', desc: 'Cubes (1-30) aur Cube Roots. SSC simplification ke liye must-have.' },
+            'fractions': { title: 'Percentage & Fractions', mode: 'direct', badge: 'No-MCQ Speed Drill', desc: 'Standard SSC fraction percentages (16.66%, 12.5%, 37.5%, etc.) calculate karein.' },
+            'speed-mix': { title: 'Rapid Fire Brain Mix', mode: 'direct', badge: 'No-MCQ Mixed Drill', desc: 'Multiplication, Squares, Cubes aur Percentage ka mixed speed test.' },
+            'profit_loss': { title: 'Percentage, Profit & Loss', mode: 'mcq', badge: 'SSC Arithmetic Quiz', desc: 'Shuffled values ke saath CP, SP, Discount aur Percentage questions.' },
+            'ratio_ages': { title: 'Ratio, Proportion & Ages', mode: 'mcq', badge: 'SSC Arithmetic Quiz', desc: 'Combined ratios, proportions aur age-based SSC problems.' },
+            'time_work': { title: 'Time & Work + Pipes', mode: 'mcq', badge: 'SSC Arithmetic Quiz', desc: 'LCM approach, efficiency aur pipe-cistern questions.' },
+            'tsd_trains': { title: 'Speed, Distance & Trains', mode: 'mcq', badge: 'SSC Arithmetic Quiz', desc: 'Relative speed, average speed aur train crossing problems.' },
+            'si_ci': { title: 'Simple & Compound Interest', mode: 'mcq', badge: 'SSC Arithmetic Quiz', desc: 'Interest calculation, CI-SI difference aur rate problems.' },
+            'advance_math': { title: 'Algebra, Trigo & Mensuration', mode: 'mcq', badge: 'SSC Advance Maths', desc: 'Identities, trigonometry values aur 3D geometry formulas.' }
+        };
+
+        /**
+         * UTILITY HELPERS FOR MATH GENERATION
+         */
+        const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const shuffleArray = (arr) => {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        };
+
+        // Generates 3 smart plausible wrong options around the true answer
+        function generateSmartOptions(correctVal, suffix = '', isFloat = false) {
+            const options = new Set([correctVal]);
+            let attempts = 0;
+            while (options.size < 4 && attempts < 50) {
+                attempts++;
+                let offset;
+                if (isFloat) {
+                    offset = pickRandom([-2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 5, -5]);
+                    let candidate = Number((correctVal + offset).toFixed(2));
+                    if (candidate > 0) options.add(candidate);
+                } else {
+                    const step = Math.max(1, Math.round(Math.abs(correctVal) * 0.12));
+                    const delta = pickRandom([
+                        -step, step, -2, 2, -5, 5, -10, 10, 
+                        Math.round(correctVal * 0.2), -Math.round(correctVal * 0.15)
+                    ]);
+                    let candidate = correctVal + (delta === 0 ? 3 : delta);
+                    if (candidate > 0 && candidate !== correctVal) {
+                        options.add(candidate);
+                    }
+                }
+            }
+            // Fallback if still < 4
+            let fallback = 1;
+            while (options.size < 4) {
+                if (!options.has(correctVal + fallback)) options.add(correctVal + fallback);
+                fallback++;
+            }
+            return shuffleArray(Array.from(options)).map(v => `${v}${suffix}`);
+        }
+
+        /**
+         * PROCEDURAL QUESTION GENERATORS (SHUFFLED & UNIQUE EVERY TIME)
+         */
+        function generateSingleQuestion(topic, diff) {
+            // If rapid fire mix, pick one of the 4 speed topics
+            if (topic === 'speed-mix') {
+                topic = pickRandom(['multiplication', 'squares', 'cubes', 'fractions']);
+            }
+
+            // 1. MULTIPLICATION & TABLES (DIRECT INPUT - NO MCQ)
+            if (topic === 'multiplication') {
+                let a, b;
+                if (diff === 'easy') {
+                    // Tables 12 to 20 multiplied by 6 to 15 (e.g., 12 * 13)
+                    a = randInt(12, 20);
+                    b = randInt(6, 15);
+                } else if (diff === 'medium') {
+                    // Tables 16 to 30 or 2-digit x 1-digit/2-digit
+                    a = randInt(16, 35);
+                    b = randInt(7, 19);
+                } else {
+                    // SSC Pro: 2-digit x 2-digit (e.g., 46 * 34)
+                    a = randInt(24, 89);
+                    b = randInt(14, 49);
+                }
+                if (Math.random() > 0.5) [a, b] = [b, a]; // Shuffle order
+                const ans = a * b;
+                return {
+                    sig: `mul_${a}_${b}`,
+                    mode: 'direct',
+                    tag: 'Tables & Multiplication • Direct Input',
+                    text: `${a} × ${b} = ?`,
+                    answer: ans.toString(),
+                    explanation: `Trick: ${a} × (${Math.floor(b/10)*10} + ${b%10}) = ${a * Math.floor(b/10)*10} + ${a * (b%10)} = ${ans}`
+                };
+            }
+
+            // 2. SQUARES & SQUARE ROOTS (DIRECT INPUT - NO MCQ)
+            if (topic === 'squares') {
+                const isRoot = Math.random() > 0.45;
+                let base;
+                if (diff === 'easy') base = randInt(11, 25);
+                else if (diff === 'medium') base = randInt(21, 40);
+                else base = randInt(31, 65);
+
+                const sq = base * base;
+                if (!isRoot) {
+                    return {
+                        sig: `sq_${base}`,
+                        mode: 'direct',
+                        tag: 'Square Calculation • Direct Input',
+                        text: `${base}² = ?`,
+                        answer: sq.toString(),
+                        explanation: `${base} × ${base} = ${sq}. (Base 50 method ya (a+b)² use karein)`
+                    };
+                } else {
+                    return {
+                        sig: `sqrt_${sq}`,
+                        mode: 'direct',
+                        tag: 'Square Root • Direct Input',
+                        text: `√${sq} = ?`,
+                        answer: base.toString(),
+                        explanation: `${sq} ka last digit ${sq%10} hai aur ye ${Math.floor(base/10)*10}² (${Math.pow(Math.floor(base/10)*10,2)}) ke paas hai → ${base}`
+                    };
+                }
+            }
+
+            // 3. CUBES & CUBE ROOTS (DIRECT INPUT - NO MCQ)
+            if (topic === 'cubes') {
+                const isRoot = Math.random() > 0.45;
+                let base;
+                if (diff === 'easy') base = randInt(5, 12);
+                else if (diff === 'medium') base = randInt(11, 20);
+                else base = randInt(16, 30);
+
+                const cb = base * base * base;
+                if (!isRoot) {
+                    return {
+                        sig: `cb_${base}`,
+                        mode: 'direct',
+                        tag: 'Cube Calculation • Direct Input',
+                        text: `${base}³ = ?`,
+                        answer: cb.toString(),
+                        explanation: `${base} × ${base} × ${base} = ${cb}`
+                    };
+                } else {
+                    return {
+                        sig: `cbrt_${cb}`,
+                        mode: 'direct',
+                        tag: 'Cube Root • Direct Input',
+                        text: `∛${cb} = ?`,
+                        answer: base.toString(),
+                        explanation: `Last digit ${cb%10} se unit digit ${base%10} milta hai → Answer: ${base}`
+                    };
+                }
+            }
+
+            // 4. FRACTIONS & PERCENTAGES (DIRECT INPUT - NO MCQ)
+            if (topic === 'fractions') {
+                const easyFracs = [
+                    { p: '10%', den: 10, num: 1 },
+                    { p: '20%', den: 5, num: 1 },
+                    { p: '25%', den: 4, num: 1 },
+                    { p: '50%', den: 2, num: 1 },
+                    { p: '12.5%', den: 8, num: 1 }
+                ];
+                const medFracs = [
+                    { p: '16.66%', den: 6, num: 1 },
+                    { p: '14.28%', den: 7, num: 1 },
+                    { p: '11.11%', den: 9, num: 1 },
+                    { p: '37.5%', den: 8, num: 3 },
+                    { p: '62.5%', den: 8, num: 5 }
+                ];
+                const hardFracs = [
+                    { p: '8.33%', den: 12, num: 1 },
+                    { p: '6.66%', den: 15, num: 1 },
+                    { p: '42.84%', den: 7, num: 3 },
+                    { p: '83.33%', den: 6, num: 5 },
+                    { p: '44.44%', den: 9, num: 4 }
+                ];
+
+                const pool = diff === 'easy' ? easyFracs : (diff === 'medium' ? medFracs : hardFracs);
+                const chosen = pickRandom(pool);
+                const mult = randInt(4, 24);
+                const totalVal = chosen.den * mult;
+                const ans = chosen.num * mult;
+
+                return {
+                    sig: `frac_${chosen.p}_${totalVal}`,
+                    mode: 'direct',
+                    tag: 'SSC Fraction Value • Direct Input',
+                    text: `${chosen.p} of ${totalVal} = ?`,
+                    answer: ans.toString(),
+                    explanation: `${chosen.p} = ${chosen.num}/${chosen.den}. So, (${chosen.num}/${chosen.den}) × ${totalVal} = ${ans}`
+                };
+            }
+
+            // 5. PROFIT & LOSS / PERCENTAGE (MCQ WITH DYNAMIC VALUES)
+            if (topic === 'profit_loss') {
+                const type = randInt(1, 3);
+                if (type === 1) {
+                    // CP & Profit% -> SP
+                    const cp = randInt(4, 25) * 100;
+                    const profitPct = pickRandom([10, 12, 15, 20, 25, 30, 35]);
+                    const sp = cp + (cp * profitPct / 100);
+                    return {
+                        sig: `pl_1_${cp}_${profitPct}`,
+                        mode: 'mcq',
+                        tag: 'Profit & Loss • Dynamic MCQ',
+                        text: `Ek article ka Cost Price ₹${cp} hai. Agar ise ${profitPct}% profit par becha jaye, toh Selling Price kya hoga?`,
+                        answer: `₹${sp}`,
+                        options: generateSmartOptions(sp, '', false).map(v => `₹${v}`),
+                        explanation: `SP = CP × (100 + ${profitPct})/100 = ${cp} × ${100 + profitPct}/100 = ₹${sp}`
+                    };
+                } else if (type === 2) {
+                    // Successive Discount
+                    const d1 = pickRandom([10, 15, 20, 25]);
+                    const d2 = pickRandom([10, 20, 25, 30]);
+                    const net = Number((d1 + d2 - (d1 * d2) / 100).toFixed(2));
+                    return {
+                        sig: `pl_2_${d1}_${d2}`,
+                        mode: 'mcq',
+                        tag: 'Successive Discount • Dynamic MCQ',
+                        text: `${d1}% aur ${d2}% ke do successive discounts (kramagat chhoot) ka single equivalent discount kya hoga?`,
+                        answer: `${net}%`,
+                        options: generateSmartOptions(net, '%', net % 1 !== 0),
+                        explanation: `Formula: D1 + D2 - (D1×D2)/100 = ${d1} + ${d2} - (${d1*d2}/100) = ${net}%`
+                    };
+                } else {
+                    // Ratio of CP to SP
+                    const cpR = randInt(5, 16);
+                    const spR = cpR + randInt(1, 6);
+                    const pct = Number((((spR - cpR) / cpR) * 100).toFixed(2));
+                    return {
+                        sig: `pl_3_${cpR}_${spR}`,
+                        mode: 'mcq',
+                        tag: 'CP:SP Ratio • Dynamic MCQ',
+                        text: `Agar ${spR} articles ka Cost Price, ${cpR} articles ke Selling Price ke barabar hai, toh Profit % kitna hai?`,
+                        answer: `${pct}%`,
+                        options: generateSmartOptions(pct, '%', pct % 1 !== 0),
+                        explanation: `CP/SP = ${cpR}/${spR}. Profit = ${spR - cpR} on ${cpR} → (${spR - cpR}/${cpR}) × 100 = ${pct}%`
+                    };
+                }
+            }
+
+            // 6. RATIO & AGES (MCQ WITH DYNAMIC VALUES)
+            if (topic === 'ratio_ages') {
+                const type = randInt(1, 2);
+                if (type === 1) {
+                    // Mean Proportion
+                    const m = randInt(2, 9);
+                    const a = m * randInt(2, 5);
+                    const b = m * (a / m) * pickRandom([1, 4, 9]); // ensures a*b is perfect square
+                    // Wait, let's guarantee perfect square simply:
+                    const k1 = randInt(2, 6);
+                    const k2 = randInt(3, 8);
+                    const base = randInt(2, 5);
+                    const num1 = base * k1 * k1;
+                    const num2 = base * k2 * k2;
+                    const ans = base * k1 * k2;
+                    return {
+                        sig: `rat_mean_${num1}_${num2}`,
+                        mode: 'mcq',
+                        tag: 'Proportion • Dynamic MCQ',
+                        text: `${num1} aur ${num2} ka Mean Proportional (madhyanupati) kya hoga?`,
+                        answer: `${ans}`,
+                        options: generateSmartOptions(ans),
+                        explanation: `Mean Proportional = √(${num1} × ${num2}) = √(${ans*ans}) = ${ans}`
+                    };
+                } else {
+                    // Age Ratio
+                    const r1 = randInt(3, 7);
+                    const r2 = r1 + randInt(1, 4);
+                    const mult = randInt(4, 11);
+                    const sumAges = (r1 + r2) * mult;
+                    const olderAge = r2 * mult;
+                    return {
+                        sig: `rat_age_${r1}_${r2}_${mult}`,
+                        mode: 'mcq',
+                        tag: 'Ages & Ratio • Dynamic MCQ',
+                        text: `A aur B ki present age ka ratio ${r1}:${r2} hai. Agar unki ages ka sum ${sumAges} years hai, toh B ki age kya hai?`,
+                        answer: `${olderAge} yrs`,
+                        options: generateSmartOptions(olderAge, ' yrs'),
+                        explanation: `Total units = ${r1} + ${r2} = ${r1+r2} units = ${sumAges} → 1 unit = ${mult}. B = ${r2} × ${mult} = ${olderAge} yrs`
+                    };
+                }
+            }
+
+            // 7. TIME & WORK (MCQ WITH DYNAMIC VALUES)
+            if (topic === 'time_work') {
+                const pairs = [[10, 15, 6], [12, 24, 8], [20, 30, 12], [15, 30, 10], [18, 36, 12], [24, 40, 15], [30, 60, 20]];
+                const mult = diff === 'easy' ? 1 : (diff === 'medium' ? 2 : 3);
+                const [aBase, bBase, ansBase] = pickRandom(pairs);
+                const a = aBase * mult;
+                const b = bBase * mult;
+                const ans = ansBase * mult;
+                return {
+                    sig: `tw_${a}_${b}`,
+                    mode: 'mcq',
+                    tag: 'Time & Work • Dynamic MCQ',
+                    text: `A ek kaam ko ${a} din mein aur B usi kaam ko ${b} din mein kar sakta hai. Dono milkar kaam kitne din mein poora karenge?`,
+                    answer: `${ans} days`,
+                    options: generateSmartOptions(ans, ' days'),
+                    explanation: `Shortcut: (A × B) / (A + B) = (${a} × ${b}) / (${a + b}) = ${ans} days`
+                };
+            }
+
+            // 8. SPEED, DISTANCE & TRAINS (MCQ WITH DYNAMIC VALUES)
+            if (topic === 'tsd_trains') {
+                const speedKmh = pickRandom([36, 54, 72, 90, 108, 126]);
+                const speedMs = (speedKmh * 5) / 18;
+                const timeSec = randInt(10, 30);
+                const trainLen = speedMs * timeSec;
+                return {
+                    sig: `tsd_${speedKmh}_${timeSec}`,
+                    mode: 'mcq',
+                    tag: 'Trains & Speed • Dynamic MCQ',
+                    text: `${speedKmh} km/h ki speed se chal rahi ek train ek electric pole ko ${timeSec} seconds mein cross karti hai. Train ki length (meters mein) kya hai?`,
+                    answer: `${trainLen} m`,
+                    options: generateSmartOptions(trainLen, ' m'),
+                    explanation: `Speed = ${speedKmh} × (5/18) = ${speedMs} m/s. Length = Speed × Time = ${speedMs} × ${timeSec} = ${trainLen} m`
+                };
+            }
+
+            // 9. SI & CI (MCQ WITH DYNAMIC VALUES)
+            if (topic === 'si_ci') {
+                const rate = pickRandom([5, 10, 15, 20, 25]);
+                const p = pickRandom([4000, 5000, 8000, 10000, 12000, 20000]);
+                const diff2Yr = (p * rate * rate) / 10000;
+                return {
+                    sig: `sici_${p}_${rate}`,
+                    mode: 'mcq',
+                    tag: 'CI - SI Difference • Dynamic MCQ',
+                    text: `₹${p} par ${rate}% per annum ki rate se 2 saal ke Compound Interest (CI) aur Simple Interest (SI) ka difference kya hoga?`,
+                    answer: `₹${diff2Yr}`,
+                    options: generateSmartOptions(diff2Yr).map(v => `₹${v}`),
+                    explanation: `2-Year CI - SI Formula: P × (R/100)² = ${p} × (${rate}/100)² = ₹${diff2Yr}`
+                };
+            }
+
+            // 10. ADVANCE MATHS (ALGEBRA, TRIGO, MENSURATION)
+            if (topic === 'advance_math') {
+                const sub = randInt(1, 2);
+                if (sub === 1) {
+                    // Algebra: x + 1/x = k -> x^2 + 1/x^2
+                    const k = randInt(3, 15);
+                    const ans = k * k - 2;
+                    return {
+                        sig: `adv_alg_${k}`,
+                        mode: 'mcq',
+                        tag: 'SSC Algebra • Dynamic MCQ',
+                        text: `Agar x + (1/x) = ${k} hai, toh x² + (1/x²) ki value kya hogi?`,
+                        answer: `${ans}`,
+                        options: generateSmartOptions(ans),
+                        explanation: `Identity: Agar x + 1/x = k, toh x² + 1/x² = k² - 2 = ${k}² - 2 = ${ans}`
+                    };
+                } else {
+                    // Mensuration: Circle Area / Circumference
+                    const mult = randInt(1, 6);
+                    const r = 7 * mult;
+                    const area = 154 * mult * mult;
+                    return {
+                        sig: `adv_mens_${r}`,
+                        mode: 'mcq',
+                        tag: 'SSC Mensuration • Dynamic MCQ',
+                        text: `Ek circle ka radius ${r} cm hai. Uska Area (cm² mein) kya hoga? (π = 22/7)`,
+                        answer: `${area} cm²`,
+                        options: generateSmartOptions(area, ' cm²'),
+                        explanation: `Radius 7 par Area 154 hota hai. Radius ${mult}x (${r}) hone par Area ${mult}² (${mult*mult}x) = ${area} cm² hoga.`
+                    };
+                }
+            }
+        }
+
+        /**
+         * MODAL & CONFIGURATION LOGIC
+         */
+        function openConfigModal(topicKey) {
+            playSound('click');
+            state.selectedTopic = topicKey;
+            const info = TOPIC_INFO[topicKey];
+
+            document.getElementById('modalBadge').innerText = info.badge;
+            document.getElementById('modalTitle').innerText = info.title;
+            document.getElementById('modalDesc').innerText = info.desc;
+
+            const modal = document.getElementById('configModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfigModal() {
+            playSound('click');
+            const modal = document.getElementById('configModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectDifficulty(diff) {
+            playSound('click');
+            state.selectedDifficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                if (btn.dataset.diff === diff) {
+                    btn.className = "diff-btn py-2.5 px-3 rounded-xl border border-limeAccent bg-limeAccent/15 text-limeAccent font-display font-bold text-xs transition";
+                } else {
+                    btn.className = "diff-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-display font-bold text-xs hover:border-white/30 transition";
+                }
+            });
+        }
+
+        function selectCount(cnt) {
+            playSound('click');
+            state.questionCount = cnt;
+            document.querySelectorAll('.cnt-btn').forEach(btn => {
+                if (parseInt(btn.dataset.cnt) === cnt) {
+                    btn.className = "cnt-btn py-2.5 px-3 rounded-xl border border-limeAccent bg-limeAccent/15 text-limeAccent font-mono font-bold text-xs transition";
+                } else {
+                    btn.className = "cnt-btn py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 text-zinc-300 font-mono font-bold text-xs hover:border-white/30 transition";
+                }
+            });
+        }
+
+        function startCustomSession(topicKey) {
+            state.selectedTopic = topicKey;
+            state.selectedDifficulty = 'medium';
+            state.questionCount = 15;
+            launchQuiz();
+        }
+
+        /**
+         * LAUNCH & RUN QUIZ ARENA
+         */
+        function launchQuiz() {
+            playSound('click');
+            closeConfigModal();
+
+            // Reset Session State
+            state.questions = [];
+            state.currentIndex = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.elapsedSeconds = 0;
+            state.sessionLog = [];
+
+            // Generate N strictly unique questions (never repeating within or across sessions)
+            let safetyCounter = 0;
+            while (state.questions.length < state.questionCount && safetyCounter < 500) {
+                safetyCounter++;
+                const q = generateSingleQuestion(state.selectedTopic, state.selectedDifficulty);
+                if (!state.usedSignatures.has(q.sig)) {
+                    state.usedSignatures.add(q.sig);
+                    state.questions.push(q);
+                }
+            }
+
+            // Switch Views
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+
+            // Setup Top Badges
+            const info = TOPIC_INFO[state.selectedTopic];
+            document.getElementById('arenaTopicBadge').innerText = info.title;
+            document.getElementById('arenaDiffBadge').innerText = state.selectedDifficulty.toUpperCase();
+            document.getElementById('qTotalNum').innerText = state.questions.length;
+            document.getElementById('currentStreak').innerText = '0';
+
+            // Start Timer
+            clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                state.elapsedSeconds++;
+                const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, '0');
+                const secs = String(state.elapsedSeconds % 60).padStart(2, '0');
+                document.getElementById('arenaTimer').innerText = `${mins}:${secs}`;
+            }, 1000);
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            state.questionAnswered = false;
+            const q = state.questions[state.currentIndex];
+
+            // Update Progress
+            document.getElementById('qCurrentNum').innerText = state.currentIndex + 1;
+            const pct = ((state.currentIndex + 1) / state.questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            const acc = state.currentIndex === 0 ? 100 : Math.round((state.score / state.currentIndex) * 100);
+            document.getElementById('qAccuracyLive').innerText = `Accuracy: ${acc}%`;
+
+            // Set Question Content
+            document.getElementById('questionPromptTag').innerText = q.tag;
+            document.getElementById('questionText').innerText = q.text;
+
+            // Hide Feedback Box
+            const fb = document.getElementById('feedbackBox');
+            fb.classList.add('hidden');
+
+            const directArea = document.getElementById('directInputArea');
+            const mcqArea = document.getElementById('mcqOptionsArea');
+
+            if (q.mode === 'direct') {
+                // NO MCQ MODE
+                directArea.classList.remove('hidden');
+                mcqArea.classList.add('hidden');
+                mcqArea.classList.remove('grid');
+
+                const input = document.getElementById('directAnswerInput');
+                input.value = '';
+                input.disabled = false;
+                input.className = "w-full text-center font-mono text-2xl sm:text-3xl font-bold py-4 px-6 rounded-2xl bg-obsidian border-2 border-white/15 focus:border-limeAccent focus:outline-none text-white placeholder-zinc-600 transition";
+                setTimeout(() => input.focus(), 50);
+            } else {
+                // MCQ MODE
+                directArea.classList.add('hidden');
+                mcqArea.classList.remove('hidden');
+                mcqArea.classList.add('grid');
+
+                mcqArea.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "mcq-opt-btn p-4 rounded-2xl bg-obsidian/90 border border-white/15 hover:border-limeAccent/60 hover:bg-white/5 transition flex items-center gap-3.5 text-left group";
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-white/5 group-hover:bg-limeAccent group-hover:text-obsidian font-mono font-bold text-xs flex items-center justify-center text-zinc-400 transition">${letters[idx]}</span>
+                        <span class="font-mono font-bold text-base sm:text-lg text-white">${opt}</span>
+                    `;
+                    btn.onclick = () => handleMCQSelect(opt, btn);
+                    mcqArea.appendChild(btn);
+                });
+            }
+        }
+
+        /**
+         * AUTO-CHECK & SUBMIT LOGIC FOR DIRECT INPUT (NO MCQ)
+         */
+        const directInputEl = document.getElementById('directAnswerInput');
+
+        // Instant Auto-Submit when user types the exact right answer!
+        directInputEl.addEventListener('input', (e) => {
+            if (state.questionAnswered) return;
+            const q = state.questions[state.currentIndex];
+            const typed = e.target.value.trim();
+            if (typed === q.answer) {
+                handleDirectResult(true, typed);
+            }
+        });
+
+        // Also allow pressing Enter to submit (if wrong, shakes and shows answer)
+        directInputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (state.questionAnswered) {
+                    nextQuestion();
+                } else {
+                    submitDirectAnswer();
+                }
+            }
+        });
+
+        function submitDirectAnswer() {
+            if (state.questionAnswered) return;
+            const q = state.questions[state.currentIndex];
+            const typed = directInputEl.value.trim();
+            if (!typed) return;
+            const isCorrect = (typed === q.answer);
+            handleDirectResult(isCorrect, typed);
+        }
+
+        function skipDirectQuestion() {
+            if (state.questionAnswered) return;
+            handleDirectResult(false, 'Skipped');
+        }
+
+        function handleDirectResult(isCorrect, userAns) {
+            state.questionAnswered = true;
+            const q = state.questions[state.currentIndex];
+            directInputEl.disabled = true;
+
+            if (isCorrect) {
+                playSound('correct');
+                state.score++;
+                state.streak++;
+                updateStreakAndXP(15);
+                directInputEl.classList.remove('border-white/15', 'focus:border-limeAccent');
+                directInputEl.classList.add('border-limeAccent', 'bg-limeAccent/10', 'text-limeAccent');
+
+                // Smooth fast transition for speed drills (550ms)
+                showFeedback(true, `Sahi Jawab! (${q.answer})`, q.explanation, false);
+                setTimeout(() => {
+                    if (state.questionAnswered && state.questions[state.currentIndex] === q) {
+                        nextQuestion();
+                    }
+                }, 650);
+            } else {
+                playSound('wrong');
+                state.streak = 0;
+                document.getElementById('currentStreak').innerText = '0';
+                directInputEl.classList.remove('border-white/15', 'focus:border-limeAccent');
+                directInputEl.classList.add('border-coralAccent', 'bg-coralAccent/10', 'text-coralAccent', 'animate-shake');
+
+                state.sessionLog.push({ question: q.text, userAns, correctAns: q.answer, explanation: q.explanation });
+                showFeedback(false, `Correct Answer: ${q.answer}`, q.explanation, true);
+            }
+        }
+
+        /**
+         * MCQ ANSWER HANDLING
+         */
+        function handleMCQSelect(selectedOpt, btnEl) {
+            if (state.questionAnswered) return;
+            state.questionAnswered = true;
+            const q = state.questions[state.currentIndex];
+            const isCorrect = (selectedOpt === q.answer);
+
+            const allBtns = document.querySelectorAll('.mcq-opt-btn');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                const optText = b.querySelector('span:last-child').innerText;
+                if (optText === q.answer) {
+                    b.classList.remove('border-white/15');
+                    b.classList.add('border-limeAccent', 'bg-limeAccent/15');
+                }
+            });
+
+            if (isCorrect) {
+                playSound('correct');
+                state.score++;
+                state.streak++;
+                updateStreakAndXP(25);
+                showFeedback(true, 'Bilkul Sahi! +25 XP', q.explanation, true);
+            } else {
+                playSound('wrong');
+                state.streak = 0;
+                document.getElementById('currentStreak').innerText = '0';
+                btnEl.classList.remove('border-white/15');
+                btnEl.classList.add('border-coralAccent', 'bg-coralAccent/15', 'animate-shake');
+                state.sessionLog.push({ question: q.text, userAns: selectedOpt, correctAns: q.answer, explanation: q.explanation });
+                showFeedback(false, `Galat! Sahi Answer: ${q.answer}`, q.explanation, true);
+            }
+        }
+
+        function showFeedback(isSuccess, title, explanation, showNextBtn) {
+            const fb = document.getElementById('feedbackBox');
+            const fbTitle = document.getElementById('feedbackTitle');
+            const fbExp = document.getElementById('feedbackExplanation');
+            const nextBtn = document.getElementById('nextQuestionBtn');
+
+            fb.classList.remove('hidden', 'border-limeAccent/40', 'bg-limeAccent/10', 'border-coralAccent/40', 'bg-coralAccent/10');
+            if (isSuccess) {
+                fb.classList.add('border-limeAccent/40', 'bg-limeAccent/10');
+                fbTitle.className = "font-display font-bold text-sm text-limeAccent";
+            } else {
+                fb.classList.add('border-coralAccent/40', 'bg-coralAccent/10');
+                fbTitle.className = "font-display font-bold text-sm text-coralAccent";
+            }
+
+            fbTitle.innerText = title;
+            fbExp.innerText = explanation;
+            nextBtn.style.display = showNextBtn ? 'inline-flex' : 'none';
+        }
+
+        function updateStreakAndXP(xpGain) {
+            document.getElementById('currentStreak').innerText = state.streak;
+            if (state.streak > state.bestStreak) {
+                state.bestStreak = state.streak;
+                localStorage.setItem('ssc_best_streak', state.bestStreak);
+            }
+            state.totalXP += xpGain;
+            localStorage.setItem('ssc_total_xp', state.totalXP);
+            updateGlobalStatsUI();
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex + 1 < state.questions.length) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function quitQuiz() {
+            clearInterval(state.timerInterval);
+            goHome();
+        }
+
+        function goHome() {
+            clearInterval(state.timerInterval);
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+        }
+
+        /**
+         * FINISH & SHOW ANALYTICS REPORT
+         */
+        function finishQuiz() {
+            clearInterval(state.timerInterval);
+            playSound('correct');
+
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+
+            const total = state.questions.length;
+            const acc = Math.round((state.score / total) * 100);
+            const avgTime = (state.elapsedSeconds / total).toFixed(1);
+            const xpEarned = state.score * 20;
+
+            const info = TOPIC_INFO[state.selectedTopic];
+            document.getElementById('resultSubtitle').innerText = `${info.title} • ${state.selectedDifficulty.toUpperCase()} Level`;
+            document.getElementById('resScore').innerText = `${state.score}/${total}`;
+            document.getElementById('resAccuracy').innerText = `${acc}%`;
+            document.getElementById('resAvgTime').innerText = `${avgTime}s`;
+            document.getElementById('resXP').innerText = `+${xpEarned}`;
+
+            // Render Mistakes Review if any
+            const mistakesContainer = document.getElementById('reviewMistakesContainer');
+            const mistakesList = document.getElementById('mistakesList');
+            mistakesList.innerHTML = '';
+
+            if (state.sessionLog.length > 0) {
+                mistakesContainer.classList.remove('hidden');
+                state.sessionLog.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = "bento-card p-4 rounded-2xl border border-coralAccent/20 space-y-2";
+                    div.innerHTML = `
+                        <div class="font-mono font-bold text-sm text-white">${item.question}</div>
+                        <div class="flex flex-wrap gap-3 text-xs font-mono">
+                            <span class="text-coralAccent">Your Ans: ${item.userAns}</span>
+                            <span class="text-limeAccent">Correct: ${item.correctAns}</span>
+                        </div>
+                        <div class="text-xs text-zinc-400 font-mono bg-black/30 p-2.5 rounded-xl">${item.explanation}</div>
+                    `;
+                    mistakesList.appendChild(div);
+                });
+            } else {
+                mistakesContainer.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
